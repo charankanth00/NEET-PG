@@ -9,14 +9,19 @@ import { AxillaSpotterFigure } from './AxillaSpotterFigure';
 import { SpotterStationCard } from './SpotterStationCard';
 import { BedsideScenarioCard } from './BedsideScenarioCard';
 import { ClinicalPearlsCard } from './ClinicalPearlsCard';
+import { MedicalValidationCard } from '../review/MedicalValidationCard';
+import { readValidation, exportValidationsJson } from '../review/medicalValidationStorage';
 
 export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
   const [position, setPosition] = useState(() => readLearningPosition(lesson.unitId, lesson.sessions.map((s) => s.id)));
   const [message, setMessage] = useState('Reading position is saved in this browser; it does not record mastery.');
   const [selectedPinId, setSelectedPinId] = useState<string | null>(lesson.spotterSet?.pins[0]?.id ?? null);
+  const [validationTick, setValidationTick] = useState(0);
   const current = lesson.sessions.find((s) => s.id === position.sessionId) ?? lesson.sessions[0];
   const mode = position.mode;
   const { chapter, section } = locationFor(unitsById.get(lesson.unitId)!);
+  const validatedSessions = validationTick >= 0 ? lesson.sessions.filter((s) => readValidation(lesson.unitId, s.id)) : [];
+  const validatedCount = validatedSessions.length;
 
   function update(sessionId: string, nextMode: LearningMode = mode) {
     const next = { sessionId, mode: nextMode };
@@ -57,6 +62,9 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
         <button className="learning-control" onClick={() => navigate(`/flashcards/${lesson.unitId}`)}>
           Practice flashcards
         </button>
+        <button className="learning-control" onClick={() => exportValidationsJson(lesson.unitId, lesson.title)} title="Export Doctor's Sign-Off Report">
+          🩺 Export Medical Sign-Off ({validatedCount}/{lesson.sessions.length})
+        </button>
         <button className="learning-control" onClick={() => update(lesson.sessions[0].id, 'study')}>
           Restart this lesson
         </button>
@@ -90,17 +98,60 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
         {mode === 'study' && (
           <div className="foundation-layout">
             <nav className="session-sidebar" aria-label="Lesson sessions">
-              {lesson.sessions.map((s, i) => (
-                <button
-                  key={s.id}
-                  className={`session-button ${current.id === s.id ? 'selected' : ''}`}
-                  aria-current={current.id === s.id ? 'step' : undefined}
-                  onClick={() => update(s.id)}
-                >
-                  <span>Session {i + 1}</span>
-                  <strong>{s.heading}</strong>
-                </button>
-              ))}
+              <div style={{ padding: '4px 6px 12px', borderBottom: '1px solid var(--border)', marginBottom: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink)' }}>🩺 Medical Review</span>
+                  <span style={{ fontSize: '11px', fontWeight: 750, color: validatedCount === lesson.sessions.length ? '#059669' : 'var(--muted)' }}>
+                    {validatedCount}/{lesson.sessions.length} Verified
+                  </span>
+                </div>
+                <div style={{ height: '4px', width: '100%', background: 'var(--surface-soft)', borderRadius: '2px', overflow: 'hidden', margin: '6px 0 8px' }}>
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${(validatedCount / Math.max(1, lesson.sessions.length)) * 100}%`,
+                      background: '#10b981',
+                      transition: 'width 0.3s ease',
+                    }}
+                  />
+                </div>
+                {validatedCount > 0 && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => exportValidationsJson(lesson.unitId, lesson.title)}
+                    style={{ fontSize: '11px', padding: 0, textDecoration: 'underline', color: 'var(--accent)', cursor: 'pointer' }}
+                  >
+                    📥 Download Report (.json)
+                  </button>
+                )}
+              </div>
+              {lesson.sessions.map((s, i) => {
+                const val = readValidation(lesson.unitId, s.id);
+                return (
+                  <button
+                    key={s.id}
+                    className={`session-button ${current.id === s.id ? 'selected' : ''}`}
+                    aria-current={current.id === s.id ? 'step' : undefined}
+                    onClick={() => update(s.id)}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+                      <span>Session {i + 1}</span>
+                      {val?.isPerfect && (
+                        <span style={{ fontSize: '10px', color: '#047857', background: '#d1fae5', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                          ✓ Perfect
+                        </span>
+                      )}
+                      {val && !val.isPerfect && (
+                        <span style={{ fontSize: '10px', color: '#b45309', background: '#fef3c7', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                          ✎ Notes
+                        </span>
+                      )}
+                    </div>
+                    <strong>{s.heading}</strong>
+                  </button>
+                );
+              })}
             </nav>
             <section className="learning-pane">
               <h2>{current.heading}</h2>
@@ -112,6 +163,16 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
               </p>
               {lesson.unitId === 'ANAT-S01-C01-U01' && <OrientationFigure />}
               {lesson.clinicalPearls && <ClinicalPearlsCard pearls={lesson.clinicalPearls} />}
+
+              {/* Medical Expert Validation Box situated near the subtopic */}
+              <MedicalValidationCard
+                key={`${lesson.unitId}-${current.id}`}
+                unitId={lesson.unitId}
+                unitTitle={lesson.title}
+                sessionId={current.id}
+                sessionHeading={current.heading}
+                onValidationChange={() => setValidationTick((t) => t + 1)}
+              />
             </section>
           </div>
         )}

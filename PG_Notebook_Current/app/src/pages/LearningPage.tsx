@@ -66,7 +66,7 @@ function PilotLearningPage({ unitId }: {unitId: string | null}) {
         </nav>
         {mode !== 'lab' && <div className="workspace-view-controls"><button className="learning-control" aria-pressed={showLab} onClick={() => setShowLab(value => !value)}>{showLab ? 'Hide Medical Lab' : 'Show Medical Lab alongside notes'}</button></div>}
         <div className={`integrated-panes ${mode !== 'lab' && showLab ? 'with-lab' : ''}`}>
-          {mode === 'study' && <StudyPane session={session} />}
+          {mode === 'study' && <StudyPane session={session} unitId={unit.id} unitTitle={prototype.label} />}
           {mode === 'revision' && <RevisionPane session={session} />}
           {(mode === 'lab' || showLab) && <SynchronizedLab prototype={prototype} readingSession={session} manualSessionId={manualLabSessionId} setManualSessionId={setManualLabSessionId} />}
         </div>

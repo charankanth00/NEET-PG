@@ -1,6 +1,8 @@
 import type { LearningSession } from './prototypeLessons';
 import { draftMetadata, lessonDrafts } from './lessonDrafts';
-export function StudyPane({ session }: { session: LearningSession }) {
+import { MedicalValidationCard } from '../review/MedicalValidationCard';
+
+export function StudyPane({ session, unitId = 'PROTOTYPE', unitTitle = 'Editorial Lesson' }: { session: LearningSession; unitId?: string; unitTitle?: string }) {
   const draft = lessonDrafts[session.id];
   return <section className="learning-pane" aria-labelledby="study-pane-title">
     <div className="eyebrow">DETAILED STUDY · EDITORIAL DRAFT</div>
@@ -13,5 +15,14 @@ export function StudyPane({ session }: { session: LearningSession }) {
     <details key={session.id} className="recall-answer"><summary>Reveal explanation</summary><p>{draft.recall.answer}</p></details>
     <h3>Authoring references</h3><ul className="lesson-references">{draft.references.map(ref => <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>)}</ul>
     <p className="draft-status">This is a focused draft, not complete NEET-PG coverage or a medically approved textbook chapter.</p>
+
+    {/* Medical Expert Validation Box for prototype subtopics */}
+    <MedicalValidationCard
+      key={`${unitId}-${session.id}`}
+      unitId={unitId}
+      unitTitle={unitTitle}
+      sessionId={session.id}
+      sessionHeading={session.heading}
+    />
   </section>;
 }
