@@ -1,0 +1,2 @@
+# Browser QA only. The backend itself uses Python's standard library.
+playwright==1.65.2

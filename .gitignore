@@ -1,0 +1,46 @@
+# Environment & Secrets (NEVER COMMIT KEYS)
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+backend/.env
+PG_Notebook_Current/.env
+PG_Notebook_Current/backend/.env
+!.env.example
+!**/.env.example
+
+# Dependencies & Virtual Environments
+node_modules
+node_modules/
+**/node_modules
+**/node_modules/
+.venv
+.venv/
+**/.venv
+**/.venv/
+
+# Build Outputs & Temporary Files
+dist/
+**/dist/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.tsbuildinfo
+*.log
+
+# Large media files (>100MB rejected by GitHub)
+*.mov
+*.mp4
+*.dmg
+*.zip
+*.zip.sha256
+
+# Older duplicate project snapshots
+PG_Notebook_Project/
+PG_Notebook_Project 2/
+PG_Notebook_Project 3/
+
+# OS Metadata
+.DS_Store
+**/.DS_Store

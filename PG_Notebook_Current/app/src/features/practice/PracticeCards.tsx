@@ -1,0 +1,65 @@
+import { useRef, useState } from 'react';
+import type { Flashcard, Question } from './practice';
+export function FlashcardView({ card, saved, toggle }: { card: Flashcard; saved: boolean; toggle: () => void }) {
+  const [flipped, setFlipped] = useState(false);
+  return <article className="practice-card flip-card">
+    <header className="flashcard-header">
+      <p className="practice-meta">{card.subject}{card.module && ` / ${card.module}`} · {card.difficulty}</p>
+      <button className="flashcard-heart" type="button" aria-pressed={saved}
+        aria-label={`${saved ? 'Remove from' : 'Add to'} wishlist: ${card.front}`}
+        title={saved ? 'Remove from wishlist' : 'Add to wishlist'} onClick={toggle}>
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+        </svg>
+      </button>
+    </header>
+    <button type="button" className={`flashcard-flip ${flipped ? 'is-flipped' : ''}`}
+      aria-pressed={flipped} onClick={() => setFlipped(value => !value)}>
+      <span className="flashcard-rotor">
+        <span className="flashcard-face flashcard-front" aria-hidden={flipped}>
+          <span className="flashcard-side-label">QUESTION</span>
+          <span className="flashcard-text">{card.front}</span>
+          <span className="flashcard-hint">Tap or click to reveal answer</span>
+        </span>
+        <span className="flashcard-face flashcard-back" aria-hidden={!flipped}>
+          <span className="flashcard-side-label">ANSWER</span>
+          <span className="flashcard-text">{card.back}</span>
+          <span className="flashcard-hint">Tap or click to return to question</span>
+        </span>
+      </span>
+    </button>
+    <footer className="flashcard-provenance">AI-generated · Not medically reviewed · {new Date(card.generatedAt).toLocaleDateString()}</footer>
+  </article>;
+}
+
+export function QuestionOptions({ question: q, choice, select }: { question: Question; choice: number | null; select: (index: number) => void }) {
+  return <fieldset><legend>{q.question}</legend>
+    {q.options.map((option, index) => {
+      const correct = choice !== null && index === q.answerIndex;
+      const incorrect = choice === index && index !== q.answerIndex;
+      return <button type="button" className={`answer-option mcq-option ${correct ? 'answer-correct' : incorrect ? 'answer-incorrect' : ''}`}
+        key={index} disabled={choice !== null} onClick={() => select(index)}>
+        <span>{String.fromCharCode(65 + index)}. {option}</span>
+        {correct && <strong className="answer-result">✓ Correct answer{choice === index ? ' · Your choice' : ''}</strong>}
+        {incorrect && <strong className="answer-result">✕ Your choice · Incorrect</strong>}
+      </button>;
+    })}
+  </fieldset>;
+}
+
+export function QuestionView({ question: q, index, onAnswer }: { question: Question; index: number; onAnswer: (correct: boolean) => void }) {
+  const [choice, setChoice] = useState<number | null>(null);
+  const answered = useRef(false);
+  function select(option: number) {
+    if (answered.current) return;
+    answered.current = true;
+    setChoice(option);
+    onAnswer(option === q.answerIndex);
+  }
+  return <article className="practice-card">
+    <p className="practice-meta">Question {index + 1} · {q.type === 'image' ? 'Image-based' : q.type} · {q.difficulty}</p>
+    <QuestionOptions question={q} choice={choice} select={select} />
+    {choice === null && <p className="practice-meta">Select one answer to check it immediately.</p>}
+    {choice !== null && <div className="practice-answer" role="status"><strong>{choice === q.answerIndex ? 'Correct.' : 'Incorrect.'} Answer: {String.fromCharCode(65 + q.answerIndex)}. {q.options[q.answerIndex]}</strong><p>{q.explanation}</p></div>}
+  </article>;
+}

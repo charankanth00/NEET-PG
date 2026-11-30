@@ -1,0 +1,13 @@
+{
+  "baseline": "NMC CBME 2024 Anatomy",
+  "expectedTotal": 413,
+  "expectedTopics": 82,
+  "source": "https://www.nmc.org.in/ActivitiWebClient/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2Forganized_compressed.pdf",
+  "checkedOn": "2026-11-19",
+  "accessLimit": "Official indexed source text was available; direct PDF retrieval failed. This is not confirmation of all subsequent amendments.",
+  "fullyInventoried": false,
+  "checkedIds": ["AN1.1", "AN1.2", "AN2.1", "AN2.2", "AN2.3", "AN2.4", "AN2.5", "AN2.6"],
+  "summaries": {"AN1.1":"Position, planes, relationships and movements", "AN1.2":"Bone and marrow composition", "AN2.1":"Bone types, features and supply", "AN2.2":"Ossification and epiphyses", "AN2.3":"Sesamoid features", "AN2.4":"Cartilage structure and distribution", "AN2.5":"Joint types and movements", "AN2.6":"Joint innervation and Hilton’s law"},
+  "mappingStatus": "candidate-partial",
+  "note": "No competency is certified covered. Earlier logs describe 413-row registers, but those source registers are absent from this checkout. They were not reconstructed or represented as verified."
+}

@@ -1,0 +1,2 @@
+# Phase 1 backend has no external Python dependencies.
+# A FastAPI framework is proposed for later backend phases.

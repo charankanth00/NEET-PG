@@ -1,0 +1,14 @@
+LIVE WEBSITE CHECK (after RUN_WINDOWS.bat starts the website)
+
+1. Leave the development terminal open.
+2. Open a SECOND terminal in PG_Notebook_Project/app.
+3. If the site is running at port 5173, run:
+   npm run test:live
+4. If the site runs at 5174, run:
+   npm run test:live -- http://127.0.0.1:5174
+5. To confirm the React production build independently:
+   npm run build
+
+Check output distinguishes frontend reachability, PG Notebook HTML identity,
+and /api/catalog data received from the backend. It does not replace
+click-based browser checks, which should still be done manually.

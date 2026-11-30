@@ -1,0 +1,26 @@
+{
+  "base": "http://127.0.0.1:5174",
+  "checks": [
+    "Lesson session and mode persist after reload",
+    "Skip link moves focus without resetting the route",
+    "Manual lab focus and follow-lesson synchronization",
+    "Schematic rotation, tracing and accessible connection list",
+    "Topic-prefilled MCQs, red/green immediate feedback, single scoring",
+    "Returning from practice restores reading position",
+    "Lesson restart resets reading mode and session",
+    "Keyboard flip, independent heart, wishlist persistence and removal",
+    "Two local microscopy assets load, zoom works, guide hides",
+    "Real Vite proxy and live backend catalog integration",
+    "Catalog fallback after API failure",
+    "Touch and layout checks at 390\u00d7844",
+    "Touch and layout checks at 768\u00d71024",
+    "Touch and layout checks at 820\u00d71180",
+    "Touch and layout checks at 1024\u00d7768",
+    "Reduced-motion reveal and dark theme",
+    "Generation error feedback and enabled retry control",
+    "No uncaught JavaScript errors during desktop workflows"
+  ],
+  "provider": "synthetic browser fixtures; catalog live",
+  "engine": "Chromium",
+  "physicalDevicesTested": false
+}

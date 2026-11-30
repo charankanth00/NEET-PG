@@ -1,0 +1,3078 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PG Notebook · Phase 1 offline curriculum preview</title><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;--page:#f4f7f9;--surface:#fff;--surface-soft:#eaf2f5;--ink:#203349;--muted:#5e7483;--border:#dae7ed;--accent:#0c7278;--accent-soft:#e1f3f3;--navy:#10283d;--notice:#e6f4f4} :root[data-theme=dark]{color-scheme:dark;--page:#0c1722;--surface:#172a39;--surface-soft:#213747;--ink:#e7f1f5;--muted:#a8beca;--border:#375263;--accent:#7bd3d2;--accent-soft:#254952;--navy:#09131d;--notice:#21404b}*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--page);color:var(--ink)}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #34bdc0;outline-offset:2px}.skip-link{position:absolute;left:-9999px;background:white;color:#10283d;padding:12px;z-index:50}.skip-link:focus{left:12px;top:12px}.site-header{min-height:73px;padding:16px 28px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750}.brand-icon{display:grid;place-items:center;background:#42c8c9;color:#10283d;border-radius:10px;width:34px;height:34px}.preview-pill{border:1px solid #607d8c;border-radius:20px;padding:4px 8px;color:#d3e8f1;font-size:11px;font-weight:500}.header-actions{display:flex;align-items:center;gap:18px}.header-subtitle{font-size:12px;color:#c5dce8}.header-button{border:1px solid #7293a0;background:transparent;color:white;border-radius:8px;padding:8px 11px;font-size:12px}.header-button:hover{background:#27475b}.mobile-only{display:none}.workspace{min-height:calc(100vh - 119px);display:grid;grid-template-columns:246px minmax(320px,1fr) 286px}.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:22px 12px}.sidebar-heading{padding:0 10px}.sidebar h2{font-size:15px;margin:0 0 7px}.muted{color:var(--muted)}.small{font-size:12px;margin:0 0 16px}.sidebar-tabs{display:flex;gap:6px;padding:0 8px 13px}.tab{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:8px;padding:8px 9px;font-size:12px}.active-tab{background:var(--accent-soft);color:var(--accent);font-weight:700}.nav-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;margin:2px 0;text-align:left;border:0;background:transparent;border-radius:8px;color:var(--ink);font-size:13px}.nav-button:hover,.nav-button:focus-visible{background:var(--surface-soft)}.nav-button.selected{background:var(--accent-soft);font-weight:700;color:var(--accent)}.nav-count{color:var(--muted);font-size:11px}.main-content{padding:34px clamp(20px,3vw,44px);min-width:0}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--accent)}h1{font-size:clamp(27px,3vw,36px);line-height:1.2;letter-spacing:-.6px;margin:11px 0}h2{line-height:1.3}.lead{color:var(--muted);line-height:1.7;max-width:690px;font-size:14px}.notice{background:var(--notice);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:13px 15px;font-size:13px;line-height:1.5;margin:20px 0}.filters{display:grid;grid-template-columns:minmax(210px,1fr) minmax(190px,.72fr);gap:14px;margin:26px 0 15px}.field label{display:block;font-size:12px;font-weight:750;margin:0 0 8px}.field input,.field select{width:100%;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--surface);color:var(--ink);min-height:44px}.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 24px}.stat{border:1px solid var(--border);background:var(--surface);border-radius:12px;display:flex;flex-direction:column;gap:3px;padding:14px}.stat strong{font-size:21px;color:var(--accent)}.stat span{font-size:11px;color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}.section-title h2{font-size:18px;margin:0}.results-count{font-size:12px;background:var(--surface-soft);border-radius:20px;padding:4px 8px;color:var(--muted)}.text-button{border:0;background:transparent;color:var(--accent);font-size:12px}.unit-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}.unit-card{position:relative;display:flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-height:146px}.unit-card:hover,.unit-card.active{border-color:var(--accent);box-shadow:0 3px 14px #0000000d}.unit-open{text-align:left;border:0;background:transparent;color:var(--ink);padding:15px 45px 15px 16px;display:flex;flex-direction:column;gap:8px;width:100%}.unit-title{font-size:14px;font-weight:750;line-height:1.4}.unit-meta{font-size:11px;color:var(--muted)}.unit-code{font:11px ui-monospace,SFMono-Regular,monospace;color:var(--muted);margin-top:auto}.bookmark-button{position:absolute;right:10px;top:9px;width:33px;height:33px;border:1px solid var(--border);background:var(--surface);border-radius:8px;color:var(--accent);font-size:20px}.bookmark-button:hover{background:var(--accent-soft)}.empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:25px;text-align:center;color:var(--muted)}.empty-state p{font-size:13px}.detail-panel{background:var(--surface-soft);border-left:1px solid var(--border);padding:28px 20px}.detail-panel h2{font-size:21px}.detail-panel p{font-size:13px;line-height:1.6}.detail-panel code{overflow-wrap:anywhere}.breadcrumb{color:var(--accent);font-size:12px!important}.outline-tag{display:inline-block;background:#fff2d2;color:#694f0e;border-radius:5px;padding:6px 9px;font-size:11px;font-weight:600}.detail-actions{display:flex;flex-direction:column;gap:8px;margin:20px 0}.detail-actions button{border-radius:8px;padding:10px 12px;font-size:12px}.primary-action{background:var(--accent);color:var(--surface);border:1px solid var(--accent);font-weight:700}.secondary-action{background:var(--surface);color:var(--ink);border:1px solid var(--border)}.detail-panel hr{border:0;border-top:1px solid var(--border);margin:24px 0}.detail-panel h3{font-size:14px}.tool-tags{display:flex;gap:7px;flex-wrap:wrap}.tool-tags span{padding:6px 8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-size:11px}.small-detail{font-size:11px!important}.app-shell footer{padding:14px;background:var(--navy);color:#c5dce8;text-align:center;font-size:11px}@media(max-width:1120px){.workspace{grid-template-columns:215px minmax(0,1fr)}.detail-panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}.detail-actions{flex-direction:row}}@media(max-width:750px){.site-header{padding:13px 16px}.header-subtitle{display:none}.workspace{display:block}.sidebar{display:none;border-right:0;border-bottom:1px solid var(--border)}.sidebar.mobile-expanded{display:block}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.mobile-only{display:inline-block}.main-content{padding:25px 16px}.filters{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-panel{padding:24px 16px}.preview-pill{display:none}}@media(max-width:400px){.brand{font-size:16px}.header-actions{gap:6px}.header-button{padding:7px;font-size:11px}.sidebar nav{grid-template-columns:1fr}.unit-list{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head><body><a class="skip-link" href="#main">Skip to main content</a><div id="app"></div><script type="application/json" id="inventory-data">{
+  "metadata": {
+    "origin": "Phase 0 proposed Anatomy unit inventory",
+    "reviewStatus": "UNVERIFIED PLAN - NOT PUBLISHED LESSON CONTENT",
+    "sourceFile": "Phase_0/Registers/ANATOMY_UNIT_INVENTORY.csv"
+  },
+  "sections": [
+    {
+      "id": "S01",
+      "title": "General Anatomy",
+      "chapterIds": [
+        "ANAT-S01-C01",
+        "ANAT-S01-C02",
+        "ANAT-S01-C03",
+        "ANAT-S01-C04",
+        "ANAT-S01-C05",
+        "ANAT-S01-C06",
+        "ANAT-S01-C07"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Upper Limb",
+      "chapterIds": [
+        "ANAT-S02-C01",
+        "ANAT-S02-C02",
+        "ANAT-S02-C03",
+        "ANAT-S02-C04",
+        "ANAT-S02-C05",
+        "ANAT-S02-C06"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Lower Limb",
+      "chapterIds": [
+        "ANAT-S03-C01",
+        "ANAT-S03-C02",
+        "ANAT-S03-C03",
+        "ANAT-S03-C04",
+        "ANAT-S03-C05",
+        "ANAT-S03-C06"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Thorax",
+      "chapterIds": [
+        "ANAT-S04-C01",
+        "ANAT-S04-C02",
+        "ANAT-S04-C03",
+        "ANAT-S04-C04",
+        "ANAT-S04-C05"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Abdomen",
+      "chapterIds": [
+        "ANAT-S05-C01",
+        "ANAT-S05-C02",
+        "ANAT-S05-C03",
+        "ANAT-S05-C04",
+        "ANAT-S05-C05",
+        "ANAT-S05-C06"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Pelvis & Perineum",
+      "chapterIds": [
+        "ANAT-S06-C01",
+        "ANAT-S06-C02",
+        "ANAT-S06-C03",
+        "ANAT-S06-C04",
+        "ANAT-S06-C05",
+        "ANAT-S06-C06"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Head & Neck",
+      "chapterIds": [
+        "ANAT-S07-C01",
+        "ANAT-S07-C02",
+        "ANAT-S07-C03",
+        "ANAT-S07-C04",
+        "ANAT-S07-C05",
+        "ANAT-S07-C06",
+        "ANAT-S07-C07",
+        "ANAT-S07-C08"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Neuroanatomy",
+      "chapterIds": [
+        "ANAT-S08-C01",
+        "ANAT-S08-C02",
+        "ANAT-S08-C03",
+        "ANAT-S08-C04",
+        "ANAT-S08-C05",
+        "ANAT-S08-C06",
+        "ANAT-S08-C07",
+        "ANAT-S08-C08",
+        "ANAT-S08-C09"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Embryology",
+      "chapterIds": [
+        "ANAT-S09-C01",
+        "ANAT-S09-C02",
+        "ANAT-S09-C03",
+        "ANAT-S09-C04",
+        "ANAT-S09-C05",
+        "ANAT-S09-C06",
+        "ANAT-S09-C07",
+        "ANAT-S09-C08"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Histology",
+      "chapterIds": [
+        "ANAT-S10-C01",
+        "ANAT-S10-C02",
+        "ANAT-S10-C03",
+        "ANAT-S10-C04",
+        "ANAT-S10-C05",
+        "ANAT-S10-C06",
+        "ANAT-S10-C07",
+        "ANAT-S10-C08"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Medical Genetics",
+      "chapterIds": [
+        "ANAT-S11-C01",
+        "ANAT-S11-C02",
+        "ANAT-S11-C03",
+        "ANAT-S11-C04"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Clinical, Surface & Radiological Anatomy",
+      "chapterIds": [
+        "ANAT-S12-C01",
+        "ANAT-S12-C02",
+        "ANAT-S12-C03",
+        "ANAT-S12-C04"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ANAT-S01-C01",
+      "sectionId": "S01",
+      "title": "Language of anatomy 3",
+      "unitIds": [
+        "ANAT-S01-C01-U01",
+        "ANAT-S01-C01-U02",
+        "ANAT-S01-C01-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C02",
+      "sectionId": "S01",
+      "title": "Cells, tissues and structural basics 3",
+      "unitIds": [
+        "ANAT-S01-C02-U01",
+        "ANAT-S01-C02-U02",
+        "ANAT-S01-C02-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C03",
+      "sectionId": "S01",
+      "title": "Skeletal system 3",
+      "unitIds": [
+        "ANAT-S01-C03-U01",
+        "ANAT-S01-C03-U02",
+        "ANAT-S01-C03-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C04",
+      "sectionId": "S01",
+      "title": "Joints 3",
+      "unitIds": [
+        "ANAT-S01-C04-U01",
+        "ANAT-S01-C04-U02",
+        "ANAT-S01-C04-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C05",
+      "sectionId": "S01",
+      "title": "Muscles, skin and fascia 4",
+      "unitIds": [
+        "ANAT-S01-C05-U01",
+        "ANAT-S01-C05-U02",
+        "ANAT-S01-C05-U03",
+        "ANAT-S01-C05-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C06",
+      "sectionId": "S01",
+      "title": "Vascular, lymphatic and neural basics 4",
+      "unitIds": [
+        "ANAT-S01-C06-U01",
+        "ANAT-S01-C06-U02",
+        "ANAT-S01-C06-U03",
+        "ANAT-S01-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S01-C07",
+      "sectionId": "S01",
+      "title": "Introduction to imaging and applied anatomy 2",
+      "unitIds": [
+        "ANAT-S01-C07-U01",
+        "ANAT-S01-C07-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C01",
+      "sectionId": "S02",
+      "title": "Pectoral region and shoulder girdle 4",
+      "unitIds": [
+        "ANAT-S02-C01-U01",
+        "ANAT-S02-C01-U02",
+        "ANAT-S02-C01-U03",
+        "ANAT-S02-C01-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C02",
+      "sectionId": "S02",
+      "title": "Axilla 4",
+      "unitIds": [
+        "ANAT-S02-C02-U01",
+        "ANAT-S02-C02-U02",
+        "ANAT-S02-C02-U03",
+        "ANAT-S02-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C03",
+      "sectionId": "S02",
+      "title": "Arm and cubital fossa 5",
+      "unitIds": [
+        "ANAT-S02-C03-U01",
+        "ANAT-S02-C03-U02",
+        "ANAT-S02-C03-U03",
+        "ANAT-S02-C03-U04",
+        "ANAT-S02-C03-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C04",
+      "sectionId": "S02",
+      "title": "Forearm 5",
+      "unitIds": [
+        "ANAT-S02-C04-U01",
+        "ANAT-S02-C04-U02",
+        "ANAT-S02-C04-U03",
+        "ANAT-S02-C04-U04",
+        "ANAT-S02-C04-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C05",
+      "sectionId": "S02",
+      "title": "Wrist and hand 6",
+      "unitIds": [
+        "ANAT-S02-C05-U01",
+        "ANAT-S02-C05-U02",
+        "ANAT-S02-C05-U03",
+        "ANAT-S02-C05-U04",
+        "ANAT-S02-C05-U05",
+        "ANAT-S02-C05-U06"
+      ]
+    },
+    {
+      "id": "ANAT-S02-C06",
+      "sectionId": "S02",
+      "title": "Upper-limb applied anatomy 4",
+      "unitIds": [
+        "ANAT-S02-C06-U01",
+        "ANAT-S02-C06-U02",
+        "ANAT-S02-C06-U03",
+        "ANAT-S02-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C01",
+      "sectionId": "S03",
+      "title": "Hip and gluteal region 4",
+      "unitIds": [
+        "ANAT-S03-C01-U01",
+        "ANAT-S03-C01-U02",
+        "ANAT-S03-C01-U03",
+        "ANAT-S03-C01-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C02",
+      "sectionId": "S03",
+      "title": "Thigh and femoral triangle 5",
+      "unitIds": [
+        "ANAT-S03-C02-U01",
+        "ANAT-S03-C02-U02",
+        "ANAT-S03-C02-U03",
+        "ANAT-S03-C02-U04",
+        "ANAT-S03-C02-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C03",
+      "sectionId": "S03",
+      "title": "Knee and popliteal region 4",
+      "unitIds": [
+        "ANAT-S03-C03-U01",
+        "ANAT-S03-C03-U02",
+        "ANAT-S03-C03-U03",
+        "ANAT-S03-C03-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C04",
+      "sectionId": "S03",
+      "title": "Leg 5",
+      "unitIds": [
+        "ANAT-S03-C04-U01",
+        "ANAT-S03-C04-U02",
+        "ANAT-S03-C04-U03",
+        "ANAT-S03-C04-U04",
+        "ANAT-S03-C04-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C05",
+      "sectionId": "S03",
+      "title": "Ankle and foot 5",
+      "unitIds": [
+        "ANAT-S03-C05-U01",
+        "ANAT-S03-C05-U02",
+        "ANAT-S03-C05-U03",
+        "ANAT-S03-C05-U04",
+        "ANAT-S03-C05-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S03-C06",
+      "sectionId": "S03",
+      "title": "Lower-limb applied anatomy 4",
+      "unitIds": [
+        "ANAT-S03-C06-U01",
+        "ANAT-S03-C06-U02",
+        "ANAT-S03-C06-U03",
+        "ANAT-S03-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S04-C01",
+      "sectionId": "S04",
+      "title": "Thoracic wall 4",
+      "unitIds": [
+        "ANAT-S04-C01-U01",
+        "ANAT-S04-C01-U02",
+        "ANAT-S04-C01-U03",
+        "ANAT-S04-C01-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S04-C02",
+      "sectionId": "S04",
+      "title": "Pleura and lungs 4",
+      "unitIds": [
+        "ANAT-S04-C02-U01",
+        "ANAT-S04-C02-U02",
+        "ANAT-S04-C02-U03",
+        "ANAT-S04-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S04-C03",
+      "sectionId": "S04",
+      "title": "Mediastinum 4",
+      "unitIds": [
+        "ANAT-S04-C03-U01",
+        "ANAT-S04-C03-U02",
+        "ANAT-S04-C03-U03",
+        "ANAT-S04-C03-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S04-C04",
+      "sectionId": "S04",
+      "title": "Heart and pericardium 7",
+      "unitIds": [
+        "ANAT-S04-C04-U01",
+        "ANAT-S04-C04-U02",
+        "ANAT-S04-C04-U03",
+        "ANAT-S04-C04-U04",
+        "ANAT-S04-C04-U05",
+        "ANAT-S04-C04-U06",
+        "ANAT-S04-C04-U07"
+      ]
+    },
+    {
+      "id": "ANAT-S04-C05",
+      "sectionId": "S04",
+      "title": "Thoracic imaging 3",
+      "unitIds": [
+        "ANAT-S04-C05-U01",
+        "ANAT-S04-C05-U02",
+        "ANAT-S04-C05-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C01",
+      "sectionId": "S05",
+      "title": "Abdominal wall 4",
+      "unitIds": [
+        "ANAT-S05-C01-U01",
+        "ANAT-S05-C01-U02",
+        "ANAT-S05-C01-U03",
+        "ANAT-S05-C01-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C02",
+      "sectionId": "S05",
+      "title": "Peritoneum and spaces 4",
+      "unitIds": [
+        "ANAT-S05-C02-U01",
+        "ANAT-S05-C02-U02",
+        "ANAT-S05-C02-U03",
+        "ANAT-S05-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C03",
+      "sectionId": "S05",
+      "title": "Gastrointestinal tract 5",
+      "unitIds": [
+        "ANAT-S05-C03-U01",
+        "ANAT-S05-C03-U02",
+        "ANAT-S05-C03-U03",
+        "ANAT-S05-C03-U04",
+        "ANAT-S05-C03-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C04",
+      "sectionId": "S05",
+      "title": "Solid viscera 4",
+      "unitIds": [
+        "ANAT-S05-C04-U01",
+        "ANAT-S05-C04-U02",
+        "ANAT-S05-C04-U03",
+        "ANAT-S05-C04-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C05",
+      "sectionId": "S05",
+      "title": "Posterior abdominal wall 4",
+      "unitIds": [
+        "ANAT-S05-C05-U01",
+        "ANAT-S05-C05-U02",
+        "ANAT-S05-C05-U03",
+        "ANAT-S05-C05-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S05-C06",
+      "sectionId": "S05",
+      "title": "Abdominal applied anatomy 4",
+      "unitIds": [
+        "ANAT-S05-C06-U01",
+        "ANAT-S05-C06-U02",
+        "ANAT-S05-C06-U03",
+        "ANAT-S05-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C01",
+      "sectionId": "S06",
+      "title": "Bony pelvis and pelvic walls 3",
+      "unitIds": [
+        "ANAT-S06-C01-U01",
+        "ANAT-S06-C01-U02",
+        "ANAT-S06-C01-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C02",
+      "sectionId": "S06",
+      "title": "Pelvic vessels, nerves and lymphatics 4",
+      "unitIds": [
+        "ANAT-S06-C02-U01",
+        "ANAT-S06-C02-U02",
+        "ANAT-S06-C02-U03",
+        "ANAT-S06-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C03",
+      "sectionId": "S06",
+      "title": "Urinary and gastrointestinal organs 4",
+      "unitIds": [
+        "ANAT-S06-C03-U01",
+        "ANAT-S06-C03-U02",
+        "ANAT-S06-C03-U03",
+        "ANAT-S06-C03-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C04",
+      "sectionId": "S06",
+      "title": "Male reproductive anatomy 4",
+      "unitIds": [
+        "ANAT-S06-C04-U01",
+        "ANAT-S06-C04-U02",
+        "ANAT-S06-C04-U03",
+        "ANAT-S06-C04-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C05",
+      "sectionId": "S06",
+      "title": "Female reproductive anatomy 4",
+      "unitIds": [
+        "ANAT-S06-C05-U01",
+        "ANAT-S06-C05-U02",
+        "ANAT-S06-C05-U03",
+        "ANAT-S06-C05-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S06-C06",
+      "sectionId": "S06",
+      "title": "Perineum 4",
+      "unitIds": [
+        "ANAT-S06-C06-U01",
+        "ANAT-S06-C06-U02",
+        "ANAT-S06-C06-U03",
+        "ANAT-S06-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C01",
+      "sectionId": "S07",
+      "title": "Skull, scalp and face 4",
+      "unitIds": [
+        "ANAT-S07-C01-U01",
+        "ANAT-S07-C01-U02",
+        "ANAT-S07-C01-U03",
+        "ANAT-S07-C01-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C02",
+      "sectionId": "S07",
+      "title": "Neck 4",
+      "unitIds": [
+        "ANAT-S07-C02-U01",
+        "ANAT-S07-C02-U02",
+        "ANAT-S07-C02-U03",
+        "ANAT-S07-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C03",
+      "sectionId": "S07",
+      "title": "Parotid and infratemporal region 4",
+      "unitIds": [
+        "ANAT-S07-C03-U01",
+        "ANAT-S07-C03-U02",
+        "ANAT-S07-C03-U03",
+        "ANAT-S07-C03-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C04",
+      "sectionId": "S07",
+      "title": "Oral cavity and pharynx 4",
+      "unitIds": [
+        "ANAT-S07-C04-U01",
+        "ANAT-S07-C04-U02",
+        "ANAT-S07-C04-U03",
+        "ANAT-S07-C04-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C05",
+      "sectionId": "S07",
+      "title": "Larynx and airway 3",
+      "unitIds": [
+        "ANAT-S07-C05-U01",
+        "ANAT-S07-C05-U02",
+        "ANAT-S07-C05-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C06",
+      "sectionId": "S07",
+      "title": "Nose, orbit and ear 4",
+      "unitIds": [
+        "ANAT-S07-C06-U01",
+        "ANAT-S07-C06-U02",
+        "ANAT-S07-C06-U03",
+        "ANAT-S07-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C07",
+      "sectionId": "S07",
+      "title": "Cranial nerve regional anatomy 4",
+      "unitIds": [
+        "ANAT-S07-C07-U01",
+        "ANAT-S07-C07-U02",
+        "ANAT-S07-C07-U03",
+        "ANAT-S07-C07-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S07-C08",
+      "sectionId": "S07",
+      "title": "Head & neck applied anatomy 3",
+      "unitIds": [
+        "ANAT-S07-C08-U01",
+        "ANAT-S07-C08-U02",
+        "ANAT-S07-C08-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C01",
+      "sectionId": "S08",
+      "title": "Neural organization and development 3",
+      "unitIds": [
+        "ANAT-S08-C01-U01",
+        "ANAT-S08-C01-U02",
+        "ANAT-S08-C01-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C02",
+      "sectionId": "S08",
+      "title": "Spinal cord 5",
+      "unitIds": [
+        "ANAT-S08-C02-U01",
+        "ANAT-S08-C02-U02",
+        "ANAT-S08-C02-U03",
+        "ANAT-S08-C02-U04",
+        "ANAT-S08-C02-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C03",
+      "sectionId": "S08",
+      "title": "Brainstem 5",
+      "unitIds": [
+        "ANAT-S08-C03-U01",
+        "ANAT-S08-C03-U02",
+        "ANAT-S08-C03-U03",
+        "ANAT-S08-C03-U04",
+        "ANAT-S08-C03-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C04",
+      "sectionId": "S08",
+      "title": "Cerebellum 2",
+      "unitIds": [
+        "ANAT-S08-C04-U01",
+        "ANAT-S08-C04-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C05",
+      "sectionId": "S08",
+      "title": "Diencephalon and basal ganglia 3",
+      "unitIds": [
+        "ANAT-S08-C05-U01",
+        "ANAT-S08-C05-U02",
+        "ANAT-S08-C05-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C06",
+      "sectionId": "S08",
+      "title": "Cerebral hemispheres 4",
+      "unitIds": [
+        "ANAT-S08-C06-U01",
+        "ANAT-S08-C06-U02",
+        "ANAT-S08-C06-U03",
+        "ANAT-S08-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C07",
+      "sectionId": "S08",
+      "title": "Ventricles and circulation 4",
+      "unitIds": [
+        "ANAT-S08-C07-U01",
+        "ANAT-S08-C07-U02",
+        "ANAT-S08-C07-U03",
+        "ANAT-S08-C07-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C08",
+      "sectionId": "S08",
+      "title": "Cranial nerves and special senses 5",
+      "unitIds": [
+        "ANAT-S08-C08-U01",
+        "ANAT-S08-C08-U02",
+        "ANAT-S08-C08-U03",
+        "ANAT-S08-C08-U04",
+        "ANAT-S08-C08-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S08-C09",
+      "sectionId": "S08",
+      "title": "Clinical neuroanatomy and imaging 3",
+      "unitIds": [
+        "ANAT-S08-C09-U01",
+        "ANAT-S08-C09-U02",
+        "ANAT-S08-C09-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C01",
+      "sectionId": "S09",
+      "title": "General embryology 6",
+      "unitIds": [
+        "ANAT-S09-C01-U01",
+        "ANAT-S09-C01-U02",
+        "ANAT-S09-C01-U03",
+        "ANAT-S09-C01-U04",
+        "ANAT-S09-C01-U05",
+        "ANAT-S09-C01-U06"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C02",
+      "sectionId": "S09",
+      "title": "Cardiovascular embryology 4",
+      "unitIds": [
+        "ANAT-S09-C02-U01",
+        "ANAT-S09-C02-U02",
+        "ANAT-S09-C02-U03",
+        "ANAT-S09-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C03",
+      "sectionId": "S09",
+      "title": "Respiratory and diaphragm development 3",
+      "unitIds": [
+        "ANAT-S09-C03-U01",
+        "ANAT-S09-C03-U02",
+        "ANAT-S09-C03-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C04",
+      "sectionId": "S09",
+      "title": "Digestive system development 5",
+      "unitIds": [
+        "ANAT-S09-C04-U01",
+        "ANAT-S09-C04-U02",
+        "ANAT-S09-C04-U03",
+        "ANAT-S09-C04-U04",
+        "ANAT-S09-C04-U05"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C05",
+      "sectionId": "S09",
+      "title": "Urogenital development 3",
+      "unitIds": [
+        "ANAT-S09-C05-U01",
+        "ANAT-S09-C05-U02",
+        "ANAT-S09-C05-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C06",
+      "sectionId": "S09",
+      "title": "Head and neck development 4",
+      "unitIds": [
+        "ANAT-S09-C06-U01",
+        "ANAT-S09-C06-U02",
+        "ANAT-S09-C06-U03",
+        "ANAT-S09-C06-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C07",
+      "sectionId": "S09",
+      "title": "Limb and musculoskeletal development 4",
+      "unitIds": [
+        "ANAT-S09-C07-U01",
+        "ANAT-S09-C07-U02",
+        "ANAT-S09-C07-U03",
+        "ANAT-S09-C07-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S09-C08",
+      "sectionId": "S09",
+      "title": "Central nervous system development 3",
+      "unitIds": [
+        "ANAT-S09-C08-U01",
+        "ANAT-S09-C08-U02",
+        "ANAT-S09-C08-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C01",
+      "sectionId": "S10",
+      "title": "Methods and basic tissues 6",
+      "unitIds": [
+        "ANAT-S10-C01-U01",
+        "ANAT-S10-C01-U02",
+        "ANAT-S10-C01-U03",
+        "ANAT-S10-C01-U04",
+        "ANAT-S10-C01-U05",
+        "ANAT-S10-C01-U06"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C02",
+      "sectionId": "S10",
+      "title": "Cardiovascular and lymphoid tissues 3",
+      "unitIds": [
+        "ANAT-S10-C02-U01",
+        "ANAT-S10-C02-U02",
+        "ANAT-S10-C02-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C03",
+      "sectionId": "S10",
+      "title": "Respiratory system 2",
+      "unitIds": [
+        "ANAT-S10-C03-U01",
+        "ANAT-S10-C03-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C04",
+      "sectionId": "S10",
+      "title": "Digestive system 4",
+      "unitIds": [
+        "ANAT-S10-C04-U01",
+        "ANAT-S10-C04-U02",
+        "ANAT-S10-C04-U03",
+        "ANAT-S10-C04-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C05",
+      "sectionId": "S10",
+      "title": "Urinary and endocrine systems 3",
+      "unitIds": [
+        "ANAT-S10-C05-U01",
+        "ANAT-S10-C05-U02",
+        "ANAT-S10-C05-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C06",
+      "sectionId": "S10",
+      "title": "Reproductive system 3",
+      "unitIds": [
+        "ANAT-S10-C06-U01",
+        "ANAT-S10-C06-U02",
+        "ANAT-S10-C06-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C07",
+      "sectionId": "S10",
+      "title": "Integument and special senses 4",
+      "unitIds": [
+        "ANAT-S10-C07-U01",
+        "ANAT-S10-C07-U02",
+        "ANAT-S10-C07-U03",
+        "ANAT-S10-C07-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S10-C08",
+      "sectionId": "S10",
+      "title": "Histology slide identification 2",
+      "unitIds": [
+        "ANAT-S10-C08-U01",
+        "ANAT-S10-C08-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S11-C01",
+      "sectionId": "S11",
+      "title": "Foundations 3",
+      "unitIds": [
+        "ANAT-S11-C01-U01",
+        "ANAT-S11-C01-U02",
+        "ANAT-S11-C01-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S11-C02",
+      "sectionId": "S11",
+      "title": "Inheritance and pedigree analysis 4",
+      "unitIds": [
+        "ANAT-S11-C02-U01",
+        "ANAT-S11-C02-U02",
+        "ANAT-S11-C02-U03",
+        "ANAT-S11-C02-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S11-C03",
+      "sectionId": "S11",
+      "title": "Chromosomal and molecular disorders 4",
+      "unitIds": [
+        "ANAT-S11-C03-U01",
+        "ANAT-S11-C03-U02",
+        "ANAT-S11-C03-U03",
+        "ANAT-S11-C03-U04"
+      ]
+    },
+    {
+      "id": "ANAT-S11-C04",
+      "sectionId": "S11",
+      "title": "Clinical genetics and testing 3",
+      "unitIds": [
+        "ANAT-S11-C04-U01",
+        "ANAT-S11-C04-U02",
+        "ANAT-S11-C04-U03"
+      ]
+    },
+    {
+      "id": "ANAT-S12-C01",
+      "sectionId": "S12",
+      "title": "Anatomical examination 2",
+      "unitIds": [
+        "ANAT-S12-C01-U01",
+        "ANAT-S12-C01-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S12-C02",
+      "sectionId": "S12",
+      "title": "Cross-sectional anatomy 2",
+      "unitIds": [
+        "ANAT-S12-C02-U01",
+        "ANAT-S12-C02-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S12-C03",
+      "sectionId": "S12",
+      "title": "Procedural anatomy 2",
+      "unitIds": [
+        "ANAT-S12-C03-U01",
+        "ANAT-S12-C03-U02"
+      ]
+    },
+    {
+      "id": "ANAT-S12-C04",
+      "sectionId": "S12",
+      "title": "Integrated case anatomy 3",
+      "unitIds": [
+        "ANAT-S12-C04-U01",
+        "ANAT-S12-C04-U02",
+        "ANAT-S12-C04-U03"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ANAT-S01-C01-U01",
+      "chapterId": "ANAT-S01-C01",
+      "title": "Anatomical position & terms / anatomical planes and axes",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C01-U02",
+      "chapterId": "ANAT-S01-C01",
+      "title": "Movements, laterality and orientation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C01-U03",
+      "chapterId": "ANAT-S01-C01",
+      "title": "Surface landmarks & body regions",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C02-U01",
+      "chapterId": "ANAT-S01-C02",
+      "title": "Basic tissue organization",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C02-U02",
+      "chapterId": "ANAT-S01-C02",
+      "title": "Epithelial and connective tissue overview",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C02-U03",
+      "chapterId": "ANAT-S01-C02",
+      "title": "Cartilage types & distribution",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C03-U01",
+      "chapterId": "ANAT-S01-C03",
+      "title": "Bone classification, morphology and vascular supply",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C03-U02",
+      "chapterId": "ANAT-S01-C03",
+      "title": "Ossification, growth plates and age estimation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C03-U03",
+      "chapterId": "ANAT-S01-C03",
+      "title": "Bone marrow, sesamoid bones & clinical relevance",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C04-U01",
+      "chapterId": "ANAT-S01-C04",
+      "title": "Joint classification and movements",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C04-U02",
+      "chapterId": "ANAT-S01-C04",
+      "title": "Synovial joint structure, stability and biomechanics",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C04-U03",
+      "chapterId": "ANAT-S01-C04",
+      "title": "Hilton’s law and joint innervation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C05-U01",
+      "chapterId": "ANAT-S01-C05",
+      "title": "Skeletal muscle structure / tendons and aponeuroses",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C05-U02",
+      "chapterId": "ANAT-S01-C05",
+      "title": "Muscle actions, architecture and innervation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C05-U03",
+      "chapterId": "ANAT-S01-C05",
+      "title": "Skin, dermatomes and superficial fascia",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C05-U04",
+      "chapterId": "ANAT-S01-C05",
+      "title": "Deep fascia, compartments and surgical incisions",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C06-U01",
+      "chapterId": "ANAT-S01-C06",
+      "title": "Arterial and venous patterns",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C06-U02",
+      "chapterId": "ANAT-S01-C06",
+      "title": "Lymphatic organization and lymph nodes",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C06-U03",
+      "chapterId": "ANAT-S01-C06",
+      "title": "Peripheral nerves, plexuses and dermatomes",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C06-U04",
+      "chapterId": "ANAT-S01-C06",
+      "title": "Autonomic nervous system overview",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C07-U01",
+      "chapterId": "ANAT-S01-C07",
+      "title": "Anatomical orientation on radiographs, CT, MRI and ultrasound",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S01-C07-U02",
+      "chapterId": "ANAT-S01-C07",
+      "title": "Surface and sectional anatomy conventions",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C01-U01",
+      "chapterId": "ANAT-S02-C01",
+      "title": "Clavicle & scapula osteology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C01-U02",
+      "chapterId": "ANAT-S02-C01",
+      "title": "Pectoral muscles / clavipectoral fascia",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C01-U03",
+      "chapterId": "ANAT-S02-C01",
+      "title": "Breast anatomy & lymphatic drainage",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C01-U04",
+      "chapterId": "ANAT-S02-C01",
+      "title": "Shoulder joint and rotator cuff",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C02-U01",
+      "chapterId": "ANAT-S02-C02",
+      "title": "Boundaries and contents of axilla",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C02-U02",
+      "chapterId": "ANAT-S02-C02",
+      "title": "Axillary artery / axillary vein",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C02-U03",
+      "chapterId": "ANAT-S02-C02",
+      "title": "Axillary lymph nodes and clinical drainage",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C02-U04",
+      "chapterId": "ANAT-S02-C02",
+      "title": "Brachial plexus roots, trunks, divisions, cords and branches",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C03-U01",
+      "chapterId": "ANAT-S02-C03",
+      "title": "Humerus osteology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C03-U02",
+      "chapterId": "ANAT-S02-C03",
+      "title": "Anterior & posterior arm compartments",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C03-U03",
+      "chapterId": "ANAT-S02-C03",
+      "title": "Brachial artery and collateral circulation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C03-U04",
+      "chapterId": "ANAT-S02-C03",
+      "title": "Cubital fossa and venepuncture anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C03-U05",
+      "chapterId": "ANAT-S02-C03",
+      "title": "Elbow joint and carrying angle",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C04-U01",
+      "chapterId": "ANAT-S02-C04",
+      "title": "Radius & ulna osteology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C04-U02",
+      "chapterId": "ANAT-S02-C04",
+      "title": "Anterior forearm muscles and innervation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C04-U03",
+      "chapterId": "ANAT-S02-C04",
+      "title": "Posterior forearm muscles and innervation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C04-U04",
+      "chapterId": "ANAT-S02-C04",
+      "title": "Radial and ulnar arteries",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C04-U05",
+      "chapterId": "ANAT-S02-C04",
+      "title": "Radioulnar joints and movements",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U01",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Carpal bones and wrist joint",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U02",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Carpal tunnel / flexor retinaculum",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U03",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Thenar and hypothenar muscles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U04",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Intrinsic muscles of hand",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U05",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Palmar arches and digital blood supply",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C05-U06",
+      "chapterId": "ANAT-S02-C05",
+      "title": "Cutaneous innervation and sensory mapping",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C06-U01",
+      "chapterId": "ANAT-S02-C06",
+      "title": "Median, ulnar and radial nerve lesions",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C06-U02",
+      "chapterId": "ANAT-S02-C06",
+      "title": "Brachial plexus injury patterns",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C06-U03",
+      "chapterId": "ANAT-S02-C06",
+      "title": "Common fractures and associated neurovascular injuries",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S02-C06-U04",
+      "chapterId": "ANAT-S02-C06",
+      "title": "Surface anatomy and upper-limb imaging",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C01-U01",
+      "chapterId": "ANAT-S03-C01",
+      "title": "Hip bone and femur osteology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C01-U02",
+      "chapterId": "ANAT-S03-C01",
+      "title": "Hip joint, ligaments and stability",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C01-U03",
+      "chapterId": "ANAT-S03-C01",
+      "title": "Gluteal muscles and sciatic nerve",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C01-U04",
+      "chapterId": "ANAT-S03-C01",
+      "title": "Gluteal neurovascular anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C02-U01",
+      "chapterId": "ANAT-S03-C02",
+      "title": "Anterior thigh compartment",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C02-U02",
+      "chapterId": "ANAT-S03-C02",
+      "title": "Medial thigh compartment",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C02-U03",
+      "chapterId": "ANAT-S03-C02",
+      "title": "Posterior thigh compartment",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C02-U04",
+      "chapterId": "ANAT-S03-C02",
+      "title": "Femoral triangle / femoral sheath",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C02-U05",
+      "chapterId": "ANAT-S03-C02",
+      "title": "Adductor canal and femoral vessels",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C03-U01",
+      "chapterId": "ANAT-S03-C03",
+      "title": "Knee joint, cruciate and collateral ligaments",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C03-U02",
+      "chapterId": "ANAT-S03-C03",
+      "title": "Menisci, bursae and locking mechanisms",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C03-U03",
+      "chapterId": "ANAT-S03-C03",
+      "title": "Popliteal fossa and contents",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C03-U04",
+      "chapterId": "ANAT-S03-C03",
+      "title": "Patella and extensor mechanism",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C04-U01",
+      "chapterId": "ANAT-S03-C04",
+      "title": "Tibia & fibula osteology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C04-U02",
+      "chapterId": "ANAT-S03-C04",
+      "title": "Anterior leg compartment",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C04-U03",
+      "chapterId": "ANAT-S03-C04",
+      "title": "Lateral leg compartment",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C04-U04",
+      "chapterId": "ANAT-S03-C04",
+      "title": "Posterior leg compartments",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C04-U05",
+      "chapterId": "ANAT-S03-C04",
+      "title": "Tibial, common fibular and deep fibular nerves",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C05-U01",
+      "chapterId": "ANAT-S03-C05",
+      "title": "Ankle joint and ligaments",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C05-U02",
+      "chapterId": "ANAT-S03-C05",
+      "title": "Tarsal bones and joints",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C05-U03",
+      "chapterId": "ANAT-S03-C05",
+      "title": "Arches of foot and support",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C05-U04",
+      "chapterId": "ANAT-S03-C05",
+      "title": "Plantar compartments and intrinsic muscles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C05-U05",
+      "chapterId": "ANAT-S03-C05",
+      "title": "Sole neurovascular anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C06-U01",
+      "chapterId": "ANAT-S03-C06",
+      "title": "Femoral, obturator, sciatic and fibular nerve lesions",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C06-U02",
+      "chapterId": "ANAT-S03-C06",
+      "title": "Vascular pathways and pulse points",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C06-U03",
+      "chapterId": "ANAT-S03-C06",
+      "title": "Common fractures, compartment syndrome, gait abnormalities",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S03-C06-U04",
+      "chapterId": "ANAT-S03-C06",
+      "title": "Surface and radiological anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C01-U01",
+      "chapterId": "ANAT-S04-C01",
+      "title": "Thoracic cage, sternum and ribs",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C01-U02",
+      "chapterId": "ANAT-S04-C01",
+      "title": "Intercostal spaces, nerves and vessels",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C01-U03",
+      "chapterId": "ANAT-S04-C01",
+      "title": "Diaphragm anatomy and openings",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C01-U04",
+      "chapterId": "ANAT-S04-C01",
+      "title": "Surface markings and thoracic imaging",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C02-U01",
+      "chapterId": "ANAT-S04-C02",
+      "title": "Pleura and pleural recesses",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C02-U02",
+      "chapterId": "ANAT-S04-C02",
+      "title": "Lungs, lobes, fissures and bronchopulmonary segments",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C02-U03",
+      "chapterId": "ANAT-S04-C02",
+      "title": "Bronchial tree and pulmonary circulation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C02-U04",
+      "chapterId": "ANAT-S04-C02",
+      "title": "Lymphatic drainage and clinical pleural procedures",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C03-U01",
+      "chapterId": "ANAT-S04-C03",
+      "title": "Mediastinal divisions / contents",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C03-U02",
+      "chapterId": "ANAT-S04-C03",
+      "title": "Superior mediastinum, thymus and great vessels",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C03-U03",
+      "chapterId": "ANAT-S04-C03",
+      "title": "Esophagus, thoracic duct and azygos system",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C03-U04",
+      "chapterId": "ANAT-S04-C03",
+      "title": "Vagus and phrenic nerves",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U01",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Pericardium, sinuses and pericardial recesses",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U02",
+      "chapterId": "ANAT-S04-C04",
+      "title": "External heart, surfaces and borders",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U03",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Heart chambers and septa",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U04",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Cardiac valves and supporting structures",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U05",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Coronary arteries, cardiac veins and dominance",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U06",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Conduction system and autonomic innervation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C04-U07",
+      "chapterId": "ANAT-S04-C04",
+      "title": "Congenital and clinical cardiac anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C05-U01",
+      "chapterId": "ANAT-S04-C05",
+      "title": "Chest radiograph interpretation basics",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C05-U02",
+      "chapterId": "ANAT-S04-C05",
+      "title": "CT and cross-sectional mediastinal anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S04-C05-U03",
+      "chapterId": "ANAT-S04-C05",
+      "title": "Imaging correlations for lungs and heart",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C01-U01",
+      "chapterId": "ANAT-S05-C01",
+      "title": "Anterolateral abdominal wall layers and muscles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C01-U02",
+      "chapterId": "ANAT-S05-C01",
+      "title": "Rectus sheath and arcuate line",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C01-U03",
+      "chapterId": "ANAT-S05-C01",
+      "title": "Inguinal canal and hernia anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C01-U04",
+      "chapterId": "ANAT-S05-C01",
+      "title": "Umbilicus and abdominal surface anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C02-U01",
+      "chapterId": "ANAT-S05-C02",
+      "title": "Peritoneum, mesenteries and ligaments",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C02-U02",
+      "chapterId": "ANAT-S05-C02",
+      "title": "Greater and lesser sacs",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C02-U03",
+      "chapterId": "ANAT-S05-C02",
+      "title": "Peritoneal spaces and fluid spread",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C02-U04",
+      "chapterId": "ANAT-S05-C02",
+      "title": "Retroperitoneal compartments",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C03-U01",
+      "chapterId": "ANAT-S05-C03",
+      "title": "Abdominal esophagus and stomach",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C03-U02",
+      "chapterId": "ANAT-S05-C03",
+      "title": "Duodenum and small intestine",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C03-U03",
+      "chapterId": "ANAT-S05-C03",
+      "title": "Cecum, appendix and colon",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C03-U04",
+      "chapterId": "ANAT-S05-C03",
+      "title": "Rectum anatomy (linked to pelvis)",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C03-U05",
+      "chapterId": "ANAT-S05-C03",
+      "title": "GI vascular territories and portal circulation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C04-U01",
+      "chapterId": "ANAT-S05-C04",
+      "title": "Liver segments, ligaments and blood supply",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C04-U02",
+      "chapterId": "ANAT-S05-C04",
+      "title": "Biliary apparatus and extrahepatic ducts",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C04-U03",
+      "chapterId": "ANAT-S05-C04",
+      "title": "Pancreas and pancreatic duct anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C04-U04",
+      "chapterId": "ANAT-S05-C04",
+      "title": "Spleen anatomy and clinical relations",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C05-U01",
+      "chapterId": "ANAT-S05-C05",
+      "title": "Kidneys, ureters and suprarenal glands",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C05-U02",
+      "chapterId": "ANAT-S05-C05",
+      "title": "Abdominal aorta and branches",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C05-U03",
+      "chapterId": "ANAT-S05-C05",
+      "title": "Inferior vena cava and tributaries",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C05-U04",
+      "chapterId": "ANAT-S05-C05",
+      "title": "Lumbar plexus and posterior abdominal muscles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C06-U01",
+      "chapterId": "ANAT-S05-C06",
+      "title": "Portosystemic anastomoses",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C06-U02",
+      "chapterId": "ANAT-S05-C06",
+      "title": "Clinical anatomy of appendicitis and hernias",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C06-U03",
+      "chapterId": "ANAT-S05-C06",
+      "title": "Surface landmarks and abdominal imaging",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S05-C06-U04",
+      "chapterId": "ANAT-S05-C06",
+      "title": "Common surgical and procedural approaches",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C01-U01",
+      "chapterId": "ANAT-S06-C01",
+      "title": "Bony pelvis, diameters and sex differences",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C01-U02",
+      "chapterId": "ANAT-S06-C01",
+      "title": "Pelvic joints, ligaments and walls",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C01-U03",
+      "chapterId": "ANAT-S06-C01",
+      "title": "Pelvic floor and supporting musculature",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C02-U01",
+      "chapterId": "ANAT-S06-C02",
+      "title": "Internal iliac artery and branches",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C02-U02",
+      "chapterId": "ANAT-S06-C02",
+      "title": "Pelvic venous plexuses",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C02-U03",
+      "chapterId": "ANAT-S06-C02",
+      "title": "Sacral plexus and pelvic autonomic nerves",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C02-U04",
+      "chapterId": "ANAT-S06-C02",
+      "title": "Pelvic lymphatic drainage",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C03-U01",
+      "chapterId": "ANAT-S06-C03",
+      "title": "Urinary bladder and urethra",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C03-U02",
+      "chapterId": "ANAT-S06-C03",
+      "title": "Pelvic ureter and anatomical relations",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C03-U03",
+      "chapterId": "ANAT-S06-C03",
+      "title": "Rectum and anal canal",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C03-U04",
+      "chapterId": "ANAT-S06-C03",
+      "title": "Anal sphincters and continence",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C04-U01",
+      "chapterId": "ANAT-S06-C04",
+      "title": "Prostate, seminal vesicles and ductal pathways",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C04-U02",
+      "chapterId": "ANAT-S06-C04",
+      "title": "Testis, epididymis and spermatic cord",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C04-U03",
+      "chapterId": "ANAT-S06-C04",
+      "title": "Penis and scrotum",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C04-U04",
+      "chapterId": "ANAT-S06-C04",
+      "title": "Applied male pelvic anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C05-U01",
+      "chapterId": "ANAT-S06-C05",
+      "title": "Uterus, cervix and supporting ligaments",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C05-U02",
+      "chapterId": "ANAT-S06-C05",
+      "title": "Uterine tubes and ovaries",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C05-U03",
+      "chapterId": "ANAT-S06-C05",
+      "title": "Vagina and vulva",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C05-U04",
+      "chapterId": "ANAT-S06-C05",
+      "title": "Peritoneal pouches and obstetric pelvic anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C06-U01",
+      "chapterId": "ANAT-S06-C06",
+      "title": "Perineal boundaries and triangles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C06-U02",
+      "chapterId": "ANAT-S06-C06",
+      "title": "Urogenital diaphragm and perineal pouches",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C06-U03",
+      "chapterId": "ANAT-S06-C06",
+      "title": "Pudendal neurovascular structures",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S06-C06-U04",
+      "chapterId": "ANAT-S06-C06",
+      "title": "Ischioanal fossa and clinical anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C01-U01",
+      "chapterId": "ANAT-S07-C01",
+      "title": "Skull bones, sutures and foramina",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C01-U02",
+      "chapterId": "ANAT-S07-C01",
+      "title": "Scalp layers and clinical spread",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C01-U03",
+      "chapterId": "ANAT-S07-C01",
+      "title": "Facial muscles and facial nerve",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C01-U04",
+      "chapterId": "ANAT-S07-C01",
+      "title": "Facial vascular supply and danger area",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C02-U01",
+      "chapterId": "ANAT-S07-C02",
+      "title": "Cervical fascia and spaces",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C02-U02",
+      "chapterId": "ANAT-S07-C02",
+      "title": "Triangles of neck and contents",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C02-U03",
+      "chapterId": "ANAT-S07-C02",
+      "title": "Carotid sheath and major vessels",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C02-U04",
+      "chapterId": "ANAT-S07-C02",
+      "title": "Cervical plexus and cervical sympathetic chain",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C03-U01",
+      "chapterId": "ANAT-S07-C03",
+      "title": "Parotid gland and relations",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C03-U02",
+      "chapterId": "ANAT-S07-C03",
+      "title": "Temporomandibular joint and mastication",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C03-U03",
+      "chapterId": "ANAT-S07-C03",
+      "title": "Infratemporal fossa and pterygoid muscles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C03-U04",
+      "chapterId": "ANAT-S07-C03",
+      "title": "Maxillary artery and mandibular nerve",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C04-U01",
+      "chapterId": "ANAT-S07-C04",
+      "title": "Oral cavity, palate and tongue",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C04-U02",
+      "chapterId": "ANAT-S07-C04",
+      "title": "Salivary glands and their ducts",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C04-U03",
+      "chapterId": "ANAT-S07-C04",
+      "title": "Pharynx and pharyngeal muscles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C04-U04",
+      "chapterId": "ANAT-S07-C04",
+      "title": "Tonsillar region and lymphatic drainage",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C05-U01",
+      "chapterId": "ANAT-S07-C05",
+      "title": "Laryngeal cartilages, joints and muscles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C05-U02",
+      "chapterId": "ANAT-S07-C05",
+      "title": "Innervation, airway and phonation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C05-U03",
+      "chapterId": "ANAT-S07-C05",
+      "title": "Trachea and cervical esophagus",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C06-U01",
+      "chapterId": "ANAT-S07-C06",
+      "title": "Nasal cavity and paranasal sinuses",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C06-U02",
+      "chapterId": "ANAT-S07-C06",
+      "title": "Orbit and extraocular muscles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C06-U03",
+      "chapterId": "ANAT-S07-C06",
+      "title": "External, middle and inner ear",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C06-U04",
+      "chapterId": "ANAT-S07-C06",
+      "title": "Auditory and vestibular pathways (linked to neuroanatomy)",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C07-U01",
+      "chapterId": "ANAT-S07-C07",
+      "title": "Trigeminal nerve and branches",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C07-U02",
+      "chapterId": "ANAT-S07-C07",
+      "title": "Facial nerve in head and neck",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C07-U03",
+      "chapterId": "ANAT-S07-C07",
+      "title": "Glossopharyngeal, vagus and accessory nerves",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C07-U04",
+      "chapterId": "ANAT-S07-C07",
+      "title": "Hypoglossal nerve and tongue motor supply",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C08-U01",
+      "chapterId": "ANAT-S07-C08",
+      "title": "Cervical lymph node groups",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C08-U02",
+      "chapterId": "ANAT-S07-C08",
+      "title": "Common nerve lesions and clinical examinations",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S07-C08-U03",
+      "chapterId": "ANAT-S07-C08",
+      "title": "Head and neck sections, endoscopic and radiologic views",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C01-U01",
+      "chapterId": "ANAT-S08-C01",
+      "title": "CNS/PNS organization / gray and white matter",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C01-U02",
+      "chapterId": "ANAT-S08-C01",
+      "title": "Meninges and cerebrospinal fluid basics",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C01-U03",
+      "chapterId": "ANAT-S08-C01",
+      "title": "Neurulation and neural tube overview (linked to embryology)",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C02-U01",
+      "chapterId": "ANAT-S08-C02",
+      "title": "External and internal spinal cord anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C02-U02",
+      "chapterId": "ANAT-S08-C02",
+      "title": "Ascending sensory pathways",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C02-U03",
+      "chapterId": "ANAT-S08-C02",
+      "title": "Descending motor pathways",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C02-U04",
+      "chapterId": "ANAT-S08-C02",
+      "title": "Spinal reflexes and segmental organization",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C02-U05",
+      "chapterId": "ANAT-S08-C02",
+      "title": "Spinal vascular supply and syndromes",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C03-U01",
+      "chapterId": "ANAT-S08-C03",
+      "title": "Medulla: external and internal anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C03-U02",
+      "chapterId": "ANAT-S08-C03",
+      "title": "Pons: external and internal anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C03-U03",
+      "chapterId": "ANAT-S08-C03",
+      "title": "Midbrain: external and internal anatomy",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C03-U04",
+      "chapterId": "ANAT-S08-C03",
+      "title": "Brainstem nuclei and long tracts",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C03-U05",
+      "chapterId": "ANAT-S08-C03",
+      "title": "Brainstem vascular syndromes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C04-U01",
+      "chapterId": "ANAT-S08-C04",
+      "title": "Cerebellar lobes, nuclei and peduncles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C04-U02",
+      "chapterId": "ANAT-S08-C04",
+      "title": "Cerebellar circuitry and clinical localization",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C05-U01",
+      "chapterId": "ANAT-S08-C05",
+      "title": "Thalamus and major connections",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C05-U02",
+      "chapterId": "ANAT-S08-C05",
+      "title": "Hypothalamus and limbic connections",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C05-U03",
+      "chapterId": "ANAT-S08-C05",
+      "title": "Basal ganglia anatomy and circuits",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C06-U01",
+      "chapterId": "ANAT-S08-C06",
+      "title": "Cerebral lobes, sulci and gyri",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C06-U02",
+      "chapterId": "ANAT-S08-C06",
+      "title": "Functional cortical areas",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C06-U03",
+      "chapterId": "ANAT-S08-C06",
+      "title": "Internal capsule and white matter pathways",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C06-U04",
+      "chapterId": "ANAT-S08-C06",
+      "title": "Limbic system and memory pathways",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C07-U01",
+      "chapterId": "ANAT-S08-C07",
+      "title": "Ventricular system and CSF circulation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C07-U02",
+      "chapterId": "ANAT-S08-C07",
+      "title": "Meninges, dural sinuses and intracranial spaces",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C07-U03",
+      "chapterId": "ANAT-S08-C07",
+      "title": "Cerebral arterial circulation and circle of Willis",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C07-U04",
+      "chapterId": "ANAT-S08-C07",
+      "title": "Venous drainage and blood-brain barrier",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C08-U01",
+      "chapterId": "ANAT-S08-C08",
+      "title": "Cranial nerve nuclei and brainstem exits",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C08-U02",
+      "chapterId": "ANAT-S08-C08",
+      "title": "Visual pathway and pupillary reflexes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C08-U03",
+      "chapterId": "ANAT-S08-C08",
+      "title": "Auditory and vestibular pathways",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C08-U04",
+      "chapterId": "ANAT-S08-C08",
+      "title": "Olfaction and gustation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C08-U05",
+      "chapterId": "ANAT-S08-C08",
+      "title": "Neuroanatomical lesion localization",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C09-U01",
+      "chapterId": "ANAT-S08-C09",
+      "title": "Cross-sectional brain and spinal imaging",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C09-U02",
+      "chapterId": "ANAT-S08-C09",
+      "title": "Stroke localization and major syndromes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S08-C09-U03",
+      "chapterId": "ANAT-S08-C09",
+      "title": "Hydrocephalus, raised intracranial pressure and herniation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U01",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Gametogenesis / fertilization",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U02",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Cleavage, implantation and bilaminar disc",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U03",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Gastrulation, germ layers and neurulation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U04",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Folding of embryo and body cavities",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U05",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Placenta, membranes, umbilical cord and twins",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C01-U06",
+      "chapterId": "ANAT-S09-C01",
+      "title": "Teratogens, congenital malformations and prenatal screening",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C02-U01",
+      "chapterId": "ANAT-S09-C02",
+      "title": "Heart tube formation and looping",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C02-U02",
+      "chapterId": "ANAT-S09-C02",
+      "title": "Septation and valve development",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C02-U03",
+      "chapterId": "ANAT-S09-C02",
+      "title": "Aortic arches and great-vessel development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C02-U04",
+      "chapterId": "ANAT-S09-C02",
+      "title": "Fetal circulation and postnatal changes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C03-U01",
+      "chapterId": "ANAT-S09-C03",
+      "title": "Respiratory diverticulum and branching",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C03-U02",
+      "chapterId": "ANAT-S09-C03",
+      "title": "Pleural cavities and diaphragm development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C03-U03",
+      "chapterId": "ANAT-S09-C03",
+      "title": "Congenital respiratory and diaphragmatic anomalies",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C04-U01",
+      "chapterId": "ANAT-S09-C04",
+      "title": "Foregut derivatives",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C04-U02",
+      "chapterId": "ANAT-S09-C04",
+      "title": "Midgut rotation and fixation",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C04-U03",
+      "chapterId": "ANAT-S09-C04",
+      "title": "Hindgut and cloacal development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C04-U04",
+      "chapterId": "ANAT-S09-C04",
+      "title": "Liver, pancreas and biliary development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C04-U05",
+      "chapterId": "ANAT-S09-C04",
+      "title": "GI congenital anomalies",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C05-U01",
+      "chapterId": "ANAT-S09-C05",
+      "title": "Kidney ascent and urinary tract development",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C05-U02",
+      "chapterId": "ANAT-S09-C05",
+      "title": "Gonadal differentiation and genital duct systems",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C05-U03",
+      "chapterId": "ANAT-S09-C05",
+      "title": "External genitalia and congenital abnormalities",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C06-U01",
+      "chapterId": "ANAT-S09-C06",
+      "title": "Pharyngeal arches, pouches, clefts and membranes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C06-U02",
+      "chapterId": "ANAT-S09-C06",
+      "title": "Face, palate and tongue development",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C06-U03",
+      "chapterId": "ANAT-S09-C06",
+      "title": "Thyroid, pituitary and ear development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C06-U04",
+      "chapterId": "ANAT-S09-C06",
+      "title": "Congenital anomalies of head and neck",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C07-U01",
+      "chapterId": "ANAT-S09-C07",
+      "title": "Limb buds, rotation and digit development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C07-U02",
+      "chapterId": "ANAT-S09-C07",
+      "title": "Somites and skeletal muscle origins",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C07-U03",
+      "chapterId": "ANAT-S09-C07",
+      "title": "Vertebral column and skeletal ossification",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C07-U04",
+      "chapterId": "ANAT-S09-C07",
+      "title": "Developmental limb anomalies",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C08-U01",
+      "chapterId": "ANAT-S09-C08",
+      "title": "Neural tube and brain vesicles",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C08-U02",
+      "chapterId": "ANAT-S09-C08",
+      "title": "Spinal cord and brain development",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S09-C08-U03",
+      "chapterId": "ANAT-S09-C08",
+      "title": "Neural crest derivatives and related anomalies",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U01",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Microscopy, staining and tissue preparation",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U02",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Epithelial tissue types and junctions",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U03",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Connective tissue, collagen, elastic fibers",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U04",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Adipose tissue and cartilage / bone microstructure",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U05",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Muscle tissue types",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C01-U06",
+      "chapterId": "ANAT-S10-C01",
+      "title": "Nervous tissue, neurons and glia",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C02-U01",
+      "chapterId": "ANAT-S10-C02",
+      "title": "Cardiac muscle / vascular wall histology",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C02-U02",
+      "chapterId": "ANAT-S10-C02",
+      "title": "Lymph nodes, spleen and thymus",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C02-U03",
+      "chapterId": "ANAT-S10-C02",
+      "title": "Bone marrow and hematopoietic tissues",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C03-U01",
+      "chapterId": "ANAT-S10-C03",
+      "title": "Trachea and bronchial tree epithelium",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C03-U02",
+      "chapterId": "ANAT-S10-C03",
+      "title": "Bronchioles, alveoli and blood-air barrier",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C04-U01",
+      "chapterId": "ANAT-S10-C04",
+      "title": "General GI wall layers",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C04-U02",
+      "chapterId": "ANAT-S10-C04",
+      "title": "Esophagus and stomach histology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C04-U03",
+      "chapterId": "ANAT-S10-C04",
+      "title": "Small intestine and large intestine",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C04-U04",
+      "chapterId": "ANAT-S10-C04",
+      "title": "Liver, gallbladder and pancreas",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C05-U01",
+      "chapterId": "ANAT-S10-C05",
+      "title": "Kidney cortex, medulla and nephron",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C05-U02",
+      "chapterId": "ANAT-S10-C05",
+      "title": "Ureter and urinary bladder histology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C05-U03",
+      "chapterId": "ANAT-S10-C05",
+      "title": "Pituitary, thyroid, parathyroid and adrenal glands",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C06-U01",
+      "chapterId": "ANAT-S10-C06",
+      "title": "Testis, epididymis and accessory glands",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C06-U02",
+      "chapterId": "ANAT-S10-C06",
+      "title": "Ovary, uterine tube, uterus and cervix",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C06-U03",
+      "chapterId": "ANAT-S10-C06",
+      "title": "Placenta and mammary gland histology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C07-U01",
+      "chapterId": "ANAT-S10-C07",
+      "title": "Skin appendages and sensory receptors",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C07-U02",
+      "chapterId": "ANAT-S10-C07",
+      "title": "Cornea, retina and eye layers",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C07-U03",
+      "chapterId": "ANAT-S10-C07",
+      "title": "Inner ear microscopic anatomy",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C07-U04",
+      "chapterId": "ANAT-S10-C07",
+      "title": "Peripheral nerve and receptor histology",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C08-U01",
+      "chapterId": "ANAT-S10-C08",
+      "title": "Normal slide identification and key differential features",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S10-C08-U02",
+      "chapterId": "ANAT-S10-C08",
+      "title": "Histology-image-based NEET-PG practice",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C01-U01",
+      "chapterId": "ANAT-S11-C01",
+      "title": "DNA, genes, chromosomes and genome organization",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C01-U02",
+      "chapterId": "ANAT-S11-C01",
+      "title": "Cell cycle, mitosis and meiosis",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C01-U03",
+      "chapterId": "ANAT-S11-C01",
+      "title": "Gene expression and regulation overview",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C02-U01",
+      "chapterId": "ANAT-S11-C02",
+      "title": "Mendelian inheritance / pedigree symbols",
+      "grouping": "PAIR CANDIDATE",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C02-U02",
+      "chapterId": "ANAT-S11-C02",
+      "title": "Autosomal dominant and recessive disorders",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C02-U03",
+      "chapterId": "ANAT-S11-C02",
+      "title": "X-linked, Y-linked and mitochondrial inheritance",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C02-U04",
+      "chapterId": "ANAT-S11-C02",
+      "title": "Multifactorial inheritance and penetrance",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C03-U01",
+      "chapterId": "ANAT-S11-C03",
+      "title": "Aneuploidy and structural chromosomal anomalies",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C03-U02",
+      "chapterId": "ANAT-S11-C03",
+      "title": "Karyotyping and cytogenetic methods",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C03-U03",
+      "chapterId": "ANAT-S11-C03",
+      "title": "Mutation types and genotype–phenotype relationships",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C03-U04",
+      "chapterId": "ANAT-S11-C03",
+      "title": "Selected clinically relevant genetic syndromes",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C04-U01",
+      "chapterId": "ANAT-S11-C04",
+      "title": "Genetic counseling principles",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C04-U02",
+      "chapterId": "ANAT-S11-C04",
+      "title": "Screening, diagnostic testing and prenatal genetics",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S11-C04-U03",
+      "chapterId": "ANAT-S11-C04",
+      "title": "Ethics, limitations and interpretation of genetic results",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C01-U01",
+      "chapterId": "ANAT-S12-C01",
+      "title": "Surface landmarks, palpable structures and neurovascular examination",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C01-U02",
+      "chapterId": "ANAT-S12-C01",
+      "title": "Clinical testing of muscle groups and peripheral nerves",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C02-U01",
+      "chapterId": "ANAT-S12-C02",
+      "title": "Sectional planes and identification of major organs",
+      "grouping": "MULTI-SESSION",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C02-U02",
+      "chapterId": "ANAT-S12-C02",
+      "title": "Imaging orientation on radiographs, ultrasound, CT and MRI",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C03-U01",
+      "chapterId": "ANAT-S12-C03",
+      "title": "Vascular access, injections, lumbar puncture and airway landmarks",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C03-U02",
+      "chapterId": "ANAT-S12-C03",
+      "title": "Important safe anatomical planes and injury avoidance",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C04-U01",
+      "chapterId": "ANAT-S12-C04",
+      "title": "Common injury patterns and localization",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C04-U02",
+      "chapterId": "ANAT-S12-C04",
+      "title": "Applied anatomy of major organ systems",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    },
+    {
+      "id": "ANAT-S12-C04-U03",
+      "chapterId": "ANAT-S12-C04",
+      "title": "Image-based clinical identification and review",
+      "grouping": "INDEPENDENT",
+      "status": "planning-unverified"
+    }
+  ]
+}
+</script><script>const inventory = JSON.parse(document.getElementById('inventory-data').textContent);
+const chaptersById = Object.fromEntries(inventory.chapters.map(x => [x.id,x]));
+const sectionsById = Object.fromEntries(inventory.sections.map(x => [x.id,x]));
+const unitsById = Object.fromEntries(inventory.units.map(x => [x.id,x]));
+const KEY='pg-notebook:bookmarks:v1', THEME='pg-notebook:theme:v1';
+function storageGet(k,fallback){ try{return localStorage.getItem(k) ?? fallback;}catch{return fallback;} }
+function storageSet(k,v){try{localStorage.setItem(k,v);}catch{}}
+let bookmarks;try{let saved=JSON.parse(storageGet(KEY,'[]'));bookmarks=Array.isArray(saved)?new Set(saved.filter(id=>id in unitsById)):new Set()}catch{bookmarks=new Set()}
+const state={section:inventory.sections[0].id, chapter:'all', query:'', view:'syllabus', selected:null, dark:storageGet(THEME,'light')==='dark',menu:false};
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function btn(text,cls,callback){let x=el('button',cls,text);x.type='button';x.addEventListener('click',callback);return x}
+function add(parent,...children){parent.append(...children);return parent}
+function hashId(){try{let id=decodeURIComponent(location.hash.replace(/^#unit\//,''));return location.hash.startsWith('#unit/') && unitsById[id]?id:null}catch{return null}}
+function sectionFor(unit){return sectionsById[chaptersById[unit.chapterId].sectionId]}
+function setHash(id){location.hash='unit/'+encodeURIComponent(id)}
+function openUnit(unit){state.selected=unit.id;setHash(unit.id);render()}
+function toggleBookmark(id){bookmarks.has(id)?bookmarks.delete(id):bookmarks.add(id);storageSet(KEY,JSON.stringify([...bookmarks]));render()}
+function setTheme(){state.dark=!state.dark;storageSet(THEME,state.dark?'dark':'light');render()}
+function render(){document.documentElement.dataset.theme=state.dark?'dark':'light';const app=document.getElementById('app');app.replaceChildren();
+const header=el('header','site-header'),brand=el('div','brand');add(brand,el('span','brand-icon','✚'),el('span','', 'PG Notebook'),el('span','preview-pill','Offline preview'));const actions=el('div','header-actions');add(actions,el('span','header-subtitle','Anatomy first · Free learning'),btn(state.dark?'☀ Light':'☾ Dark','header-button',setTheme),btn('☰ Sections','header-button mobile-only',()=>{state.menu=!state.menu;render()}));add(header,brand,actions);app.append(header);
+const workspace=el('div','workspace');app.append(workspace);const sidebar=el('aside','sidebar'+(state.menu?' mobile-expanded':''));sidebar.setAttribute('aria-label','Anatomy sections');sidebar.id='syllabus-navigation';add(sidebar,el('div','sidebar-heading'));add(sidebar.firstChild,el('h2','','Anatomy syllabus'),el('p','muted small','Proposed outline · unverified'));
+const tabs=el('div','sidebar-tabs');const all=btn('All topics','tab'+(state.view==='syllabus'?' active-tab':''),()=>{state.view='syllabus';state.menu=false;render()});all.setAttribute('aria-pressed',String(state.view==='syllabus'));const saved=btn('★ Saved ('+bookmarks.size+')','tab'+(state.view==='saved'?' active-tab':''),()=>{state.view='saved';state.menu=false;render()});saved.setAttribute('aria-pressed',String(state.view==='saved'));add(tabs,all,saved);sidebar.append(tabs);const nav=el('nav');nav.setAttribute('aria-label','Anatomy section navigation');for(const s of inventory.sections){let b=btn(s.title,'nav-button'+(state.section===s.id&&state.view==='syllabus'?' selected':''),()=>{state.section=s.id;state.chapter='all';state.query='';state.view='syllabus';state.menu=false;render()});add(b,el('span','nav-count',String(s.chapterIds.length)));nav.append(b)}sidebar.append(nav);workspace.append(sidebar);
+const main=el('main','main-content');main.id='main';workspace.append(main);main.append(el('div','eyebrow','PHASE 1 · CURRICULUM EXPLORER'));let section=sectionsById[state.section];main.append(el('h1','',state.view==='saved'?'Saved topics':state.query.trim()?'Search Anatomy':section.title));main.append(el('p','lead','Browse the proposed Anatomy outline and save topics. Complete lessons and Medical Lab activities are not available yet.'));const notice=el('div','notice');notice.setAttribute('role','note');const strong=el('strong','','Planning-stage topics only. ');add(notice,strong,document.createTextNode('No lesson or NMC competency has been approved for publication.'));main.append(notice);
+const filters=el('div','filters'),searchField=el('div','field'),label=el('label','','Search topics, chapters, or codes');label.htmlFor='unit-search';const input=el('input');input.id='unit-search';input.type='search';input.placeholder='Try brachial plexus or neuroanatomy';input.value=state.query;input.addEventListener('input',()=>{state.query=input.value;renderResults()});add(searchField,label,input);filters.append(searchField);const chapters=inventory.chapters.filter(x=>x.sectionId===state.section);if(state.view==='syllabus'&&!state.query.trim()){const field=el('div','field'),label=el('label','','Filter by chapter');label.htmlFor='chapter-filter';const select=el('select');select.id='chapter-filter';const opt=el('option','','All '+chapters.length+' chapters');opt.value='all';select.append(opt);for(const c of chapters){let o=el('option','',c.title);o.value=c.id;select.append(o)}select.value=state.chapter;select.addEventListener('change',()=>{state.chapter=select.value;render()});add(field,label,select);filters.append(field)}main.append(filters);
+const stats=el('div','stat-row');for(const [n,title] of [[inventory.sections.length,'Sections'],[inventory.chapters.length,'Chapters'],[inventory.units.length,'Planned units'],[bookmarks.size,'Saved']]){let stat=el('div','stat');add(stat,el('strong','',String(n)),el('span','',title));stats.append(stat)}main.append(stats);const results=el('section','results-section');results.setAttribute('aria-label','Topics');main.append(results);
+const detail=el('aside','detail-panel');detail.setAttribute('aria-label','Selected learning unit');workspace.append(detail);
+function renderResults(){results.replaceChildren();const term=state.query.trim().toLocaleLowerCase();const shown=inventory.units.filter(u=>{let chapter=chaptersById[u.chapterId],section=sectionsById[chapter.sectionId];if(state.view==='saved'&&!bookmarks.has(u.id))return false;if(!term&&state.view==='syllabus'&&(section.id!==state.section||(state.chapter!=='all'&&chapter.id!==state.chapter)))return false;return !term||[u.title,chapter.title,section.title,u.id].some(v=>v.toLocaleLowerCase().includes(term))});const bar=el('div','section-title'),h=el('h2','',state.view==='saved'?'Your saved topics':term?'Matching units':state.chapter==='all'?'Learning units':chaptersById[state.chapter].title);h.append(el('span','results-count',String(shown.length)));bar.append(h);if(term)bar.append(btn('Clear search','text-button',()=>{state.query='';render()}));results.append(bar);if(!shown.length){const empty=el('div','empty-state');add(empty,el('strong','',state.view==='saved'?'Nothing saved yet':'No topics found'),el('p','',state.view==='saved'?'Use the star on a topic to save it.':'Try another search or section.'));results.append(empty)}const grid=el('div','unit-list');for(const u of shown){const card=el('article','unit-card'+(state.selected===u.id?' active':'')),open=btn('','unit-open',()=>openUnit(u));open.setAttribute('aria-label','View '+u.title);add(open,el('span','unit-title',u.title),el('span','unit-meta',chaptersById[u.chapterId].title),el('span','unit-code',u.id));const star=btn(bookmarks.has(u.id)?'★':'☆','bookmark-button',()=>toggleBookmark(u.id));star.setAttribute('aria-label',(bookmarks.has(u.id)?'Remove saved topic: ':'Save topic: ')+u.title);star.setAttribute('aria-pressed',String(bookmarks.has(u.id)));add(card,open,star);grid.append(card)}results.append(grid)}
+function renderDetail(){detail.replaceChildren(el('div','eyebrow','LEARNING WORKSPACE PREVIEW'));const u=state.selected?unitsById[state.selected]:null;if(u){add(detail,el('h2','',u.title),el('p','breadcrumb',sectionFor(u).title+' / '+chaptersById[u.chapterId].title),el('p','muted','Unit ID: '+u.id),el('span','outline-tag','Not yet medically verified'));const actions=el('div','detail-actions');add(actions,btn(bookmarks.has(u.id)?'★ Remove saved topic':'☆ Save topic','primary-action',()=>toggleBookmark(u.id)),btn('Copy topic link','secondary-action',()=>navigator.clipboard?.writeText(location.href)));detail.append(actions);detail.append(el('p','','This proposed unit does not yet contain a published medical lesson.'))}else{add(detail,el('h2','','Select a learning unit'),el('p','','Choose a topic to inspect its syllabus information.'))}detail.append(el('hr'),el('h3','','Planned learning tools'));const tags=el('div','tool-tags');for(const name of ['Detailed Study','Quick Revision','Medical Lab','Flashcards','MCQs','Notebook'])tags.append(el('span','',name));detail.append(tags,el('p','muted small-detail','These are future features.'))}
+renderResults();renderDetail();app.append(el('footer','','PG Notebook · Phase 1 offline interface preview · No medical lessons have been approved.'))}
+window.addEventListener('hashchange',()=>{const id=hashId();state.selected=id;if(id){const unit=unitsById[id];state.section=sectionFor(unit).id;state.chapter=unit.chapterId;state.view='syllabus';state.query=''}render()});const starting=hashId();if(starting){const unit=unitsById[starting];state.selected=starting;state.section=sectionFor(unit).id;state.chapter=unit.chapterId}render();
+</script></body></html>

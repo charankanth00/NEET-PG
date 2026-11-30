@@ -1,0 +1,1027 @@
+[
+  {
+    "unitId": "ANAT-S01-C01-U01",
+    "title": "Anatomical position & terms / anatomical planes and axes",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [],
+    "candidateCompetencies": [
+      "AN1.1"
+    ],
+    "coverageGaps": [
+      "Demonstration and plane–axis examples require expansion.",
+      "Pairing duration and independent objectives need reviewer validation."
+    ],
+    "figureIds": [
+      "GA-PLANES-01"
+    ],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C01-U01-s1",
+        "heading": "Anatomical position & terms",
+        "objective": "Use a consistent reference position.",
+        "text": "Describe right and left from the subject’s perspective. Anatomical position is upright, facing forward, arms beside the body with palms forward. Medial means toward the midline; lateral means away from it."
+      },
+      {
+        "id": "ANAT-S01-C01-U01-s2",
+        "heading": "Anatomical planes and axes",
+        "objective": "Distinguish a cutting plane from a movement axis.",
+        "text": "Sagittal planes divide right from left; coronal planes divide front from back; transverse planes divide upper from lower. An axis is a line about which movement occurs, perpendicular to its plane."
+      }
+    ],
+    "recall": {
+      "question": "Does the patient’s right change when you face them?",
+      "answer": "No. Laterality belongs to the patient, not the observer."
+    },
+    "takeaways": [
+      "Fix the reference position before describing relationships.",
+      "Plane and axis are different concepts."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Anatomical terminology",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C01-U02",
+    "title": "Movements, laterality and orientation",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN1.1"
+    ],
+    "coverageGaps": [
+      "Thumb movements, inversion/eversion, and practical demonstrations need fuller treatment."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C01-U02-s1",
+        "heading": "Describe the movement",
+        "objective": "Differentiate common movement pairs.",
+        "text": "Flexion generally reduces the angle between articulating segments; extension increases it. Abduction moves away from a reference midline and adduction toward it. Fingers use the middle digit as their reference; toes use the second digit."
+      },
+      {
+        "id": "ANAT-S01-C01-U02-s2",
+        "heading": "Rotation versus circumduction",
+        "objective": "Explain a composite movement.",
+        "text": "Rotation turns a segment around its longitudinal axis. Circumduction combines flexion, abduction, extension and adduction so the distal end traces a circle. Pronation and supination occur at the radioulnar joints; they are not simply wrist rotation."
+      }
+    ],
+    "recall": {
+      "question": "Is circumduction a synonym for rotation?",
+      "answer": "No. Circumduction combines angular movements; rotation occurs around a longitudinal axis."
+    },
+    "takeaways": [
+      "Name the joint as well as the movement.",
+      "Digit reference lines differ from the whole-body midline."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Types of body movements",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C01-U03",
+    "title": "Surface landmarks & body regions",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Regional landmark atlas and palpation demonstrations are absent."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C01-U03-s1",
+        "heading": "Regions and landmarks",
+        "objective": "Separate a region from a palpable point.",
+        "text": "A body region names an area, while a landmark helps locate a structure. Describe a finding by region, side and its relation to a named landmark."
+      },
+      {
+        "id": "ANAT-S01-C01-U03-s2",
+        "heading": "Describe before interpreting",
+        "objective": "Communicate location without guessing pathology.",
+        "text": "“Left forearm, anterior surface” conveys location. It does not identify the underlying tissue or establish a diagnosis. Surface descriptions need confirmation against deeper anatomy."
+      }
+    ],
+    "recall": {
+      "question": "Does naming a surface region identify the damaged structure?",
+      "answer": "No. Location and tissue identification are separate observations."
+    },
+    "takeaways": [
+      "State side and region.",
+      "A landmark is a reference, not a diagnosis."
+    ],
+    "references": [
+      {
+        "title": "Oregon State — Anatomical terminology",
+        "url": "https://open.oregonstate.education/anatomy2e/chapter/anatomical-terminology/",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C02-U01",
+    "title": "Basic tissue organization",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Germ-layer origins, membranes and a reviewed slide set remain to be added."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C02-U01-s1",
+        "heading": "Four tissue families",
+        "objective": "Classify the major tissue categories.",
+        "text": "Epithelium covers or lines surfaces and forms glands. Connective tissue supports and links structures through cells and extracellular matrix. Muscle contracts; nervous tissue supports rapid communication. These categories describe organization and function, not four isolated body compartments."
+      },
+      {
+        "id": "ANAT-S01-C02-U01-s2",
+        "heading": "From tissue to organ",
+        "objective": "Recognize mixed tissue composition.",
+        "text": "An organ combines several tissue types. A hollow organ may contain a lining epithelium, supporting connective tissue, muscle and nerves. Identifying one layer is not sufficient to identify the entire organ. Begin microscopy with overall organization before inspecting individual cells."
+      }
+    ],
+    "recall": {
+      "question": "Can one organ contain all four major tissue families?",
+      "answer": "Yes. Tissue types work together within organs; the categories are not mutually exclusive organ labels."
+    },
+    "takeaways": [
+      "Tissues combine to build organs.",
+      "Observe organization before naming a cell."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Types of tissues",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C02-U02",
+    "title": "Epithelial and connective tissue overview",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Glands, junctions and connective-tissue subtypes need full coverage."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C02-U02-s1",
+        "heading": "Epithelium",
+        "objective": "Classify an epithelial sheet using two features.",
+        "text": "Use the number of layers and the shape of cells at the free surface. Simple epithelium has one layer; stratified epithelium has several. Squamous, cuboidal and columnar describe cell shape. Pseudostratified epithelium appears multilayered, but all cells contact the basal lamina."
+      },
+      {
+        "id": "ANAT-S01-C02-U02-s2",
+        "heading": "Supporting connective tissue",
+        "objective": "Contrast cell packing and matrix.",
+        "text": "Epithelium has closely associated cells and a free apical surface. Underlying connective tissue provides support through matrix, fibres and cells. Do not identify tissue solely from colour: fixation, staining and section angle alter appearance."
+      }
+    ],
+    "recall": {
+      "question": "Why can pseudostratified epithelium look multilayered?",
+      "answer": "Nuclei lie at different heights and not all cells reach the free surface; every cell still contacts the basal lamina."
+    },
+    "takeaways": [
+      "Describe layers and surface-cell shape.",
+      "Stain colour alone is insufficient evidence."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Epithelial tissue",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C02-U03",
+    "title": "Cartilage types & distribution",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.4"
+    ],
+    "coverageGaps": [
+      "Perichondrium exceptions, growth, repair and verified histology need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C02-U03-s1",
+        "heading": "Recognize the matrix",
+        "objective": "Compare the three cartilage types.",
+        "text": "Hyaline cartilage has a relatively glassy matrix, elastic cartilage contains elastic fibres, and fibrocartilage has conspicuous collagen bundles. Chondrocytes occupy lacunae. Appearance varies with preparation, so identify matrix and cell arrangement together."
+      },
+      {
+        "id": "ANAT-S01-C02-U03-s2",
+        "heading": "Connect type with site",
+        "objective": "Give representative distributions.",
+        "text": "Articular surfaces and many airway supports contain hyaline cartilage. The external ear contains elastic cartilage. Intervertebral discs contain fibrocartilage in their annulus fibrosus. These examples are starting points, not an exhaustive site list."
+      }
+    ],
+    "recall": {
+      "question": "Is the cartilage in the external ear the same type as typical articular cartilage?",
+      "answer": "No. The external ear is elastic cartilage; typical articular cartilage is hyaline."
+    },
+    "takeaways": [
+      "Use matrix and location together.",
+      "Fibrocartilage resists combined tension and compression."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Connective tissue",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C03-U01",
+    "title": "Bone classification, morphology and vascular supply",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.1"
+    ],
+    "coverageGaps": [
+      "Bone markings, exceptions and regional arterial patterns require expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C03-U01-s1",
+        "heading": "Classify shape and architecture",
+        "objective": "Distinguish bone shape from internal organization.",
+        "text": "Long, short, flat, irregular and sesamoid describe shape or situation. Compact and spongy describe architecture. A long bone can contain both compact and spongy bone; these are not competing classifications."
+      },
+      {
+        "id": "ANAT-S01-C03-U01-s2",
+        "heading": "Trace supply",
+        "objective": "Relate living bone to its coverings and vessels.",
+        "text": "A typical long bone has a shaft, expanded ends and intervening metaphyses. Vessels reach bone through nutrient foramina and periosteal pathways, with additional epiphyseal and metaphyseal supplies. The periosteum is richly innervated. Regional patterns vary and need individual study."
+      }
+    ],
+    "recall": {
+      "question": "Does “long bone” mean “entirely compact bone”?",
+      "answer": "No. Shape and tissue architecture are different classification systems."
+    },
+    "takeaways": [
+      "Separate shape from architecture.",
+      "Bone is vascular living tissue."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Bone structure",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+        "accessedOn": "2026-11-19"
+      },
+      {
+        "title": "OpenStax — Bone classification",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-2-bone-classification",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C03-U02",
+    "title": "Ossification, growth plates and age estimation",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.2"
+    ],
+    "coverageGaps": [
+      "Epiphyseal types, ossification laws and validated age-estimation methods remain incomplete."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C03-U02-s1",
+        "heading": "Two routes to bone",
+        "objective": "Compare ossification mechanisms.",
+        "text": "Intramembranous ossification forms bone within mesenchymal tissue. Endochondral ossification replaces a cartilage model. Both produce bone; the difference is the developmental route, not a permanent difference in the final tissue."
+      },
+      {
+        "id": "ANAT-S01-C03-U02-s2",
+        "heading": "Growth and interpretation",
+        "objective": "Explain longitudinal growth without claiming an exact age.",
+        "text": "At an open growth plate, cartilage proliferation and replacement contribute to lengthening. Plate closure ends this mechanism. Skeletal maturation varies across individuals and sites; a single image should not be treated as an exact chronological-age measurement."
+      }
+    ],
+    "recall": {
+      "question": "Does endochondral ossification mean cartilage simply hardens into bone?",
+      "answer": "No. Cartilage serves as a model that is progressively replaced by bone."
+    },
+    "takeaways": [
+      "Mechanism and final tissue are distinct.",
+      "Age assessment requires validated methods and uncertainty."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Bone formation and development",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C03-U03",
+    "title": "Bone marrow, sesamoid bones & clinical relevance",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN1.2",
+      "AN2.3"
+    ],
+    "coverageGaps": [
+      "Marrow distribution, sesamoid variations and clinical examples need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C03-U03-s1",
+        "heading": "Marrow compartments",
+        "objective": "Distinguish marrow function from bone matrix.",
+        "text": "Red marrow supports blood-cell production. Yellow marrow contains abundant fat. Their distribution changes with age and physiological demand. Marrow occupies spaces within bone; it is not the mineralized matrix itself."
+      },
+      {
+        "id": "ANAT-S01-C03-U03-s2",
+        "heading": "Sesamoid bones",
+        "objective": "Explain a bone situated within a tendon.",
+        "text": "A sesamoid bone develops within a tendon where it interacts with a joint or other surface. The patella is a familiar example. Such bones can alter a tendon’s mechanical relationship to the joint and protect it from local stress."
+      }
+    ],
+    "recall": {
+      "question": "Are red marrow and spongy bone the same tissue?",
+      "answer": "No. Marrow occupies spaces between trabeculae, while the trabeculae are bone."
+    },
+    "takeaways": [
+      "Marrow and bone matrix are different tissues.",
+      "The patella is a sesamoid bone."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Production of formed elements",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-2-production-of-the-formed-elements",
+        "accessedOn": "2026-11-19"
+      },
+      {
+        "title": "OpenStax — Bone classification",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-2-bone-classification",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C04-U01",
+    "title": "Joint classification and movements",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.5"
+    ],
+    "coverageGaps": [
+      "Subtypes, examples and demonstrable movements require a complete reviewed table."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C04-U01-s1",
+        "heading": "Structure",
+        "objective": "Classify the connection between skeletal elements.",
+        "text": "Fibrous joints use fibrous connective tissue; cartilaginous joints use cartilage; synovial joints contain a cavity between articular surfaces. A structural label describes construction, not simply how far a joint moves."
+      },
+      {
+        "id": "ANAT-S01-C04-U01-s2",
+        "heading": "Function",
+        "objective": "Keep movement classification separate.",
+        "text": "Synarthrosis, amphiarthrosis and diarthrosis describe immobile, slightly mobile and freely mobile articulations. All synovial joints are diarthroses, but structural and functional terms should still be recorded separately. Small movements at multiple vertebral joints can combine into substantial overall motion."
+      }
+    ],
+    "recall": {
+      "question": "Can structural and functional labels both describe the same joint?",
+      "answer": "Yes. One describes construction and the other mobility."
+    },
+    "takeaways": [
+      "Structure and function answer different questions.",
+      "Do not equate a small local movement with no regional movement."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Classification of joints",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-1-classification-of-joints",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C04-U02",
+    "title": "Synovial joint structure, stability and biomechanics",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.5"
+    ],
+    "coverageGaps": [
+      "Joint-specific biomechanics, loading and clinical examples remain incomplete."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C04-U02-s1",
+        "heading": "The synovial joint",
+        "objective": "Identify the basic components.",
+        "text": "Articular cartilage covers opposing surfaces within a joint cavity. A fibrous capsule encloses the joint and a synovial membrane lines its inner non-articular surfaces. Synovial fluid assists lubrication. Some joints have discs, menisci or labra, but these are not universal components."
+      },
+      {
+        "id": "ANAT-S01-C04-U02-s2",
+        "heading": "Stability is shared",
+        "objective": "Relate passive and active stabilizers.",
+        "text": "Surface shape, capsule, ligaments and surrounding muscle activity contribute to stability. More movement does not automatically mean more stability. Assess a particular joint in its regional context rather than predicting injury from one isolated structural feature."
+      }
+    ],
+    "recall": {
+      "question": "Does every synovial joint have a meniscus?",
+      "answer": "No. Menisci and similar accessory structures are present in selected joints."
+    },
+    "takeaways": [
+      "Distinguish universal from accessory structures.",
+      "Stability reflects several interacting factors."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Synovial joints",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C04-U03",
+    "title": "Hilton’s law and joint innervation",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [
+      "AN2.6"
+    ],
+    "coverageGaps": [
+      "Regional branch examples and referred-pain mechanisms require specialist review."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C04-U03-s1",
+        "heading": "Hilton’s law",
+        "objective": "Connect joint supply with nearby muscle supply.",
+        "text": "The principle links the nerve supply of a joint with nerves serving muscles acting across it and associated skin territories. It provides an anatomical guide to shared innervation, not a claim that a joint has only one supplying nerve."
+      },
+      {
+        "id": "ANAT-S01-C04-U03-s2",
+        "heading": "Use the principle cautiously",
+        "objective": "Separate a useful relationship from a diagnostic rule.",
+        "text": "Shared segmental innervation can help explain patterns of referred pain. Pain location alone cannot establish the diseased joint or nerve. Learn the actual articular branches for each region and check exceptions against detailed anatomy."
+      }
+    ],
+    "recall": {
+      "question": "Does Hilton’s law replace a joint-specific nerve-supply table?",
+      "answer": "No. It guides reasoning; regional branches and variations still need to be learned."
+    },
+    "takeaways": [
+      "Shared supply is a relationship, not a single-nerve rule.",
+      "Pain location alone does not prove its source."
+    ],
+    "references": [
+      {
+        "title": "StatPearls — Anatomy, Joints",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK507893/",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C05-U01",
+    "title": "Skeletal muscle structure / tendons and aponeuroses",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Sarcomeres, attachment examples and pairing/time validation need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C05-U01-s1",
+        "heading": "Skeletal muscle structure",
+        "objective": "Describe the nested organization of muscle.",
+        "text": "A skeletal muscle contains fascicles, each containing muscle fibres. Endomysium surrounds individual fibres, perimysium surrounds fascicles and epimysium surrounds the whole muscle. These connective-tissue layers support vessels and transmit forces through the tissue."
+      },
+      {
+        "id": "ANAT-S01-C05-U01-s2",
+        "heading": "Tendons and aponeuroses",
+        "objective": "Distinguish two forms of attachment tissue.",
+        "text": "A tendon is commonly cordlike; an aponeurosis is a broad sheet. Both transmit muscle force through collagenous connective tissue. The visible muscle belly is therefore only one part of a continuous force-transmission system."
+      }
+    ],
+    "recall": {
+      "question": "Which layer surrounds a fascicle rather than an individual fibre?",
+      "answer": "Perimysium surrounds a fascicle; endomysium surrounds an individual muscle fibre."
+    },
+    "takeaways": [
+      "Fibre, fascicle and whole muscle are different levels.",
+      "An aponeurosis is a broad sheet, not a muscle fibre."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Skeletal muscle",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C05-U02",
+    "title": "Muscle actions, architecture and innervation",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Shunt/spurt concepts, motor units and regional innervation tables need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C05-U02-s1",
+        "heading": "Architecture and action",
+        "objective": "Connect fascicle arrangement to performance.",
+        "text": "Parallel and pennate arrangements organize fibres differently. Fibre direction, physiological cross-sectional area and moment arm influence force and excursion. Shape alone cannot predict every action because joint position changes mechanical relationships."
+      },
+      {
+        "id": "ANAT-S01-C05-U02-s2",
+        "heading": "Working together",
+        "objective": "Explain functional roles during a movement.",
+        "text": "An agonist contributes to a movement; an antagonist opposes it. Synergists assist and fixators stabilize a base. These are roles in a particular task, not permanent labels for a muscle. Innervation must be learned for each muscle rather than inferred from action alone."
+      }
+    ],
+    "recall": {
+      "question": "Is a muscle always an antagonist?",
+      "answer": "No. Its role depends on the movement and the other muscles involved."
+    },
+    "takeaways": [
+      "Muscle roles are task-dependent.",
+      "Position changes mechanical advantage."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Muscle interactions and fascicle arrangement",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C05-U03",
+    "title": "Skin, dermatomes and superficial fascia",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Reviewed dermatome charts, skin appendages and fascia variations are missing."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C05-U03-s1",
+        "heading": "Skin layers",
+        "objective": "Distinguish skin from underlying subcutaneous tissue.",
+        "text": "The epidermis is epithelial; the dermis is connective tissue. The hypodermis lies beneath and contains variable fat and connective tissue. Thick skin of palms and soles has a prominent epidermis and lacks hair follicles; thickness varies by site."
+      },
+      {
+        "id": "ANAT-S01-C05-U03-s2",
+        "heading": "Segmental and peripheral maps",
+        "objective": "Avoid equating two different sensory territories.",
+        "text": "A dermatome represents skin associated predominantly with a spinal nerve segment. A named peripheral nerve can contain fibres from several segments. These maps overlap and do not form identical sharp boundaries. Their detailed clinical use requires regional examination and validated diagrams."
+      }
+    ],
+    "recall": {
+      "question": "Is a dermatome identical to the cutaneous territory of a named peripheral nerve?",
+      "answer": "No. Segmental and peripheral distributions describe different organizations."
+    },
+    "takeaways": [
+      "Epidermis and dermis are distinct layers.",
+      "Segmental and peripheral sensory maps differ."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Layers of the skin",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+        "accessedOn": "2026-11-19"
+      },
+      {
+        "title": "StatPearls — Anatomy, Skin, Dermatomes",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK535401/",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C05-U04",
+    "title": "Deep fascia, compartments and surgical incisions",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Regional compartments, incision anatomy and spread-of-fluid examples require expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C05-U04-s1",
+        "heading": "Fascial boundaries",
+        "objective": "Explain how connective tissue organizes regions.",
+        "text": "Deep fascia invests muscles and contributes to partitions between groups. Intermuscular septa and bone can define osteofascial compartments. Fascial descriptions vary by region; a universal layer diagram does not capture every arrangement."
+      },
+      {
+        "id": "ANAT-S01-C05-U04-s2",
+        "heading": "Clinical significance",
+        "objective": "Relate compartment boundaries to tissue pressure.",
+        "text": "A relatively unyielding compartment can limit expansion when its contents swell. Rising pressure can compromise perfusion. This anatomical relationship explains why compartments matter clinically; it is not an instruction for diagnosis or surgical intervention."
+      }
+    ],
+    "recall": {
+      "question": "Why can a closed fascial compartment matter when tissue swells?",
+      "answer": "Its boundaries limit expansion, so increased contents can raise pressure and impair perfusion."
+    },
+    "takeaways": [
+      "Learn fascial planes region by region.",
+      "Boundaries influence spread and pressure."
+    ],
+    "references": [
+      {
+        "title": "StatPearls — Anatomy, Fascia Layers",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK526038/",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C06-U01",
+    "title": "Arterial and venous patterns",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "End arteries, venous plexuses and regional collateral networks need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C06-U01-s1",
+        "heading": "Direction defines the vessel",
+        "objective": "Classify arteries and veins by flow direction.",
+        "text": "Arteries carry blood away from the heart and veins return it. Oxygen content is not the defining distinction: pulmonary arteries and veins illustrate the exception to the usual systemic oxygen pattern. Capillaries connect exchange beds between small arterial and venous vessels."
+      },
+      {
+        "id": "ANAT-S01-C06-U01-s2",
+        "heading": "Walls and connections",
+        "objective": "Connect vessel structure with role.",
+        "text": "Arteries generally have more substantial muscular or elastic walls; veins have larger compliant lumina and many contain valves. Anastomoses connect vascular routes, but the presence of a connection does not guarantee adequate collateral flow in every circumstance."
+      }
+    ],
+    "recall": {
+      "question": "Why is “oxygenated vessel” an unreliable definition of artery?",
+      "answer": "The classification depends on direction relative to the heart; pulmonary arteries carry relatively deoxygenated blood."
+    },
+    "takeaways": [
+      "Flow direction defines artery versus vein.",
+      "Anatomical connections do not prove functional adequacy."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Blood vessel structure",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C06-U02",
+    "title": "Lymphatic organization and lymph nodes",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Duct territories, lymph-node histology and clinical regional maps need expansion."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C06-U02-s1",
+        "heading": "Return pathway",
+        "objective": "Trace interstitial fluid toward the venous circulation.",
+        "text": "Lymphatic capillaries collect interstitial fluid and larger vessels carry it through nodes toward lymphatic trunks and ducts. Valves support directed flow. The route is a return network, not a second closed blood circuit driven by its own heart."
+      },
+      {
+        "id": "ANAT-S01-C06-U02-s2",
+        "heading": "Nodes and drainage territories",
+        "objective": "Distinguish a lymph node from a duct.",
+        "text": "Nodes are organized immune tissues along lymphatic routes. Afferent vessels enter a node and efferent vessels leave it. Drainage territories are essential for regional anatomy, but individual variation and cross-connections mean that a simple map cannot predict every disease pathway."
+      }
+    ],
+    "recall": {
+      "question": "Does an afferent lymphatic vessel enter or leave a node?",
+      "answer": "It enters. Efferent vessels carry lymph away from that node."
+    },
+    "takeaways": [
+      "Afferent enters; efferent leaves.",
+      "Drainage maps require regional detail."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Lymphatic anatomy",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C06-U03",
+    "title": "Peripheral nerves, plexuses and dermatomes",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Nerve coverings, ganglia, repair and regional maps remain incomplete."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C06-U03-s1",
+        "heading": "Roots, rami and nerves",
+        "objective": "Separate successive organizational levels.",
+        "text": "Dorsal roots carry sensory input and ventral roots carry motor output. After joining, a spinal nerve is mixed and divides into rami. Plexuses reorganize fibres from anterior rami; they do not turn a peripheral nerve into a single spinal segment."
+      },
+      {
+        "id": "ANAT-S01-C06-U03-s2",
+        "heading": "Localizing a pattern",
+        "objective": "Compare root and peripheral distributions.",
+        "text": "A peripheral nerve may carry fibres from several spinal levels. A root-related pattern and a named-nerve pattern therefore need not match. Sensory and motor findings must be considered together; a single patch of altered sensation is not sufficient to localize a lesion."
+      }
+    ],
+    "recall": {
+      "question": "Are anterior rami equivalent to anterior motor roots?",
+      "answer": "No. Anterior rami belong to mixed spinal nerves and contain both sensory and motor fibres."
+    },
+    "takeaways": [
+      "Roots and rami are different.",
+      "A plexus redistributes segmental fibres."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Peripheral nervous system",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C06-U04",
+    "title": "Autonomic nervous system overview",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Origins, transmitters, exceptions and organ-specific pathways need fuller explanation."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C06-U04-s1",
+        "heading": "Two-neuron pathways",
+        "objective": "Describe the usual autonomic efferent arrangement.",
+        "text": "A preganglionic neuron connects the central nervous system to an autonomic ganglion; a postganglionic neuron reaches the target. Sympathetic and parasympathetic divisions differ in their origins and ganglion arrangements. The adrenal medulla is an important modified arrangement rather than a typical peripheral ganglion-to-organ chain."
+      },
+      {
+        "id": "ANAT-S01-C06-U04-s2",
+        "heading": "Beyond a slogan",
+        "objective": "Avoid reducing control to opposite switches.",
+        "text": "Sympathetic and parasympathetic effects depend on the target and receptor. They are not always equal and opposite, and not every tissue receives both supplies. Learn the pathway and target before assigning a functional label."
+      }
+    ],
+    "recall": {
+      "question": "Does every organ receive equal opposing sympathetic and parasympathetic input?",
+      "answer": "No. Distribution and effects vary by target."
+    },
+    "takeaways": [
+      "Trace the neurons and ganglion.",
+      "Target-specific effects matter."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Autonomic divisions",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C07-U01",
+    "title": "Anatomical orientation on radiographs, CT, MRI and ultrasound",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Labelled radiographs, CT/MRI windows and ultrasound probe conventions are missing."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C07-U01-s1",
+        "heading": "Identify the modality",
+        "objective": "Distinguish how images are formed.",
+        "text": "Radiographs project X-ray attenuation through overlapping structures. CT reconstructs sectional X-ray data. MRI uses magnetic resonance, and ultrasound uses reflected sound. Similar-looking greyscale displays do not mean the underlying signals or tissue appearances are equivalent."
+      },
+      {
+        "id": "ANAT-S01-C07-U01-s2",
+        "heading": "Orient before naming",
+        "objective": "Check labels and plane before interpretation.",
+        "text": "Confirm patient side, acquisition plane and display labels. CT and MRI can be reformatted, so screen orientation should not be guessed from the image shape. This introduction explains imaging language; interpreting clinical abnormalities requires separate training."
+      }
+    ],
+    "recall": {
+      "question": "Can the modality be inferred solely because an image is greyscale?",
+      "answer": "No. Several modalities use greyscale displays but measure different physical signals."
+    },
+    "takeaways": [
+      "Identify modality, plane and side first.",
+      "Display appearance is not the physical signal."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Medical imaging",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-7-medical-imaging",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S01-C07-U02",
+    "title": "Surface and sectional anatomy conventions",
+    "version": "0.3.0",
+    "authoredOn": "2026-11-19",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Reviewed sectional image series and surface projection exercises are absent."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S01-C07-U02-s1",
+        "heading": "Section plane and level",
+        "objective": "State both before identifying a structure.",
+        "text": "A section samples anatomy at a particular level and angle. Adjacent sections can contain different structures. A single cross-section cannot substitute for tracing a structure through the region."
+      },
+      {
+        "id": "ANAT-S01-C07-U02-s2",
+        "heading": "Surface-to-depth reasoning",
+        "objective": "Use multiple observations for localization.",
+        "text": "Relate the section to external landmarks and neighboring structures. Confirm side labels rather than assuming screen left is patient left. Image conventions and reformatting must be checked in the actual study."
+      }
+    ],
+    "recall": {
+      "question": "Why must both plane and level be stated?",
+      "answer": "The plane describes orientation; the level determines which structures the section intersects."
+    },
+    "takeaways": [
+      "Trace structures through successive sections.",
+      "Confirm labels before interpreting laterality."
+    ],
+    "references": [
+      {
+        "title": "OpenStax — Medical imaging",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-7-medical-imaging",
+        "accessedOn": "2026-11-19"
+      }
+    ]
+  }
+]

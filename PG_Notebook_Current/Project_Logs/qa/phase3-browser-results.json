@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Library lists all 22 General Anatomy drafts",
+    "Search, empty state, section and status filters",
+    "CSV export contains 293 unique units and truthful draft statuses",
+    "Seven chapter revision maps link the foundation drafts",
+    "Draft navigation and accessible conceptual plane control",
+    "Session and revision mode persist across reload",
+    "Recall reveal and topic-prefilled practice return preserve reading",
+    "Print button and print layout include all sessions, answers, references and review notes",
+    "Restart resets both session and mode",
+    "All 22 draft routes render their own title and references",
+    "Upper Limb filter includes four new drafts and pilot; chapter revision map has four links",
+    "Four Upper Limb routes show correct section and persist third session",
+    "Upper Limb print layout includes all three sessions",
+    "Library and lesson touch/layout checks at 390 px",
+    "Library and lesson touch/layout checks at 768 px",
+    "Library and lesson touch/layout checks at 820 px",
+    "Library and lesson touch/layout checks at 1024 px",
+    "Dark theme and desktop layout",
+    "No uncaught JavaScript errors"
+  ],
+  "passed": 19,
+  "scope": "Chromium desktop and touch emulation, isolated profile; no medical validation"
+}

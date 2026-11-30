@@ -1,0 +1,17 @@
+PG Notebook — React development website
+
+1. Start the Python API from the project root:
+   python -m backend.api.server
+2. In app/, install dependencies (requires npm registry access):
+   npm install
+3. Start the website:
+   npm run dev
+4. Open http://127.0.0.1:5173/
+5. Verify a React production build:
+   npm run build
+
+If the API is offline, the browser will automatically use the bundled
+Anatomy planning inventory and offer a Retry connection button.
+
+In this hosted development environment, npm install failed (EAI_AGAIN).
+The real React build has NOT yet been tested.

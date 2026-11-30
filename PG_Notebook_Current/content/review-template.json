@@ -1,0 +1,19 @@
+{
+  "unitId": "REPLACE_WITH_UNIT_ID",
+  "version": "REPLACE_WITH_REVIEWED_VERSION",
+  "contentSha256": "COPY_FROM_GENERATED_AUDIT",
+  "reviewedOn": "",
+  "decision": "changes-requested",
+  "evidence": "",
+  "checks": {
+    "accuracy": false,
+    "references": false,
+    "coverage": false,
+    "revisionConsistency": false,
+    "figures": false,
+    "competencyMapping": false
+  },
+  "notes": "Record actual review findings without reviewer identity or profile details. The owner confirms credentials privately.",
+  "reviewerId": "private-reviewer",
+  "credentialCheckConfirmedByOwner": false
+}

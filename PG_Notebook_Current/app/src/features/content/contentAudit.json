@@ -1,0 +1,4190 @@
+{
+  "summary": {
+    "plannedUnits": 293,
+    "draftUnits": 29,
+    "approvedUnits": 0,
+    "notDraftedUnits": 264,
+    "foundationDrafts": 22,
+    "foundationSessions": 44,
+    "upperLimbDrafts": 5,
+    "upperLimbSessions": 15,
+    "expectedCompetencies": 413,
+    "individuallyCheckedCompetencyIds": 8,
+    "candidateLinkedCompetencyIds": 8,
+    "competenciesNotIndividuallyInventoried": 405,
+    "fullCompetencyAuditComplete": false,
+    "phase3Complete": false
+  },
+  "units": [
+    {
+      "unitId": "ANAT-S01-C01-U01",
+      "title": "Anatomical position & terms / anatomical planes and axes",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "2a6984819a1d01f688575ac35859e6758bf47be0f6afb0c73d931657ea0bc6c3",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN1.1"
+      ],
+      "coverageGaps": [
+        "Demonstration and plane–axis examples require expansion.",
+        "Pairing duration and independent objectives need reviewer validation."
+      ],
+      "figureIds": [
+        "GA-PLANES-01"
+      ]
+    },
+    {
+      "unitId": "ANAT-S01-C01-U02",
+      "title": "Movements, laterality and orientation",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "8deb6386a3b7cc0eee4b9c101acafb35bc4a7e1464a6e39d80d01a201efecd4a",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN1.1"
+      ],
+      "coverageGaps": [
+        "Thumb movements, inversion/eversion, and practical demonstrations need fuller treatment."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C01-U03",
+      "title": "Surface landmarks & body regions",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "de9025644dc6a30df1b2d2d969416aad4b6e036a406d70963a7e13c3857c5315",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Regional landmark atlas and palpation demonstrations are absent."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C02-U01",
+      "title": "Basic tissue organization",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "b41f6cee9114ba3051b6131b94d26ee83bc3949a7c679592131c22efb39da88d",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Germ-layer origins, membranes and a reviewed slide set remain to be added."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C02-U02",
+      "title": "Epithelial and connective tissue overview",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "d04f07c0a53b7022fd45970b7d207258ffa17474749c4c4a41372a48226f7ad9",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Glands, junctions and connective-tissue subtypes need full coverage."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C02-U03",
+      "title": "Cartilage types & distribution",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "d47ce92820f259892f713dc935cf8b20f80f9e78c00601e7dd1337dcfe575c2c",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.4"
+      ],
+      "coverageGaps": [
+        "Perichondrium exceptions, growth, repair and verified histology need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C03-U01",
+      "title": "Bone classification, morphology and vascular supply",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "be8be244ac925cb6487a959ffaff46d43232b4d7439e32f9c2642412660e74bc",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.1"
+      ],
+      "coverageGaps": [
+        "Bone markings, exceptions and regional arterial patterns require expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C03-U02",
+      "title": "Ossification, growth plates and age estimation",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "ee22650e93294cf1ef6b1839c25e6181006dd4da2e50bc09302acf7374b52fdf",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.2"
+      ],
+      "coverageGaps": [
+        "Epiphyseal types, ossification laws and validated age-estimation methods remain incomplete."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C03-U03",
+      "title": "Bone marrow, sesamoid bones & clinical relevance",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "22b7c1c3ebca0bd74b6225c685c4d786a07b88019af2b13e281f307aee5c6266",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN1.2",
+        "AN2.3"
+      ],
+      "coverageGaps": [
+        "Marrow distribution, sesamoid variations and clinical examples need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C04-U01",
+      "title": "Joint classification and movements",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "5196d03920f4d0d0aa53516d55f77cf6c1914f4f27fee04bcb758d8adae3185a",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.5"
+      ],
+      "coverageGaps": [
+        "Subtypes, examples and demonstrable movements require a complete reviewed table."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C04-U02",
+      "title": "Synovial joint structure, stability and biomechanics",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "72dc2dc21771ae9689b31c2561af0b3629a9424b2488c3dd84401c9fe96772ba",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.5"
+      ],
+      "coverageGaps": [
+        "Joint-specific biomechanics, loading and clinical examples remain incomplete."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C04-U03",
+      "title": "Hilton’s law and joint innervation",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "1ab7a2b4122c5a5a582b7cf7dfc9c44ec8dd3e5b918c5b8d40de2f1281ed8087",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [
+        "AN2.6"
+      ],
+      "coverageGaps": [
+        "Regional branch examples and referred-pain mechanisms require specialist review."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C05-U01",
+      "title": "Skeletal muscle structure / tendons and aponeuroses",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "266681e0bc2e8592165685a6123824c94acc20982abc6b19657cdae7350b2a31",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Sarcomeres, attachment examples and pairing/time validation need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C05-U02",
+      "title": "Muscle actions, architecture and innervation",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "bd02d246c9dbd45e0df6ba1876960c77462f7442501572f6ef73263072c98dca",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Shunt/spurt concepts, motor units and regional innervation tables need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C05-U03",
+      "title": "Skin, dermatomes and superficial fascia",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "f7fa53e26bada44812805e4968a456830b66e9da9510cd9233f481ba4b55b0ef",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Reviewed dermatome charts, skin appendages and fascia variations are missing."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C05-U04",
+      "title": "Deep fascia, compartments and surgical incisions",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "4f7b9c4be1fa25f35c74be15ab3052916b869a58c662beee873c979c8b4cb43a",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Regional compartments, incision anatomy and spread-of-fluid examples require expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C06-U01",
+      "title": "Arterial and venous patterns",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "0b08ae66393cf4f8a1501e545e09db294291cc777c728a64070f09d1830de4eb",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "End arteries, venous plexuses and regional collateral networks need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C06-U02",
+      "title": "Lymphatic organization and lymph nodes",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "3d2e7529738cde591f558a9a18be4d885ac11bc03be6969ba5d2803a0b707ca0",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Duct territories, lymph-node histology and clinical regional maps need expansion."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C06-U03",
+      "title": "Peripheral nerves, plexuses and dermatomes",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "248ef7bee797f7c3110bb17a1b7f178581c06e83788154b90f28a7c1e6a56c00",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Nerve coverings, ganglia, repair and regional maps remain incomplete."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C06-U04",
+      "title": "Autonomic nervous system overview",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "6e6b7d93bf1dcf57a1a6a7db67f3f514aac4dfdb799010105b7b438c3363bfc5",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Origins, transmitters, exceptions and organ-specific pathways need fuller explanation."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C07-U01",
+      "title": "Anatomical orientation on radiographs, CT, MRI and ultrasound",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "f42c413c2eef9bf68c19ed929c653745b68ea04df37efba38d19694adc7d238b",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Labelled radiographs, CT/MRI windows and ultrasound probe conventions are missing."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S01-C07-U02",
+      "title": "Surface and sectional anatomy conventions",
+      "sectionId": "S01",
+      "status": "draft",
+      "version": "0.3.0",
+      "contentSha256": "440ecf8bc24f124268b672a5cfa81df6aa3b84c7687187e80a904426a00fe3fc",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Reviewed sectional image series and surface projection exercises are absent."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C01-U01",
+      "title": "Clavicle & scapula osteology",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.3.1",
+      "contentSha256": "4794a3e4387dbee2e758e1f68127a37079e52721063c020e03e81ecff99af67f",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Complete attachment tables, ossification, variations and fracture correlations are still needed.",
+        "Reviewed bone images and practical side-determination tasks are not yet attached.",
+        "Official unit-level competency mapping and medical review are pending."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C01-U02",
+      "title": "Pectoral muscles / clavipectoral fascia",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.3.1",
+      "contentSha256": "778169cb1d71ac13efdf41da37fe13abb53404ebb5a5393564fb21338bf31b05",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Complete fascial attachments and the full list of piercing structures need source reconciliation and medical review.",
+        "Attachment, action and nerve tables need expansion and validated regional figures.",
+        "Independent paired-topic objectives are present; grouping duration and competency mapping remain unverified."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C01-U03",
+      "title": "Breast anatomy & lymphatic drainage",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.3.1",
+      "contentSha256": "95d80184c9035a136fcf338a9158a74bf7cb575e46746a3c476f6bfa35748f55",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Blood supply, sensory supply, development and complete clinical correlations require expansion.",
+        "A reviewed drainage figure and full competency mapping are missing.",
+        "This draft does not provide cancer staging, diagnosis or treatment instructions."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C01-U04",
+      "title": "Shoulder joint and rotator cuff",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.3.1",
+      "contentSha256": "c7719a9609ba9158a4774862842c35b4f840e620c9e68ec619fccb08d2ea199b",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Complete tendon insertions, innervation, bursae and joint relations need expansion.",
+        "Dislocation and neurovascular correlations require detailed, reviewed coverage.",
+        "Validated figures, competency mapping and medical approval remain pending."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C02-U01",
+      "title": "Boundaries and contents of axilla",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.3.1",
+      "contentSha256": "27625e3e873fb1cd77c24b91e8a2ed96415ffa204e15bce1be7947eb67255c47",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Axillary sheath fascial extensions and surgical approach variations require expansion.",
+        "Validated regional boundary diagrams and photographic dissections are not yet attached.",
+        "Official competency sign-off and qualified medical review remain pending."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C02-U02",
+      "title": "Axillary artery / axillary vein",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C02-U03",
+      "title": "Axillary lymph nodes and clinical drainage",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C02-U04",
+      "title": "Brachial plexus roots, trunks, divisions, cords and branches",
+      "sectionId": "S02",
+      "status": "draft",
+      "version": "0.2.0",
+      "contentSha256": "0c571a1b7187245ed9c8ee1943728da6d650567105983a149fa0d4796387ee63",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Expand pilot content and validate figures and competency mapping."
+      ],
+      "figureIds": [
+        "PLEXUS-GRAPH-01"
+      ]
+    },
+    {
+      "unitId": "ANAT-S02-C03-U01",
+      "title": "Humerus osteology",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C03-U02",
+      "title": "Anterior & posterior arm compartments",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C03-U03",
+      "title": "Brachial artery and collateral circulation",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C03-U04",
+      "title": "Cubital fossa and venepuncture anatomy",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C03-U05",
+      "title": "Elbow joint and carrying angle",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C04-U01",
+      "title": "Radius & ulna osteology",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C04-U02",
+      "title": "Anterior forearm muscles and innervation",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C04-U03",
+      "title": "Posterior forearm muscles and innervation",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C04-U04",
+      "title": "Radial and ulnar arteries",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C04-U05",
+      "title": "Radioulnar joints and movements",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U01",
+      "title": "Carpal bones and wrist joint",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U02",
+      "title": "Carpal tunnel / flexor retinaculum",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U03",
+      "title": "Thenar and hypothenar muscles",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U04",
+      "title": "Intrinsic muscles of hand",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U05",
+      "title": "Palmar arches and digital blood supply",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C05-U06",
+      "title": "Cutaneous innervation and sensory mapping",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C06-U01",
+      "title": "Median, ulnar and radial nerve lesions",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C06-U02",
+      "title": "Brachial plexus injury patterns",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C06-U03",
+      "title": "Common fractures and associated neurovascular injuries",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S02-C06-U04",
+      "title": "Surface anatomy and upper-limb imaging",
+      "sectionId": "S02",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C01-U01",
+      "title": "Hip bone and femur osteology",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C01-U02",
+      "title": "Hip joint, ligaments and stability",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C01-U03",
+      "title": "Gluteal muscles and sciatic nerve",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C01-U04",
+      "title": "Gluteal neurovascular anatomy",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C02-U01",
+      "title": "Anterior thigh compartment",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C02-U02",
+      "title": "Medial thigh compartment",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C02-U03",
+      "title": "Posterior thigh compartment",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C02-U04",
+      "title": "Femoral triangle / femoral sheath",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C02-U05",
+      "title": "Adductor canal and femoral vessels",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C03-U01",
+      "title": "Knee joint, cruciate and collateral ligaments",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C03-U02",
+      "title": "Menisci, bursae and locking mechanisms",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C03-U03",
+      "title": "Popliteal fossa and contents",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C03-U04",
+      "title": "Patella and extensor mechanism",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C04-U01",
+      "title": "Tibia & fibula osteology",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C04-U02",
+      "title": "Anterior leg compartment",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C04-U03",
+      "title": "Lateral leg compartment",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C04-U04",
+      "title": "Posterior leg compartments",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C04-U05",
+      "title": "Tibial, common fibular and deep fibular nerves",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C05-U01",
+      "title": "Ankle joint and ligaments",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C05-U02",
+      "title": "Tarsal bones and joints",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C05-U03",
+      "title": "Arches of foot and support",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C05-U04",
+      "title": "Plantar compartments and intrinsic muscles",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C05-U05",
+      "title": "Sole neurovascular anatomy",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C06-U01",
+      "title": "Femoral, obturator, sciatic and fibular nerve lesions",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C06-U02",
+      "title": "Vascular pathways and pulse points",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C06-U03",
+      "title": "Common fractures, compartment syndrome, gait abnormalities",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S03-C06-U04",
+      "title": "Surface and radiological anatomy",
+      "sectionId": "S03",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C01-U01",
+      "title": "Thoracic cage, sternum and ribs",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C01-U02",
+      "title": "Intercostal spaces, nerves and vessels",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C01-U03",
+      "title": "Diaphragm anatomy and openings",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C01-U04",
+      "title": "Surface markings and thoracic imaging",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C02-U01",
+      "title": "Pleura and pleural recesses",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C02-U02",
+      "title": "Lungs, lobes, fissures and bronchopulmonary segments",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C02-U03",
+      "title": "Bronchial tree and pulmonary circulation",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C02-U04",
+      "title": "Lymphatic drainage and clinical pleural procedures",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C03-U01",
+      "title": "Mediastinal divisions / contents",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C03-U02",
+      "title": "Superior mediastinum, thymus and great vessels",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C03-U03",
+      "title": "Esophagus, thoracic duct and azygos system",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C03-U04",
+      "title": "Vagus and phrenic nerves",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U01",
+      "title": "Pericardium, sinuses and pericardial recesses",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U02",
+      "title": "External heart, surfaces and borders",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U03",
+      "title": "Heart chambers and septa",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U04",
+      "title": "Cardiac valves and supporting structures",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U05",
+      "title": "Coronary arteries, cardiac veins and dominance",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U06",
+      "title": "Conduction system and autonomic innervation",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C04-U07",
+      "title": "Congenital and clinical cardiac anatomy",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C05-U01",
+      "title": "Chest radiograph interpretation basics",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C05-U02",
+      "title": "CT and cross-sectional mediastinal anatomy",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S04-C05-U03",
+      "title": "Imaging correlations for lungs and heart",
+      "sectionId": "S04",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C01-U01",
+      "title": "Anterolateral abdominal wall layers and muscles",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C01-U02",
+      "title": "Rectus sheath and arcuate line",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C01-U03",
+      "title": "Inguinal canal and hernia anatomy",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C01-U04",
+      "title": "Umbilicus and abdominal surface anatomy",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C02-U01",
+      "title": "Peritoneum, mesenteries and ligaments",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C02-U02",
+      "title": "Greater and lesser sacs",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C02-U03",
+      "title": "Peritoneal spaces and fluid spread",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C02-U04",
+      "title": "Retroperitoneal compartments",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C03-U01",
+      "title": "Abdominal esophagus and stomach",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C03-U02",
+      "title": "Duodenum and small intestine",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C03-U03",
+      "title": "Cecum, appendix and colon",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C03-U04",
+      "title": "Rectum anatomy (linked to pelvis)",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C03-U05",
+      "title": "GI vascular territories and portal circulation",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C04-U01",
+      "title": "Liver segments, ligaments and blood supply",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C04-U02",
+      "title": "Biliary apparatus and extrahepatic ducts",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C04-U03",
+      "title": "Pancreas and pancreatic duct anatomy",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C04-U04",
+      "title": "Spleen anatomy and clinical relations",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C05-U01",
+      "title": "Kidneys, ureters and suprarenal glands",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C05-U02",
+      "title": "Abdominal aorta and branches",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C05-U03",
+      "title": "Inferior vena cava and tributaries",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C05-U04",
+      "title": "Lumbar plexus and posterior abdominal muscles",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C06-U01",
+      "title": "Portosystemic anastomoses",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C06-U02",
+      "title": "Clinical anatomy of appendicitis and hernias",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C06-U03",
+      "title": "Surface landmarks and abdominal imaging",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S05-C06-U04",
+      "title": "Common surgical and procedural approaches",
+      "sectionId": "S05",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C01-U01",
+      "title": "Bony pelvis, diameters and sex differences",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C01-U02",
+      "title": "Pelvic joints, ligaments and walls",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C01-U03",
+      "title": "Pelvic floor and supporting musculature",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C02-U01",
+      "title": "Internal iliac artery and branches",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C02-U02",
+      "title": "Pelvic venous plexuses",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C02-U03",
+      "title": "Sacral plexus and pelvic autonomic nerves",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C02-U04",
+      "title": "Pelvic lymphatic drainage",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C03-U01",
+      "title": "Urinary bladder and urethra",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C03-U02",
+      "title": "Pelvic ureter and anatomical relations",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C03-U03",
+      "title": "Rectum and anal canal",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C03-U04",
+      "title": "Anal sphincters and continence",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C04-U01",
+      "title": "Prostate, seminal vesicles and ductal pathways",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C04-U02",
+      "title": "Testis, epididymis and spermatic cord",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C04-U03",
+      "title": "Penis and scrotum",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C04-U04",
+      "title": "Applied male pelvic anatomy",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C05-U01",
+      "title": "Uterus, cervix and supporting ligaments",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C05-U02",
+      "title": "Uterine tubes and ovaries",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C05-U03",
+      "title": "Vagina and vulva",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C05-U04",
+      "title": "Peritoneal pouches and obstetric pelvic anatomy",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C06-U01",
+      "title": "Perineal boundaries and triangles",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C06-U02",
+      "title": "Urogenital diaphragm and perineal pouches",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C06-U03",
+      "title": "Pudendal neurovascular structures",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S06-C06-U04",
+      "title": "Ischioanal fossa and clinical anatomy",
+      "sectionId": "S06",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C01-U01",
+      "title": "Skull bones, sutures and foramina",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C01-U02",
+      "title": "Scalp layers and clinical spread",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C01-U03",
+      "title": "Facial muscles and facial nerve",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C01-U04",
+      "title": "Facial vascular supply and danger area",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C02-U01",
+      "title": "Cervical fascia and spaces",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C02-U02",
+      "title": "Triangles of neck and contents",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C02-U03",
+      "title": "Carotid sheath and major vessels",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C02-U04",
+      "title": "Cervical plexus and cervical sympathetic chain",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C03-U01",
+      "title": "Parotid gland and relations",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C03-U02",
+      "title": "Temporomandibular joint and mastication",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C03-U03",
+      "title": "Infratemporal fossa and pterygoid muscles",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C03-U04",
+      "title": "Maxillary artery and mandibular nerve",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C04-U01",
+      "title": "Oral cavity, palate and tongue",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C04-U02",
+      "title": "Salivary glands and their ducts",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C04-U03",
+      "title": "Pharynx and pharyngeal muscles",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C04-U04",
+      "title": "Tonsillar region and lymphatic drainage",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C05-U01",
+      "title": "Laryngeal cartilages, joints and muscles",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C05-U02",
+      "title": "Innervation, airway and phonation",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C05-U03",
+      "title": "Trachea and cervical esophagus",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C06-U01",
+      "title": "Nasal cavity and paranasal sinuses",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C06-U02",
+      "title": "Orbit and extraocular muscles",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C06-U03",
+      "title": "External, middle and inner ear",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C06-U04",
+      "title": "Auditory and vestibular pathways (linked to neuroanatomy)",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C07-U01",
+      "title": "Trigeminal nerve and branches",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C07-U02",
+      "title": "Facial nerve in head and neck",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C07-U03",
+      "title": "Glossopharyngeal, vagus and accessory nerves",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C07-U04",
+      "title": "Hypoglossal nerve and tongue motor supply",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C08-U01",
+      "title": "Cervical lymph node groups",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C08-U02",
+      "title": "Common nerve lesions and clinical examinations",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S07-C08-U03",
+      "title": "Head and neck sections, endoscopic and radiologic views",
+      "sectionId": "S07",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C01-U01",
+      "title": "CNS/PNS organization / gray and white matter",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C01-U02",
+      "title": "Meninges and cerebrospinal fluid basics",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C01-U03",
+      "title": "Neurulation and neural tube overview (linked to embryology)",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C02-U01",
+      "title": "External and internal spinal cord anatomy",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C02-U02",
+      "title": "Ascending sensory pathways",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C02-U03",
+      "title": "Descending motor pathways",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C02-U04",
+      "title": "Spinal reflexes and segmental organization",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C02-U05",
+      "title": "Spinal vascular supply and syndromes",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C03-U01",
+      "title": "Medulla: external and internal anatomy",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C03-U02",
+      "title": "Pons: external and internal anatomy",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C03-U03",
+      "title": "Midbrain: external and internal anatomy",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C03-U04",
+      "title": "Brainstem nuclei and long tracts",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C03-U05",
+      "title": "Brainstem vascular syndromes",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C04-U01",
+      "title": "Cerebellar lobes, nuclei and peduncles",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C04-U02",
+      "title": "Cerebellar circuitry and clinical localization",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C05-U01",
+      "title": "Thalamus and major connections",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C05-U02",
+      "title": "Hypothalamus and limbic connections",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C05-U03",
+      "title": "Basal ganglia anatomy and circuits",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C06-U01",
+      "title": "Cerebral lobes, sulci and gyri",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C06-U02",
+      "title": "Functional cortical areas",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C06-U03",
+      "title": "Internal capsule and white matter pathways",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C06-U04",
+      "title": "Limbic system and memory pathways",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C07-U01",
+      "title": "Ventricular system and CSF circulation",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C07-U02",
+      "title": "Meninges, dural sinuses and intracranial spaces",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C07-U03",
+      "title": "Cerebral arterial circulation and circle of Willis",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C07-U04",
+      "title": "Venous drainage and blood-brain barrier",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C08-U01",
+      "title": "Cranial nerve nuclei and brainstem exits",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C08-U02",
+      "title": "Visual pathway and pupillary reflexes",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C08-U03",
+      "title": "Auditory and vestibular pathways",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C08-U04",
+      "title": "Olfaction and gustation",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C08-U05",
+      "title": "Neuroanatomical lesion localization",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C09-U01",
+      "title": "Cross-sectional brain and spinal imaging",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C09-U02",
+      "title": "Stroke localization and major syndromes",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S08-C09-U03",
+      "title": "Hydrocephalus, raised intracranial pressure and herniation",
+      "sectionId": "S08",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U01",
+      "title": "Gametogenesis / fertilization",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U02",
+      "title": "Cleavage, implantation and bilaminar disc",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U03",
+      "title": "Gastrulation, germ layers and neurulation",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U04",
+      "title": "Folding of embryo and body cavities",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U05",
+      "title": "Placenta, membranes, umbilical cord and twins",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C01-U06",
+      "title": "Teratogens, congenital malformations and prenatal screening",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C02-U01",
+      "title": "Heart tube formation and looping",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C02-U02",
+      "title": "Septation and valve development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C02-U03",
+      "title": "Aortic arches and great-vessel development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C02-U04",
+      "title": "Fetal circulation and postnatal changes",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C03-U01",
+      "title": "Respiratory diverticulum and branching",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C03-U02",
+      "title": "Pleural cavities and diaphragm development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C03-U03",
+      "title": "Congenital respiratory and diaphragmatic anomalies",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C04-U01",
+      "title": "Foregut derivatives",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C04-U02",
+      "title": "Midgut rotation and fixation",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C04-U03",
+      "title": "Hindgut and cloacal development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C04-U04",
+      "title": "Liver, pancreas and biliary development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C04-U05",
+      "title": "GI congenital anomalies",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C05-U01",
+      "title": "Kidney ascent and urinary tract development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C05-U02",
+      "title": "Gonadal differentiation and genital duct systems",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C05-U03",
+      "title": "External genitalia and congenital abnormalities",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C06-U01",
+      "title": "Pharyngeal arches, pouches, clefts and membranes",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C06-U02",
+      "title": "Face, palate and tongue development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C06-U03",
+      "title": "Thyroid, pituitary and ear development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C06-U04",
+      "title": "Congenital anomalies of head and neck",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C07-U01",
+      "title": "Limb buds, rotation and digit development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C07-U02",
+      "title": "Somites and skeletal muscle origins",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C07-U03",
+      "title": "Vertebral column and skeletal ossification",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C07-U04",
+      "title": "Developmental limb anomalies",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C08-U01",
+      "title": "Neural tube and brain vesicles",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C08-U02",
+      "title": "Spinal cord and brain development",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S09-C08-U03",
+      "title": "Neural crest derivatives and related anomalies",
+      "sectionId": "S09",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U01",
+      "title": "Microscopy, staining and tissue preparation",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U02",
+      "title": "Epithelial tissue types and junctions",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U03",
+      "title": "Connective tissue, collagen, elastic fibers",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U04",
+      "title": "Adipose tissue and cartilage / bone microstructure",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U05",
+      "title": "Muscle tissue types",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C01-U06",
+      "title": "Nervous tissue, neurons and glia",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C02-U01",
+      "title": "Cardiac muscle / vascular wall histology",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C02-U02",
+      "title": "Lymph nodes, spleen and thymus",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C02-U03",
+      "title": "Bone marrow and hematopoietic tissues",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C03-U01",
+      "title": "Trachea and bronchial tree epithelium",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C03-U02",
+      "title": "Bronchioles, alveoli and blood-air barrier",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C04-U01",
+      "title": "General GI wall layers",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C04-U02",
+      "title": "Esophagus and stomach histology",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C04-U03",
+      "title": "Small intestine and large intestine",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C04-U04",
+      "title": "Liver, gallbladder and pancreas",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C05-U01",
+      "title": "Kidney cortex, medulla and nephron",
+      "sectionId": "S10",
+      "status": "draft",
+      "version": "0.2.0",
+      "contentSha256": "b0f978cb074ef49178ce1e72718990b706b66f44cc864f7999db397a55ec757e",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Expand pilot content and validate figures and competency mapping."
+      ],
+      "figureIds": [
+        "KIDNEY-CORTEX-01",
+        "KIDNEY-MEDULLA-01"
+      ]
+    },
+    {
+      "unitId": "ANAT-S10-C05-U02",
+      "title": "Ureter and urinary bladder histology",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C05-U03",
+      "title": "Pituitary, thyroid, parathyroid and adrenal glands",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C06-U01",
+      "title": "Testis, epididymis and accessory glands",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C06-U02",
+      "title": "Ovary, uterine tube, uterus and cervix",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C06-U03",
+      "title": "Placenta and mammary gland histology",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C07-U01",
+      "title": "Skin appendages and sensory receptors",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C07-U02",
+      "title": "Cornea, retina and eye layers",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C07-U03",
+      "title": "Inner ear microscopic anatomy",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C07-U04",
+      "title": "Peripheral nerve and receptor histology",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C08-U01",
+      "title": "Normal slide identification and key differential features",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S10-C08-U02",
+      "title": "Histology-image-based NEET-PG practice",
+      "sectionId": "S10",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C01-U01",
+      "title": "DNA, genes, chromosomes and genome organization",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C01-U02",
+      "title": "Cell cycle, mitosis and meiosis",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C01-U03",
+      "title": "Gene expression and regulation overview",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C02-U01",
+      "title": "Mendelian inheritance / pedigree symbols",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C02-U02",
+      "title": "Autosomal dominant and recessive disorders",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C02-U03",
+      "title": "X-linked, Y-linked and mitochondrial inheritance",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C02-U04",
+      "title": "Multifactorial inheritance and penetrance",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C03-U01",
+      "title": "Aneuploidy and structural chromosomal anomalies",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C03-U02",
+      "title": "Karyotyping and cytogenetic methods",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C03-U03",
+      "title": "Mutation types and genotype–phenotype relationships",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C03-U04",
+      "title": "Selected clinically relevant genetic syndromes",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C04-U01",
+      "title": "Genetic counseling principles",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C04-U02",
+      "title": "Screening, diagnostic testing and prenatal genetics",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S11-C04-U03",
+      "title": "Ethics, limitations and interpretation of genetic results",
+      "sectionId": "S11",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C01-U01",
+      "title": "Surface landmarks, palpable structures and neurovascular examination",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C01-U02",
+      "title": "Clinical testing of muscle groups and peripheral nerves",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C02-U01",
+      "title": "Sectional planes and identification of major organs",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C02-U02",
+      "title": "Imaging orientation on radiographs, ultrasound, CT and MRI",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C03-U01",
+      "title": "Vascular access, injections, lumbar puncture and airway landmarks",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C03-U02",
+      "title": "Important safe anatomical planes and injury avoidance",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C04-U01",
+      "title": "Common injury patterns and localization",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C04-U02",
+      "title": "Applied anatomy of major organ systems",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    },
+    {
+      "unitId": "ANAT-S12-C04-U03",
+      "title": "Image-based clinical identification and review",
+      "sectionId": "S12",
+      "status": "not-drafted",
+      "version": "",
+      "contentSha256": "",
+      "reviewEvidenceValid": false,
+      "candidateCompetencies": [],
+      "coverageGaps": [
+        "Author lesson, revision material, references and mapping."
+      ],
+      "figureIds": []
+    }
+  ],
+  "sourceBaseline": {
+    "baseline": "NMC CBME 2024 Anatomy",
+    "expectedTotal": 413,
+    "expectedTopics": 82,
+    "source": "https://www.nmc.org.in/ActivitiWebClient/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2Forganized_compressed.pdf",
+    "checkedOn": "2026-11-19",
+    "accessLimit": "Official indexed source text was available; direct PDF retrieval failed. This is not confirmation of all subsequent amendments.",
+    "fullyInventoried": false,
+    "checkedIds": [
+      "AN1.1",
+      "AN1.2",
+      "AN2.1",
+      "AN2.2",
+      "AN2.3",
+      "AN2.4",
+      "AN2.5",
+      "AN2.6"
+    ],
+    "summaries": {
+      "AN1.1": "Position, planes, relationships and movements",
+      "AN1.2": "Bone and marrow composition",
+      "AN2.1": "Bone types, features and supply",
+      "AN2.2": "Ossification and epiphyses",
+      "AN2.3": "Sesamoid features",
+      "AN2.4": "Cartilage structure and distribution",
+      "AN2.5": "Joint types and movements",
+      "AN2.6": "Joint innervation and Hilton’s law"
+    },
+    "mappingStatus": "candidate-partial",
+    "note": "No competency is certified covered. Earlier logs describe 413-row registers, but those source registers are absent from this checkout. They were not reconstructed or represented as verified."
+  }
+}

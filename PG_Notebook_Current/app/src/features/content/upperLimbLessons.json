@@ -1,0 +1,469 @@
+[
+  {
+    "unitId": "ANAT-S02-C01-U01",
+    "title": "Clavicle & scapula osteology",
+    "version": "0.3.1",
+    "authoredOn": "2026-11-20",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Complete attachment tables, ossification, variations and fracture correlations are still needed.",
+      "Reviewed bone images and practical side-determination tasks are not yet attached.",
+      "Official unit-level competency mapping and medical review are pending."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S02-C01-U01-s1",
+        "heading": "Clavicle osteology",
+        "objective": "Orient the clavicle and identify its articulations.",
+        "text": "The clavicle acts as a strut between the upper limb and axial skeleton. Its medial end articulates with the manubrium; its lateral end meets the acromion. The medial shaft is convex anteriorly and the lateral part concave anteriorly. Inferior landmarks include the subclavian groove and the conoid tubercle near the lateral end. Use several landmarks together when determining side."
+      },
+      {
+        "id": "ANAT-S02-C01-U01-s2",
+        "heading": "Scapula osteology",
+        "objective": "Distinguish the costal and posterior surfaces.",
+        "text": "The scapular spine is posterior and separates the supraspinous from the infraspinous fossa. The costal surface contains the subscapular fossa. The glenoid cavity faces laterally and receives the humeral head. The acromion continues from the spine, whereas the coracoid projects anteriorly. These landmarks distinguish the two processes and help orient an isolated specimen."
+      },
+      {
+        "id": "ANAT-S02-C01-U01-s3",
+        "heading": "Build the shoulder girdle",
+        "objective": "Separate bony articulations from functional movement interfaces.",
+        "text": "The clavicle links to the sternum and scapula, while the scapula provides the glenoid for the humerus. Movement of the scapula on the chest wall contributes to upper-limb elevation. The scapulothoracic interface is a functional articulation rather than a typical synovial joint. Learn the bones in relation to one another before memorizing isolated attachments."
+      }
+    ],
+    "takeaways": [
+      "Medial clavicle: sternum; lateral clavicle: acromion.",
+      "Spine posterior, glenoid lateral, coracoid anterior.",
+      "Scapulothoracic movement is not a typical synovial articulation."
+    ],
+    "recall": {
+      "question": "Which two scapular features help distinguish anterior from posterior?",
+      "answer": "The spine identifies the posterior surface; the subscapular fossa occupies the anterior costal surface. Confirm the glenoid faces laterally before assigning side."
+    },
+    "references": [
+      {
+        "title": "StatPearls — Clavicle",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK525990/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "StatPearls — Scapula",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK538319/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "StatPearls — Glenohumeral joint",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK537018/",
+        "accessedOn": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S02-C01-U02",
+    "title": "Pectoral muscles / clavipectoral fascia",
+    "version": "0.3.1",
+    "authoredOn": "2026-11-20",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Complete fascial attachments and the full list of piercing structures need source reconciliation and medical review.",
+      "Attachment, action and nerve tables need expansion and validated regional figures.",
+      "Independent paired-topic objectives are present; grouping duration and competency mapping remain unverified."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S02-C01-U02-s1",
+        "heading": "Pectoral muscles",
+        "objective": "Contrast the attachments and actions of pectoralis major and minor.",
+        "text": "Pectoralis major links the anterior chest to the humerus and contributes to adduction and medial rotation; its clavicular part also assists flexion. Pectoralis minor lies deep to major, extending from ribs 3–5 toward the coracoid process. It acts on the scapula rather than inserting into the humerus. This difference in insertion explains why the two muscles should not be assigned identical actions."
+      },
+      {
+        "id": "ANAT-S02-C01-U02-s2",
+        "heading": "Clavipectoral fascia",
+        "objective": "Place the fascia relative to the muscle layers.",
+        "text": "Clavipectoral fascia lies deep to pectoralis major and invests subclavius and pectoralis minor. Its upper region forms a partition between the clavicle and pectoralis minor. The cephalic vein passes through this fascial layer toward the axillary vein. Trace the vein through the deltopectoral region before considering the deeper axillary contents."
+      },
+      {
+        "id": "ANAT-S02-C01-U02-s3",
+        "heading": "Nerves and regional relationships",
+        "objective": "Avoid confusing nerve names with superficial muscle position.",
+        "text": "Pectoralis major receives medial and lateral pectoral nerve supply. Pectoralis minor is supplied principally by the medial pectoral nerve, which commonly passes through it to reach major. The names of these nerves relate to their plexus origins. Pectoralis minor is also a reference for describing axillary arterial parts and lymph-node levels; these classifications describe different structures."
+      }
+    ],
+    "takeaways": [
+      "Major inserts on the humerus; minor inserts on the coracoid.",
+      "Clavipectoral fascia lies deep to pectoralis major.",
+      "Pectoralis minor is a regional landmark for vessels and nodes."
+    ],
+    "recall": {
+      "question": "Why can pectoralis minor influence the scapula without directly inserting on the humerus?",
+      "answer": "Its insertion is on the coracoid process, part of the scapula. Its pull therefore acts on the scapula relative to the chest wall."
+    },
+    "references": [
+      {
+        "title": "StatPearls — Upper-limb muscles",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482410/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "StatPearls — Medial pectoral nerves",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK556059/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "Anatomical study — Subclavius and its fascial relationships",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8742971/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "Cephalic vein anatomy and variation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5841078/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "University of Utah — Anterior thorax teaching material",
+        "url": "https://anatomy.med.utah.edu/diganat/SOM/unit_1/lec/L04_ant_thorax_08_19_07%20dm.pdf",
+        "accessedOn": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S02-C01-U03",
+    "title": "Breast anatomy & lymphatic drainage",
+    "version": "0.3.1",
+    "authoredOn": "2026-11-20",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Blood supply, sensory supply, development and complete clinical correlations require expansion.",
+      "A reviewed drainage figure and full competency mapping are missing.",
+      "This draft does not provide cancer staging, diagnosis or treatment instructions."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S02-C01-U03-s1",
+        "heading": "Breast organization",
+        "objective": "Relate glandular tissue to the superficial and deep planes.",
+        "text": "The breast contains glandular tissue, ducts, connective tissue and fat over the pectoral region. Fibrous suspensory structures connect the breast to surrounding support. A retromammary plane separates the breast from deeper pectoral fascia and permits movement. The gland may extend toward the axilla; visible surface boundaries do not define every extent of glandular tissue."
+      },
+      {
+        "id": "ANAT-S02-C01-U03-s2",
+        "heading": "Lymphatic routes",
+        "objective": "Describe major drainage directions without assuming one fixed pathway.",
+        "text": "Axillary nodes receive much of the breast lymph, while parasternal and other pathways also matter. Channels interconnect, and drainage does not obey a rigid rule that each quadrant has only one destination. Anatomical maps describe usual patterns; they cannot identify a particular person’s sentinel node without an appropriate clinical investigation."
+      },
+      {
+        "id": "ANAT-S02-C01-U03-s3",
+        "heading": "Node groups and surgical levels",
+        "objective": "Distinguish two ways of describing axillary nodes.",
+        "text": "Pectoral, subscapular, humeral, central and apical name anatomical node groups. Levels I, II and III instead use pectoralis minor as a reference: lateral, posterior and medial to it, respectively. Do not confuse the group name with the level. The axillary extension of breast tissue is glandular tissue, not itself a lymph-node group."
+      }
+    ],
+    "takeaways": [
+      "Breast tissue and axillary nodes are distinct structures.",
+      "Drainage includes axillary and parasternal routes with variation.",
+      "Axillary levels use pectoralis minor as their reference."
+    ],
+    "recall": {
+      "question": "Does a medial breast lesion prove that lymph drains only to parasternal nodes?",
+      "answer": "No. Drainage channels are interconnected and variable. The lesion’s surface quadrant alone cannot establish its individual lymphatic route."
+    },
+    "references": [
+      {
+        "title": "StatPearls — Breast anatomy",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK519575/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "StatPearls — Breast lymphatics",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK553093/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "Human cadaver study — Lymphatic anatomy of the breast",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2234450/",
+        "accessedOn": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S02-C01-U04",
+    "title": "Shoulder joint and rotator cuff",
+    "version": "0.3.1",
+    "authoredOn": "2026-11-20",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S01-C01-U01"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Complete tendon insertions, innervation, bursae and joint relations need expansion.",
+      "Dislocation and neurovascular correlations require detailed, reviewed coverage.",
+      "Validated figures, competency mapping and medical approval remain pending."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S02-C01-U04-s1",
+        "heading": "Shoulder joint",
+        "objective": "Relate glenohumeral mobility to its articular surfaces.",
+        "text": "The humeral head articulates with the relatively shallow glenoid cavity in a multiaxial synovial joint. The labrum increases the depth of the glenoid rim. A capsule encloses the joint and ligamentous thickenings contribute to restraint. Large mobility depends on these surfaces and soft tissues; it should not be interpreted as an absence of stabilizing mechanisms."
+      },
+      {
+        "id": "ANAT-S02-C01-U04-s2",
+        "heading": "Rotator cuff",
+        "objective": "Identify the four muscles and their principal rotational roles.",
+        "text": "Supraspinatus, infraspinatus, teres minor and subscapularis form the rotator cuff. Their tendons blend with the capsule around the superior, posterior and anterior aspects. Subscapularis contributes to medial rotation; infraspinatus and teres minor to lateral rotation. Supraspinatus assists abduction. The cuff also compresses and centres the humeral head during movement rather than acting only as four separate prime movers."
+      },
+      {
+        "id": "ANAT-S02-C01-U04-s3",
+        "heading": "Coordinated stability",
+        "objective": "Distinguish glenohumeral movement from overall arm elevation.",
+        "text": "Raising the arm combines movement at the glenohumeral joint with scapular rotation and associated girdle movement. Static restraints and active muscle forces cooperate. Cuff involvement cannot be diagnosed from pain alone, and a movement diagram is not a substitute for a regional examination. The next study step is to connect each tendon with its insertion, nerve and nearby bursa."
+      }
+    ],
+    "takeaways": [
+      "The labrum and soft tissues support a mobile, shallow articulation.",
+      "The cuff centres the humeral head as well as producing movement.",
+      "Arm elevation includes scapular and glenohumeral movement."
+    ],
+    "recall": {
+      "question": "Is teres major one of the four rotator-cuff muscles?",
+      "answer": "No. The cuff consists of supraspinatus, infraspinatus, teres minor and subscapularis. Similar muscle names do not imply identical attachments or roles."
+    },
+    "references": [
+      {
+        "title": "StatPearls — Glenohumeral joint",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK537018/",
+        "accessedOn": "2026-11-20"
+      },
+      {
+        "title": "StatPearls — Rotator cuff",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+        "accessedOn": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "unitId": "ANAT-S02-C02-U01",
+    "title": "Boundaries and contents of axilla",
+    "version": "0.3.1",
+    "authoredOn": "2026-11-30",
+    "reviewStatus": "draft",
+    "reviewer": null,
+    "prerequisites": [
+      "ANAT-S02-C01-U02"
+    ],
+    "candidateCompetencies": [],
+    "coverageGaps": [
+      "Axillary sheath fascial extensions and surgical approach variations require expansion.",
+      "Validated regional boundary diagrams and photographic dissections are not yet attached.",
+      "Official competency sign-off and qualified medical review remain pending."
+    ],
+    "figureIds": [],
+    "sessions": [
+      {
+        "id": "ANAT-S02-C02-U01-s1",
+        "heading": "Axillary inlet, base, and walls",
+        "objective": "Identify the four muscular walls, cervicoaxillary canal inlet, and axillary base with surgical boundaries.",
+        "text": "The axilla is a truncated four-sided pyramidal space conveying neurovascular structures between the root of the neck and the upper limb. Its apex (the cervicoaxillary canal) is directed upward and medially into the posterior triangle of the neck; it is bounded anteriorly by the posterior surface of the clavicle, medially by the outer border of the first rib, and posteriorly by the superior margin of the scapula. The base is convex upward, formed by thick axillary fascia and skin supported by the suspensory ligament of the axilla (derived from clavipectoral fascia). The anterior wall consists of pectoralis major (forming the anterior axillary fold), pectoralis minor, subclavius, and the clavipectoral fascia. The posterior wall is extensive and formed by subscapularis superiorly, with teres major and the tendon of latissimus dorsi inferiorly (forming the posterior axillary fold). The medial wall is formed by the upper 4 ribs, their intercostal muscles, and the upper digitations of serratus anterior. The narrow lateral wall corresponds to the intertubercular sulcus of the humerus, lined by coracobrachialis and the short head of biceps brachii."
+      },
+      {
+        "id": "ANAT-S02-C02-U01-s2",
+        "heading": "Neurovascular contents and axillary sheath",
+        "objective": "Trace the axillary artery parts, cords of the brachial plexus, axillary vein, and fascial compartment dynamics.",
+        "text": "The central neurovascular contents pass through the axilla enclosed within the axillary sheath, a tubular prolongation of the prevertebral layer of deep cervical fascia. The axillary artery begins at the lateral border of the first rib as the continuation of the subclavian artery and terminates at the inferior border of teres major, continuing into the arm as the brachial artery. Pectoralis minor crosses anterior to the artery, dividing it into three descriptive parts: the first part (proximal to the muscle) gives off the superior thoracic artery; the second part (deep/posterior to the muscle) gives off the thoracoacromial artery and lateral thoracic artery; the third part (distal to the muscle) gives off the subscapular artery, anterior circumflex humeral artery, and posterior circumflex humeral artery. The lateral, medial, and posterior cords of the brachial plexus surround the second part of the artery according to their anatomical names. The axillary vein lies anteromedial to the artery; notably, it lies outside the true fascial neurovascular sheath, allowing physiological dilation during increased venous return without compressing adjacent nerves."
+      },
+      {
+        "id": "ANAT-S02-C02-U01-s3",
+        "heading": "Axillary lymphatics, nodal stations, and vulnerable surgical nerves",
+        "objective": "Classify the five lymph node groups, Berg's surgical levels, and neurovascular hazards during axillary clearance.",
+        "text": "Axillary lymph nodes (20–30 in total) are arranged in five anatomic groups: anterior (pectoral, along lateral thoracic vessels), posterior (subscapular, along subscapular vessels), lateral (along axillary vein draining the limb), central (embedded in axillary fat), and apical (in the apex draining all groups into the subclavian lymph trunk). In surgical oncology for breast cancer staging, nodes are categorized into Berg's levels based on pectoralis minor: Level I (lateral/inferior to the muscle), Level II (deep/posterior to the muscle), and Level III (medial/apical to the muscle). During axillary dissection, surgical clearing of levels I and II jeopardizes three key nerves: the long thoracic nerve of Bell (descending vertically along the medial wall directly on the superficial surface of serratus anterior), the thoracodorsal nerve (descending vertically on the posterior wall to supply latissimus dorsi), and the intercostobrachial nerve (T2 lateral cutaneous branch traversing the axilla transversely to supply sensation to the medial upper arm)."
+      }
+    ],
+    "takeaways": [
+      "Apex (cervicoaxillary canal): bounded by clavicle, 1st rib outer border, and superior scapular border.",
+      "Anterior wall: Pectoralis major & minor, clavipectoral fascia; Posterior wall: Subscapularis, teres major, latissimus dorsi.",
+      "Pectoralis minor divides axillary artery into 3 parts (1 branch from 1st part, 2 from 2nd, 3 from 3rd) and defines Berg's levels I, II, and III.",
+      "Axillary vein lies anteromedial to the artery outside the rigid sheath to accommodate venous volume changes.",
+      "Long thoracic nerve (C5-C7) lies exposed on the superficial surface of serratus anterior; injury causes classic winged scapula.",
+      "Intercostobrachial nerve (T2) crosses the axilla transversely; injury causes inner arm numbness without motor weakness."
+    ],
+    "recall": {
+      "question": "Which nerve lies on the superficial surface of the medial wall of the axilla, and what clinical sign results from its surgical injury?",
+      "answer": "The long thoracic nerve of Bell courses along the superficial surface of serratus anterior on the medial axillary wall. Injury paralyzes serratus anterior, producing a winged scapula (scapula alata) that worsens when pushing against resistance, and prevents active arm abduction above 90 degrees."
+    },
+    "references": [
+      {
+        "title": "StatPearls — Anatomy, Shoulder and Upper Limb, Axilla",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK553158/",
+        "accessedOn": "2026-11-30"
+      },
+      {
+        "title": "StatPearls — Anatomy, Thorax, Serratus Anterior Muscles and Long Thoracic Nerve",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK531461/",
+        "accessedOn": "2026-11-30"
+      },
+      {
+        "title": "Sieber et al. — Multimodal anatomical documentation guidelines",
+        "url": "https://doi.org/10.1038/sdata.2018.297",
+        "accessedOn": "2026-11-30"
+      }
+    ],
+    "bedsideScenarios": [
+      {
+        "id": "ANAT-S02-C02-U01-bs1",
+        "title": "Post-Mastectomy Scapular Winging (Long Thoracic Nerve Palsy)",
+        "vignette": "A 47-year-old female presents to the surgical follow-up clinic 3 weeks after an uneventful modified radical mastectomy with level I and II axillary lymph node dissection for right breast carcinoma. She notes that while reaching to close high cabinet doors or pushing open heavy doors, her right shoulder feels weak and 'pops out behind her back.' She also reports mild aching over the right posterior scapular region.",
+        "presentation": "Inability to push against forward resistance without scapular displacement; restricted active arm elevation beyond 90 degrees.",
+        "examinationFindings": "On inspection at rest, the right inferior angle of the scapula is prominent. On performing the Wall Push Test (pushing forward against resistance with outstretched arms), the entire vertebral (medial) border and inferior angle of the right scapula lift markedly off the posterior thoracic cage, demonstrating classic winged scapula (scapula alata). Upper limb sensation is completely intact.",
+        "anatomicalMechanism": "The long thoracic nerve of Bell originates from the anterior primary rami of C5, C6, and C7 before descending behind the brachial plexus to run directly upon the superficial fascia of serratus anterior along the mid-axillary line of the medial wall. Because it travels superficially on the muscle rather than deep to it, it is uniquely vulnerable to traction or direct transection during level I/II axillary clearance. Paralysis of serratus anterior impairs protraction and upward rotation of the glenoid cavity, preventing active arm abduction above the horizontal level (90 degrees).",
+        "clinicalPitfall": "Mistaking long thoracic nerve injury for spinal accessory nerve (CN XI) palsy. Trapezius paralysis produces scapular winging that is most prominent during lateral abduction and is accompanied by shoulder drop and inability to shrug; serratus anterior paralysis produces winging that is aggravated by pushing against resistance and flexing forward."
+      },
+      {
+        "id": "ANAT-S02-C02-U01-bs2",
+        "title": "Intercostobrachial Nerve Entrapment / Transection Post-Axillary Clearance",
+        "vignette": "A 52-year-old woman returns 6 weeks after an axillary node dissection reporting numbness and a burning, hyperesthetic sensation along the inner and posterior aspect of her right upper arm and axillary floor. She denies motor weakness in shoulder abduction or hand grip.",
+        "presentation": "Cutaneous sensory deficit and dysesthesia localized to the upper medial arm and axilla.",
+        "examinationFindings": "Normal motor strength in all upper limb muscle groups (5/5). Pinprick sensation is absent over the skin of the upper half of the medial surface of the arm, extending into the center of the axilla.",
+        "anatomicalMechanism": "The intercostobrachial nerve is the lateral cutaneous branch of the second intercostal nerve (T2). It crosses the axillary space transversely from the medial wall to reach the medial arm. Because it does not travel within the axillary sheath, it is routinely encountered during nodal dissection and often sacrificed or stretched, resulting in characteristic sensory loss without motor sequelae.",
+        "clinicalPitfall": "Misinterpreting inner arm numbness as medial cord or ulnar nerve injury. The ulnar nerve (C8-T1) innervates the medial forearm, hypothenar eminence, and medial 1.5 digits; numbness isolated to the upper medial arm reflects T2 intercostobrachial nerve involvement."
+      }
+    ],
+    "spotterSet": {
+      "diagramTitle": "Axillary Dissection & Medial Wall Prosection",
+      "diagramDescription": "Interactive schematic of the right axilla demonstrating the muscular boundaries, axillary sheath, and neurovascular structures.",
+      "diagramType": "svg-axilla",
+      "pins": [
+        {
+          "id": "pin-1",
+          "label": "Pin 1",
+          "x": 30,
+          "y": 55,
+          "targetName": "Long Thoracic Nerve of Bell"
+        },
+        {
+          "id": "pin-2",
+          "label": "Pin 2",
+          "x": 50,
+          "y": 38,
+          "targetName": "Pectoralis Minor Muscle"
+        },
+        {
+          "id": "pin-3",
+          "label": "Pin 3",
+          "x": 72,
+          "y": 64,
+          "targetName": "Tendon of Latissimus Dorsi"
+        },
+        {
+          "id": "pin-4",
+          "label": "Pin 4",
+          "x": 48,
+          "y": 20,
+          "targetName": "Second Part of Axillary Artery"
+        }
+      ],
+      "stations": [
+        {
+          "stationNumber": 1,
+          "pinId": "pin-1",
+          "prompt": "Identify the nerve marked by Pin 1 descending vertically along the medial axillary wall.",
+          "identification": "Long Thoracic Nerve (Nerve of Bell)",
+          "keyFeatures": [
+            "Arises from roots C5, C6, C7 in the posterior triangle of neck",
+            "Descends vertically behind the axillary artery and brachial plexus cords",
+            "Courses on the superficial surface of the serratus anterior muscle along the midaxillary line"
+          ],
+          "clinicalQuestion": "State the muscle supplied, its root value, and the physical examination sign observed when severed.",
+          "clinicalAnswer": "Supplies Serratus anterior (roots C5, C6, C7). Severance causes paralysis resulting in Winging of Scapula and inability to elevate the arm above 90 degrees.",
+          "examPearl": "High-yield NEET-PG fact: Most motor nerves run deep to the muscle they supply; the long thoracic nerve runs superficially, explaining its high vulnerability during axillary clearances."
+        },
+        {
+          "stationNumber": 2,
+          "pinId": "pin-2",
+          "prompt": "Identify the muscle marked by Pin 2 crossing anterior to the axillary artery.",
+          "identification": "Pectoralis Minor Muscle",
+          "keyFeatures": [
+            "Originates from ribs 3, 4, and 5 near their costal cartilages",
+            "Inserts into the medial border and superior surface of the coracoid process",
+            "Enclosed by the clavipectoral fascia"
+          ],
+          "clinicalQuestion": "Explain how this landmark muscle is used by anatomists and surgical oncologists.",
+          "clinicalAnswer": "Anatomically, it divides the axillary artery into 3 descriptive parts (1st part proximal, 2nd part posterior/deep, 3rd part distal). Surgically, it demarcates Berg's axillary lymph node levels: Level I (lateral/inferior), Level II (posterior/deep), and Level III (medial/apical).",
+          "examPearl": "Innervated by both medial and lateral pectoral nerves (medial pectoral nerve pierces it; lateral pectoral nerve pierces clavipectoral fascia to reach pectoralis major)."
+        },
+        {
+          "stationNumber": 3,
+          "pinId": "pin-3",
+          "prompt": "Identify the muscular structure marked by Pin 3 forming the posterior axillary fold.",
+          "identification": "Latissimus Dorsi (tendon curling anterior to Teres Major)",
+          "keyFeatures": [
+            "Forms the lower rounded muscular margin of the posterior axillary fold",
+            "Tendon spirals 180 degrees around the lower border of Teres major",
+            "Inserts into the floor of the intertubercular (bicipital) groove of the humerus"
+          ],
+          "clinicalQuestion": "Name its nerve supply and the motor deficit resulting from its intraoperative transection.",
+          "clinicalAnswer": "Supplied by the thoracodorsal nerve (C6, C7, C8 from posterior cord). Loss results in weakness of arm extension, adduction, and medial rotation (e.g., climbing, swimming, using crutches, or pulling up from a chair).",
+          "examPearl": "Mnemonic for bicipital groove insertions: 'A Lady between Two Majors' = Pectoralis Major (lateral lip), Latissimus Dorsi ('Lady', floor), Teres Major (medial lip)."
+        },
+        {
+          "stationNumber": 4,
+          "pinId": "pin-4",
+          "prompt": "Identify the major arterial vessel marked by Pin 4 lying deep to pectoralis minor.",
+          "identification": "Second Part of Axillary Artery",
+          "keyFeatures": [
+            "Surrounded on three sides by the cords of the brachial plexus (Lateral, Medial, and Posterior)",
+            "Gives off two branches: Thoracoacromial trunk and Lateral thoracic artery",
+            "Enclosed within the axillary sheath"
+          ],
+          "clinicalQuestion": "Which cord of the brachial plexus separates this vessel from the axillary vein?",
+          "clinicalAnswer": "The Medial cord of the brachial plexus lies between the second part of the axillary artery and the axillary vein.",
+          "examPearl": "Axillary sheath is derived from prevertebral fascia; it envelopes the artery and plexus cords but does not rigidly bind the vein, allowing venous expansion."
+        }
+      ]
+    },
+    "clinicalPearls": [
+      {
+        "title": "Berg's Levels of Axillary Lymph Nodes",
+        "category": "Surgical Space",
+        "summary": "Surgical oncologists classify axillary lymph nodes into 3 levels based on relation to Pectoralis Minor.",
+        "pearl": "Level I: Lateral and inferior to the lower border of pectoralis minor (pectoral, subscapular, lateral nodes). Level II: Deep/posterior to pectoralis minor (central nodes, some apical). Level III: Medial and superior to the upper border of pectoralis minor extending to the apex of axilla (apical nodes). Level III nodes indicate higher nodal metastasis burden in breast cancer."
+      },
+      {
+        "title": "Axillary Brachial Plexus Block & Fascial Compartments",
+        "category": "Anesthesia / Block",
+        "summary": "Targeting the terminal branches surrounding the axillary artery within the axillary sheath.",
+        "pearl": "During an axillary nerve block, local anesthetic is injected around the axillary artery within the axillary sheath. Crucial NEET-PG trap: The Musculocutaneous nerve exits the lateral cord high in the axilla and pierces the Coracobrachialis muscle outside the main sheath; therefore, it often escapes a single-injection axillary sheath block and must be blocked separately by infiltrating Coracobrachialis."
+      },
+      {
+        "title": "Quadrangular and Triangular Spaces",
+        "category": "Surgical Space",
+        "summary": "Exit portals for neurovascular structures on the posterior axillary wall.",
+        "pearl": "Quadrangular Space: Bounded by Teres minor (superior), Teres major (inferior), Long head of triceps (medial), Surgical neck of humerus (lateral). Transmits Axillary nerve & Posterior circumflex humeral vessels. Upper Triangular Space: Transmits Circumflex scapular artery. Lower Triangular Space (Triangular Hiatus): Transmits Radial nerve & Profunda brachii artery."
+      },
+      {
+        "title": "Winged Scapula Differential: Long Thoracic vs Spinal Accessory",
+        "category": "Exam Trap",
+        "summary": "Differentiating serratus anterior palsy from trapezius palsy on physical examination.",
+        "pearl": "Long Thoracic Nerve (C5-C7) &rarr; Serratus Anterior: Scapular winging is accentuated by pushing forward against a wall; inability to abduct above 90 degrees. Spinal Accessory Nerve (CN XI) &rarr; Trapezius: Scapular winging is accentuated by lateral abduction of the arm; accompanied by shoulder drop and inability to shrug."
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+PG Notebook — local development backend
+
+1. From the root PG_Notebook_Project folder, run:
+   python -m backend.db.seed
+2. Start the local read-only API:
+   python -m backend.api.server
+3. Visit http://127.0.0.1:8765/api/health
+
+The React Vite dev server forwards browser /api requests here (port 8765).
+This is a development-only, public Anatomy planning catalog.
+Do not put credentials or private student information here.

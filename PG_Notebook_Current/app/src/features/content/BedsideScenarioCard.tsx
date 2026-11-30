@@ -1,0 +1,133 @@
+import { useState } from 'react';
+import type { BedsideScenario } from './contentLibrary';
+
+interface BedsideScenarioCardProps {
+  scenario: BedsideScenario;
+  index: number;
+}
+
+export function BedsideScenarioCard({ scenario, index }: BedsideScenarioCardProps) {
+  const [showMechanism, setShowMechanism] = useState(true);
+
+  return (
+    <article
+      className="practice-card bedside-scenario-card"
+      style={{
+        border: '1px solid var(--border)',
+        borderRadius: '14px',
+        padding: '24px',
+        margin: '20px 0',
+        background: 'var(--surface)',
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+        <span
+          style={{
+            background: '#0284c7',
+            color: 'white',
+            fontSize: '11px',
+            fontWeight: 800,
+            padding: '4px 9px',
+            borderRadius: '6px',
+            letterSpacing: '0.5px',
+          }}
+        >
+          🩺 CLINICAL CASE {index + 1}
+        </span>
+        <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--ink)' }}>{scenario.title}</h3>
+      </div>
+
+      {/* Case Vignette */}
+      <div
+        style={{
+          background: 'var(--surface-soft)',
+          borderLeft: '4px solid #0284c7',
+          padding: '14px 16px',
+          borderRadius: '0 8px 8px 0',
+          marginBottom: '16px',
+        }}
+      >
+        <span style={{ fontSize: '11px', fontWeight: 800, color: '#0284c7', letterSpacing: '0.6px', display: 'block', marginBottom: '4px' }}>
+          PATIENT CASE VIGNETTE
+        </span>
+        <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, color: 'var(--ink)' }}>
+          {scenario.vignette}
+        </p>
+      </div>
+
+      {/* Clinical Presentation & Physical Examination */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px', marginBottom: '16px' }}>
+        <div style={{ background: 'var(--page)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px' }}>
+          <strong style={{ fontSize: '12px', color: 'var(--muted)', display: 'block', marginBottom: '4px' }}>
+            🚩 CHIEF PRESENTATION / SYMPTOMS:
+          </strong>
+          <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)' }}>
+            {scenario.presentation}
+          </p>
+        </div>
+
+        <div style={{ background: 'var(--page)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px' }}>
+          <strong style={{ fontSize: '12px', color: 'var(--accent)', display: 'block', marginBottom: '4px' }}>
+            🔍 BEDSIDE PHYSICAL FINDINGS:
+          </strong>
+          <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: 'var(--ink)' }}>
+            {scenario.examinationFindings}
+          </p>
+        </div>
+      </div>
+
+      {/* Anatomical Explanation Toggle */}
+      <div>
+        <button
+          type="button"
+          className="learning-control"
+          style={{
+            fontSize: '13px',
+            padding: '8px 14px',
+            borderRadius: '8px',
+            marginBottom: '10px',
+            fontWeight: 600,
+          }}
+          onClick={() => setShowMechanism(!showMechanism)}
+        >
+          {showMechanism ? '▲ Hide Anatomical Mechanism' : '▼ Deep Clinical Anatomical Explanation'}
+        </button>
+
+        {showMechanism && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '6px' }}>
+            <div
+              style={{
+                background: 'var(--accent-soft)',
+                border: '1px solid var(--accent)',
+                borderRadius: '8px',
+                padding: '14px',
+              }}
+            >
+              <strong style={{ fontSize: '12px', color: 'var(--accent)', display: 'block', marginBottom: '4px' }}>
+                🧠 SURGICAL ANATOMICAL MECHANISM:
+              </strong>
+              <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: 'var(--ink)' }}>
+                {scenario.anatomicalMechanism}
+              </p>
+            </div>
+
+            <div
+              style={{
+                borderLeft: '4px solid #ef4444',
+                background: '#fef2f2',
+                color: '#991b1b',
+                padding: '12px 14px',
+                borderRadius: '0 8px 8px 0',
+                fontSize: '13px',
+                lineHeight: 1.5,
+              }}
+            >
+              <strong>⚠️ Bedside Differential Trap / Exam Trap:</strong> {scenario.clinicalPitfall}
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}

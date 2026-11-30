@@ -1,0 +1,28 @@
+[
+  {
+    "file": "kidney-cortex.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kidney-Cortex.JPG",
+    "creator": "Jpogi",
+    "revision": "Colour revision by Tilifa Ocaufa (2015)",
+    "license": "Public domain dedication recorded on source page",
+    "changes": "None; downloaded original file",
+    "sha256": "9f4edc564d51b8d043d2270700d6340137e02cca30fe6e4d6395db42e149598d",
+    "sourceSHA1": "577c25cbd51b00d770f0b861ab7b29303508f5c0",
+    "reviewedOn": "2026-11-19",
+    "medicalReview": "pending",
+    "limitations": "No calibrated scale or stain metadata asserted; source identification not independently certified"
+  },
+  {
+    "file": "kidney-medulla.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kidney-medulla.JPG",
+    "creator": "Jpogi",
+    "revision": "Colour revision by Tilifa Ocaufa (2015)",
+    "license": "Public domain dedication recorded on source page",
+    "changes": "None; downloaded original file",
+    "sha256": "b0ed41d5f80a9768bf59759539885f57b15d70e778bb50d1a07670c5b974f116",
+    "sourceSHA1": "ed524ff4beadb3ae7628ac5677c0da7d79b2d39f",
+    "reviewedOn": "2026-11-19",
+    "medicalReview": "pending",
+    "limitations": "No calibrated scale or stain metadata asserted; source identification not independently certified"
+  }
+]

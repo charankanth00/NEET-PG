@@ -1,0 +1,297 @@
+import { useState } from 'react';
+import { QuickReview } from '../review/QuickReview';
+import { navigate } from '../../lib/routes';
+import { unitsById, locationFor } from '../../lib/catalog';
+import { readLearningPosition, saveLearningPosition, type LearningMode } from '../learning/learningPosition';
+import type { FoundationLesson } from './contentLibrary';
+import { OrientationFigure } from './OrientationFigure';
+import { AxillaSpotterFigure } from './AxillaSpotterFigure';
+import { SpotterStationCard } from './SpotterStationCard';
+import { BedsideScenarioCard } from './BedsideScenarioCard';
+import { ClinicalPearlsCard } from './ClinicalPearlsCard';
+
+export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
+  const [position, setPosition] = useState(() => readLearningPosition(lesson.unitId, lesson.sessions.map((s) => s.id)));
+  const [message, setMessage] = useState('Reading position is saved in this browser; it does not record mastery.');
+  const [selectedPinId, setSelectedPinId] = useState<string | null>(lesson.spotterSet?.pins[0]?.id ?? null);
+  const current = lesson.sessions.find((s) => s.id === position.sessionId) ?? lesson.sessions[0];
+  const mode = position.mode;
+  const { chapter, section } = locationFor(unitsById.get(lesson.unitId)!);
+
+  function update(sessionId: string, nextMode: LearningMode = mode) {
+    const next = { sessionId, mode: nextMode };
+    setPosition(next);
+    setMessage(saveLearningPosition(lesson.unitId, next) ? 'Reading position saved in this browser.' : 'Storage is unavailable. This reading position will not survive reload.');
+  }
+
+  function handleSelectPin(pinId: string) {
+    setSelectedPinId(pinId);
+    const stationElement = document.getElementById(`station-for-${pinId}`);
+    if (stationElement) {
+      stationElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  return (
+    <main className="main-content foundation-page" id="main">
+      <div className="no-print">
+        <button className="text-button" onClick={() => navigate('/library')}>
+          Back to Anatomy Library
+        </button>
+      </div>
+      <div className="eyebrow">{section?.title.toUpperCase()} · CLINICAL EDITORIAL DRAFT</div>
+      <h1>{lesson.title}</h1>
+      <p className="breadcrumb">
+        {section?.title} / {chapter?.title}
+      </p>
+      <div className="notice">
+        <strong>Not published:</strong> Version {lesson.version} · Medical review pending. Enhanced with bedside clinical scenarios, practical OSPE spotters, and high-yield exam traps.
+      </div>
+      <div className="practice-actions no-print content-actions">
+        <button className="learning-control" onClick={() => window.print()}>
+          Print / Save PDF
+        </button>
+        <button className="learning-control" onClick={() => navigate(`/mcqs/${lesson.unitId}`)}>
+          Practice MCQs
+        </button>
+        <button className="learning-control" onClick={() => navigate(`/flashcards/${lesson.unitId}`)}>
+          Practice flashcards
+        </button>
+        <button className="learning-control" onClick={() => update(lesson.sessions[0].id, 'study')}>
+          Restart this lesson
+        </button>
+      </div>
+
+      <QuickReview unitId={lesson.unitId} title={lesson.title} sessionId={current.id} sessionTitle={current.heading} mode={mode} />
+      <p className="no-print" role="status">
+        {message}
+      </p>
+
+      <div className="no-print">
+        <nav className="learning-tabs" aria-label="Learning modes">
+          <button aria-pressed={mode === 'study'} className={mode === 'study' ? 'selected' : ''} onClick={() => update(current.id, 'study')}>
+            📖 Detailed Study
+          </button>
+          {lesson.spotterSet && (
+            <button aria-pressed={mode === 'spotters'} className={mode === 'spotters' ? 'selected' : ''} onClick={() => update(current.id, 'spotters')}>
+              🎯 Visual Spotters (OSPE) ({lesson.spotterSet.stations.length})
+            </button>
+          )}
+          {lesson.bedsideScenarios && (
+            <button aria-pressed={mode === 'scenarios'} className={mode === 'scenarios' ? 'selected' : ''} onClick={() => update(current.id, 'scenarios')}>
+              🩺 Bedside Scenarios ({lesson.bedsideScenarios.length})
+            </button>
+          )}
+          <button aria-pressed={mode === 'revision'} className={mode === 'revision' ? 'selected' : ''} onClick={() => update(current.id, 'revision')}>
+            ⚡ Quick Revision
+          </button>
+        </nav>
+
+        {mode === 'study' && (
+          <div className="foundation-layout">
+            <nav className="session-sidebar" aria-label="Lesson sessions">
+              {lesson.sessions.map((s, i) => (
+                <button
+                  key={s.id}
+                  className={`session-button ${current.id === s.id ? 'selected' : ''}`}
+                  aria-current={current.id === s.id ? 'step' : undefined}
+                  onClick={() => update(s.id)}
+                >
+                  <span>Session {i + 1}</span>
+                  <strong>{s.heading}</strong>
+                </button>
+              ))}
+            </nav>
+            <section className="learning-pane">
+              <h2>{current.heading}</h2>
+              <p>
+                <strong>Objective:</strong> {current.objective}
+              </p>
+              <p className="lesson-prose" style={{ lineHeight: 1.7, fontSize: '15px' }}>
+                {current.text}
+              </p>
+              {lesson.unitId === 'ANAT-S01-C01-U01' && <OrientationFigure />}
+              {lesson.clinicalPearls && <ClinicalPearlsCard pearls={lesson.clinicalPearls} />}
+            </section>
+          </div>
+        )}
+
+        {mode === 'spotters' && lesson.spotterSet && (
+          <section className="learning-pane" aria-label="Practical exam spotter stations">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <div>
+                <h2>{lesson.spotterSet.diagramTitle}</h2>
+                <p className="muted" style={{ margin: '4px 0 14px' }}>
+                  {lesson.spotterSet.diagramDescription}
+                </p>
+              </div>
+            </div>
+
+            {lesson.spotterSet.diagramType === 'svg-axilla' && (
+              <AxillaSpotterFigure
+                pins={lesson.spotterSet.pins}
+                selectedPinId={selectedPinId}
+                onSelectPin={handleSelectPin}
+              />
+            )}
+
+            <div style={{ marginTop: '24px' }}>
+              <h3 style={{ fontSize: '18px', color: 'var(--ink)' }}>Spotter Stations (Active Recall)</h3>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 16px' }}>
+                Attempt identification and viva questions before clicking 'Reveal Identification & Viva Points'.
+              </p>
+              {lesson.spotterSet.stations.map((st) => (
+                <div key={st.stationNumber} id={`station-for-${st.pinId}`}>
+                  <SpotterStationCard
+                    station={st}
+                    isSelected={selectedPinId === st.pinId}
+                    onSelect={() => handleSelectPin(st.pinId)}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {mode === 'scenarios' && lesson.bedsideScenarios && (
+          <section className="learning-pane" aria-label="Bedside clinical cases">
+            <h2>Bedside Clinical Scenarios & Examination Signs</h2>
+            <p className="muted" style={{ margin: '4px 0 16px' }}>
+              Case-based problem solving linking living anatomy, surgical exposures, and physical examination findings.
+            </p>
+            {lesson.bedsideScenarios.map((sc, idx) => (
+              <BedsideScenarioCard key={sc.id} scenario={sc} index={idx} />
+            ))}
+          </section>
+        )}
+
+        {mode === 'revision' && (
+          <section className="learning-pane">
+            <h2>Quick Revision & High-Yield Takeaways</h2>
+            <ul className="learning-points">
+              {lesson.takeaways.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <p className="muted small">These points summarize key high-frequency exam concepts; they do not replace detailed dissection study.</p>
+          </section>
+        )}
+
+        <section className="learning-pane recall-section" style={{ minHeight: 'auto', padding: '24px 28px', marginTop: '20px' }}>
+          <h2 style={{ marginTop: 0 }}>Check your understanding</h2>
+          <p style={{ fontSize: '15px', fontWeight: 600 }}>{lesson.recall.question}</p>
+          <details key={lesson.unitId} className="recall-answer" style={{ marginTop: '10px' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--accent)' }}>Reveal explanation</summary>
+            <p style={{ marginTop: '8px', lineHeight: 1.6 }}>{lesson.recall.answer}</p>
+          </details>
+        </section>
+      </div>
+
+      <div className="print-only">
+        {lesson.sessions.map((s) => (
+          <section key={s.id}>
+            <h2>{s.heading}</h2>
+            <p>
+              <strong>Objective:</strong> {s.objective}
+            </p>
+            <p>{s.text}</p>
+          </section>
+        ))}
+
+        {lesson.spotterSet && (
+          <section>
+            <h2>Practical Spotter Stations (OSPE)</h2>
+            {lesson.spotterSet.stations.map((st) => (
+              <div key={st.stationNumber} style={{ marginBottom: '16px' }}>
+                <h3>
+                  Station {st.stationNumber} (Pin {st.stationNumber})
+                </h3>
+                <p>
+                  <strong>Prompt:</strong> {st.prompt}
+                </p>
+                <p>
+                  <strong>Identification:</strong> {st.identification}
+                </p>
+                <p>
+                  <strong>Viva Q:</strong> {st.clinicalQuestion}
+                </p>
+                <p>
+                  <strong>Viva A:</strong> {st.clinicalAnswer}
+                </p>
+                <p>
+                  <strong>Exam Pearl:</strong> {st.examPearl}
+                </p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {lesson.bedsideScenarios && (
+          <section>
+            <h2>Bedside Clinical Scenarios</h2>
+            {lesson.bedsideScenarios.map((sc, i) => (
+              <div key={sc.id} style={{ marginBottom: '16px' }}>
+                <h3>
+                  Case {i + 1}: {sc.title}
+                </h3>
+                <p>
+                  <strong>Vignette:</strong> {sc.vignette}
+                </p>
+                <p>
+                  <strong>Presentation:</strong> {sc.presentation}
+                </p>
+                <p>
+                  <strong>Findings:</strong> {sc.examinationFindings}
+                </p>
+                <p>
+                  <strong>Mechanism:</strong> {sc.anatomicalMechanism}
+                </p>
+                <p>
+                  <strong>Pitfall:</strong> {sc.clinicalPitfall}
+                </p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <h2>Quick Revision</h2>
+        <ul>
+          {lesson.takeaways.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <h2>Recall and explanation</h2>
+        <p>{lesson.recall.question}</p>
+        <p>{lesson.recall.answer}</p>
+      </div>
+
+      <section className="learning-pane references-section" style={{ minHeight: 'auto', padding: '24px 28px', marginTop: '20px' }}>
+        <h2 style={{ marginTop: 0 }}>References</h2>
+        <ul className="lesson-references">
+          {lesson.references.map((ref) => (
+            <li key={ref.url}>
+              <a href={ref.url} target="_blank" rel="noreferrer">
+                {ref.title}
+              </a>
+              <span className="print-only reference-url">{ref.url}</span>
+              <span className="muted small"> · Consulted {ref.accessedOn}</span>
+            </li>
+          ))}
+        </ul>
+        <h2>Coverage and review notes</h2>
+        <p>
+          {lesson.candidateCompetencies.length
+            ? `Candidate links: ${lesson.candidateCompetencies.join(', ')}. These have not been verified as complete coverage.`
+            : 'Competency mapping has not yet been established for this draft.'}
+        </p>
+        <ul>
+          {lesson.coverageGaps.map((g) => (
+            <li key={g}>{g}</li>
+          ))}
+        </ul>
+        <p>No medical reviewer has approved this version.</p>
+      </section>
+    </main>
+  );
+}
+
