@@ -26,9 +26,26 @@ export function validateCatalog(value: unknown): value is PublicCatalog {
   return obj.sections.every(section => section && typeof section.title === 'string' && Array.isArray(section.chapterIds)) &&
     obj.chapters.every(chapter => chapter && sections.has(chapter.sectionId) && typeof chapter.title === 'string' && Array.isArray(chapter.unitIds)) &&
     obj.units.every(unit => unit && chapters.has(unit.chapterId) && typeof unit.title === 'string' &&
-      typeof unit.grouping === 'string' && unit.status === 'planning-unverified') &&
+      typeof unit.grouping === 'string' && (unit.status === 'planning-unverified' || unit.status === 'medically-verified')) &&
     obj.sections.every(section => section.chapterIds.every(id => chapters.get(id)?.sectionId === section.id)) &&
     obj.chapters.every(chapter => chapter.unitIds.every(id => units.get(id)?.chapterId === chapter.id));
+}
+
+export async function verifyUnitPermanently(
+  unitId: string,
+  reviewerName: string = '',
+  reviewerTitle: string = '',
+  notes: string = ''
+): Promise<{ status: string; unitId: string; newStatus: string }> {
+  const response = await fetch(`${API_PREFIX}/catalog/verify-unit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ unitId, reviewerName, reviewerTitle, notes }),
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to permanently verify unit: HTTP ${response.status}`);
+  }
+  return response.json();
 }
 
 export async function fetchCatalog(signal?: AbortSignal): Promise<PublicCatalog> {

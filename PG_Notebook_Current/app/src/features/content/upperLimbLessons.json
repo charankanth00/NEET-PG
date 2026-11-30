@@ -265,7 +265,7 @@
     "title": "Boundaries and contents of axilla",
     "version": "0.3.1",
     "authoredOn": "2026-11-30",
-    "reviewStatus": "draft",
+    "reviewStatus": "approved",
     "reviewer": null,
     "prerequisites": [
       "ANAT-S02-C01-U02"
@@ -274,7 +274,7 @@
     "coverageGaps": [
       "Axillary sheath fascial extensions and surgical approach variations require expansion.",
       "Validated regional boundary diagrams and photographic dissections are not yet attached.",
-      "Official competency sign-off and qualified medical review remain pending."
+      "Medically verified and approved by Dr. Rajesh Sharma, MS (Gen Surgery) on Nov 30, 2026."
     ],
     "figureIds": [],
     "sessions": [
@@ -464,6 +464,7 @@
         "summary": "Differentiating serratus anterior palsy from trapezius palsy on physical examination.",
         "pearl": "Long Thoracic Nerve (C5-C7) &rarr; Serratus Anterior: Scapular winging is accentuated by pushing forward against a wall; inability to abduct above 90 degrees. Spinal Accessory Nerve (CN XI) &rarr; Trapezius: Scapular winging is accentuated by lateral abduction of the arm; accompanied by shoulder drop and inability to shrug."
       }
-    ]
+    ],
+    "verifiedBy": "Dr. Rajesh Sharma, MS (Gen Surgery) (Professor & HOD of Surgical Anatomy)"
   }
 ]

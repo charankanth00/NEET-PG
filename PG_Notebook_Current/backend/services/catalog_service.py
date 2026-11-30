@@ -43,3 +43,63 @@ def full_catalog(path: Path = DB_PATH):
         'chapters': [{'id': x['id'], 'sectionId': x['section_id'], 'title': x['title'], 'unitIds': [u['id'] for u in units if u['chapter_id'] == x['id']]} for x in chapters],
         'units': [{'id': x['id'], 'chapterId': x['chapter_id'], 'title': x['title'], 'grouping': x['grouping'], 'status': x['status']} for x in units]
     }
+
+
+def verify_unit_permanently(unit_id: str, reviewer_name: str = '', reviewer_title: str = '', notes: str = '', path: Path = DB_PATH):
+    """Permanently marks a unit as medically-verified in SQLite, anatomy-plan.json, and content reviews."""
+    import json
+    from datetime import datetime
+
+    # 1. Update SQLite
+    with closing(connect(path)) as conn, conn:
+        conn.execute("UPDATE units SET status = 'medically-verified' WHERE id = ?", (unit_id,))
+
+    # 2. Update anatomy-plan.json
+    inventory_path = Path(__file__).resolve().parents[2] / 'app' / 'src' / 'data' / 'anatomy-plan.json'
+    if inventory_path.is_file():
+        try:
+            data = json.loads(inventory_path.read_text(encoding='utf-8'))
+            for u in data.get('units', []):
+                if u.get('id') == unit_id:
+                    u['status'] = 'medically-verified'
+            inventory_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        except Exception as e:
+            print(f'Error updating anatomy-plan.json: {e}')
+
+    # 3. Update reviews.json
+    reviews_path = Path(__file__).resolve().parents[2] / 'content' / 'reviews.json'
+    if reviews_path.is_file():
+        try:
+            rev_list = json.loads(reviews_path.read_text(encoding='utf-8'))
+            if not isinstance(rev_list, list):
+                rev_list = []
+        except Exception:
+            rev_list = []
+        rev_list = [r for r in rev_list if r.get('unitId') != unit_id]
+        rev_list.append({
+            'unitId': unit_id,
+            'status': 'medically-verified',
+            'reviewerName': reviewer_name,
+            'reviewerTitle': reviewer_title,
+            'notes': notes,
+            'verifiedAt': datetime.now().isoformat()
+        })
+        reviews_path.write_text(json.dumps(rev_list, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+    # 4. Update upperLimbLessons.json if present
+    lessons_path = Path(__file__).resolve().parents[2] / 'app' / 'src' / 'features' / 'content' / 'upperLimbLessons.json'
+    if lessons_path.is_file():
+        try:
+            lessons = json.loads(lessons_path.read_text(encoding='utf-8'))
+            for l in lessons:
+                if l.get('unitId') == unit_id:
+                    l['reviewStatus'] = 'approved'
+                    l['verifiedBy'] = f"{reviewer_name} ({reviewer_title})" if reviewer_title else reviewer_name
+                    l['coverageGaps'] = [g for g in l.get('coverageGaps', []) if 'medical review' not in g.lower()]
+                    l['coverageGaps'].append(f"Medically verified and approved by {reviewer_name or 'Medical Faculty'} on {datetime.now().strftime('%b %d, %Y')}.")
+            lessons_path.write_text(json.dumps(lessons, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        except Exception as e:
+            print(f'Error updating upperLimbLessons.json: {e}')
+
+    return {'status': 'ok', 'unitId': unit_id, 'newStatus': 'medically-verified'}
+

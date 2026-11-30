@@ -49,7 +49,8 @@ class CatalogHandler(BaseHTTPRequestHandler):
         return self.respond(404, {'error':'not found'})
 
     def do_POST(self):
-        if urlparse(self.path).path != '/api/practice/generate':
+        parsed_path = urlparse(self.path).path
+        if parsed_path not in {'/api/practice/generate', '/api/catalog/verify-unit'}:
             return self.respond(405, {'error': 'method not allowed'})
         # Local development only; reject cross-site form posts before spending API quota.
         origin = self.headers.get('Origin')
@@ -59,11 +60,22 @@ class CatalogHandler(BaseHTTPRequestHandler):
             return self.respond(415, {'error': 'Use application/json'})
         try:
             size = int(self.headers.get('Content-Length', '0'))
-            if not 0 < size <= 16_384:
+            if not 0 < size <= 65_536:
                 return self.respond(413, {'error': 'Request is empty or too large'})
             data = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError):
             return self.respond(400, {'error': 'Invalid JSON request'})
+
+        if parsed_path == '/api/catalog/verify-unit':
+            unit_id = data.get('unitId', '')
+            reviewer_name = data.get('reviewerName', '')
+            reviewer_title = data.get('reviewerTitle', '')
+            notes = data.get('notes', '')
+            if not unit_id:
+                return self.respond(400, {'error': 'unitId is required'})
+            res = svc.verify_unit_permanently(unit_id, reviewer_name, reviewer_title, notes)
+            return self.respond(200, res)
+
         if not GENERATION_LOCK.acquire(blocking=False):
             return self.respond(429, {'error': 'Generation is busy. Please try again shortly.'})
         try:

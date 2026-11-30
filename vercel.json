@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm --prefix PG_Notebook_Current/app run build",
+  "outputDirectory": "PG_Notebook_Current/app/dist",
+  "installCommand": "npm --prefix PG_Notebook_Current/app install",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

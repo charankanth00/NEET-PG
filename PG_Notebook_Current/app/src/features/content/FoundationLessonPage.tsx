@@ -11,6 +11,7 @@ import { BedsideScenarioCard } from './BedsideScenarioCard';
 import { ClinicalPearlsCard } from './ClinicalPearlsCard';
 import { MedicalValidationCard } from '../review/MedicalValidationCard';
 import { readValidation, exportValidationsJson } from '../review/medicalValidationStorage';
+import { verifyUnitPermanently } from '../../services/catalogApi';
 
 export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
   const [position, setPosition] = useState(() => readLearningPosition(lesson.unitId, lesson.sessions.map((s) => s.id)));
@@ -20,8 +21,29 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
   const current = lesson.sessions.find((s) => s.id === position.sessionId) ?? lesson.sessions[0];
   const mode = position.mode;
   const { chapter, section } = locationFor(unitsById.get(lesson.unitId)!);
-  const validatedSessions = validationTick >= 0 ? lesson.sessions.filter((s) => readValidation(lesson.unitId, s.id)) : [];
+  const validatedSessions = validationTick >= 0 ? lesson.sessions.map((s) => readValidation(lesson.unitId, s.id)).filter((v): v is NonNullable<typeof v> => v !== null) : [];
   const validatedCount = validatedSessions.length;
+  const isUnitInPlanVerified = unitsById.get(lesson.unitId)?.status === 'medically-verified';
+  const [permanentSaved, setPermanentSaved] = useState(isUnitInPlanVerified);
+  const [savingPermanent, setSavingPermanent] = useState(false);
+
+  const isFullyApproved = permanentSaved || isUnitInPlanVerified || (lesson.sessions.length > 0 && validatedSessions.length >= lesson.sessions.length && validatedSessions.every(v => v.isPerfect));
+  const leadReviewer = validatedSessions[0]?.reviewerName || 'Medical Faculty';
+  const leadTitle = validatedSessions[0]?.reviewerTitle || '';
+
+  async function handleMakePermanent() {
+    setSavingPermanent(true);
+    try {
+      await verifyUnitPermanently(lesson.unitId, leadReviewer, leadTitle, `Doctor approved all ${lesson.sessions.length} sessions as perfect.`);
+      setPermanentSaved(true);
+      alert(`✅ Success: Unit ${lesson.unitId} (${lesson.title}) is now permanently recorded as Medically Verified in the database and curriculum files!`);
+    } catch (e) {
+      console.error(e);
+      alert('Note: Server API could not be reached, but dynamic verified status remains active in this browser.');
+    } finally {
+      setSavingPermanent(false);
+    }
+  }
 
   function update(sessionId: string, nextMode: LearningMode = mode) {
     const next = { sessionId, mode: nextMode };
@@ -49,9 +71,28 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
       <p className="breadcrumb">
         {section?.title} / {chapter?.title}
       </p>
-      <div className="notice">
-        <strong>Not published:</strong> Version {lesson.version} · Medical review pending. Enhanced with bedside clinical scenarios, practical OSPE spotters, and high-yield exam traps.
-      </div>
+      {isFullyApproved ? (
+        <div className="notice" style={{ background: '#ecfdf5', borderLeftColor: '#10b981', color: '#065f46', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <strong>✅ Medically Verified & Approved:</strong> All {lesson.sessions.length} subtopics have been reviewed, verified, and signed off by qualified medical professional ({leadReviewer}{leadTitle ? `, ${leadTitle}` : ''}). Approved for NEET-PG curriculum.
+          </div>
+          {!permanentSaved && (
+            <button
+              type="button"
+              className="primary-action"
+              onClick={handleMakePermanent}
+              disabled={savingPermanent}
+              style={{ background: '#059669', borderColor: '#059669', fontSize: '12px', padding: '6px 12px', borderRadius: '6px' }}
+            >
+              {savingPermanent ? 'Saving...' : '💾 Make Permanent in Database'}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="notice">
+          <strong>Review in progress:</strong> Version {lesson.version} · {validatedCount}/{lesson.sessions.length} subtopics checked by medical faculty. Enhanced with bedside clinical scenarios, practical OSPE spotters, and high-yield exam traps.
+        </div>
+      )}
       <div className="practice-actions no-print content-actions">
         <button className="learning-control" onClick={() => window.print()}>
           Print / Save PDF
@@ -350,7 +391,15 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
             <li key={g}>{g}</li>
           ))}
         </ul>
-        <p>No medical reviewer has approved this version.</p>
+        {isFullyApproved || permanentSaved ? (
+          <p style={{ color: '#047857', fontWeight: 700, background: '#d1fae5', padding: '8px 12px', borderRadius: '6px', border: '1px solid #10b981' }}>
+            ✅ Medically reviewed and approved by {leadReviewer} {leadTitle ? `(${leadTitle})` : ''}.
+          </p>
+        ) : (
+          <p style={{ color: 'var(--muted)' }}>
+            Medical review currently in progress ({validatedCount}/{lesson.sessions.length} sessions verified).
+          </p>
+        )}
       </section>
     </main>
   );
