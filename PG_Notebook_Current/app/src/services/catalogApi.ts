@@ -1,4 +1,5 @@
 import bundledInventory from '../data/anatomy-plan.json';
+import { readAuthSession } from '../features/auth/authStorage';
 
 export type PublicCatalog = typeof bundledInventory;
 export type CatalogSource = 'api' | 'offline';
@@ -37,9 +38,14 @@ export async function verifyUnitPermanently(
   reviewerTitle: string = '',
   notes: string = ''
 ): Promise<{ status: string; unitId: string; newStatus: string }> {
+  const session = readAuthSession();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (session.token) {
+    headers.Authorization = `Bearer ${session.token}`;
+  }
   const response = await fetch(`${API_PREFIX}/catalog/verify-unit`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ unitId, reviewerName, reviewerTitle, notes }),
   });
   if (!response.ok) {

@@ -68,12 +68,18 @@ export interface SubjectBreakdown {
   subtopics: SubtopicBreakdown[];
 }
 
-export function getActiveStudentKey(): string {
-  const session = readAuthSession();
+export function getActiveStudentKey(session = readAuthSession()): string {
   if (session.user) {
-    return `user:${session.user.email.toLowerCase()}`;
+    return `user:${session.user.id || session.user.email.toLowerCase()}`;
   }
   return 'guest';
+}
+
+function getLegacyEmailKey(session = readAuthSession()): string | null {
+  if (!session.user?.email) return null;
+  const legacy = `user:${session.user.email.toLowerCase()}`;
+  const current = getActiveStudentKey(session);
+  return legacy !== current ? legacy : null;
 }
 
 function readAllBuckets(): Record<string, StudentProgressData> {
@@ -97,10 +103,10 @@ function writeStudentBucket(key: string, data: StudentProgressData): void {
   }
 }
 
-export function migrateLocalProgressKey(oldEmail: string, newEmail: string): void {
-  const srcKey = `user:${oldEmail.trim().toLowerCase()}`;
-  const dstKey = `user:${newEmail.trim().toLowerCase()}`;
-  if (!oldEmail.trim() || !newEmail.trim() || srcKey === dstKey) return;
+export function migrateLocalProgressKey(oldEmailOrKey: string, newIdOrEmail: string): void {
+  const srcKey = oldEmailOrKey.startsWith('user:') ? oldEmailOrKey : `user:${oldEmailOrKey.trim().toLowerCase()}`;
+  const dstKey = newIdOrEmail.startsWith('user:') ? newIdOrEmail : `user:${newIdOrEmail.trim().toLowerCase()}`;
+  if (!oldEmailOrKey.trim() || !newIdOrEmail.trim() || srcKey === dstKey) return;
   try {
     const all = readAllBuckets();
     const srcBucket = all[srcKey];
@@ -127,6 +133,14 @@ export function migrateLocalProgressKey(oldEmail: string, newEmail: string): voi
 }
 
 export function readLocalStudentProgress(studentKey = getActiveStudentKey()): StudentProgressData {
+  const session = readAuthSession();
+  const legacyKey = getLegacyEmailKey(session);
+  if (legacyKey && studentKey === getActiveStudentKey(session)) {
+    const allBefore = readAllBuckets();
+    if (allBefore[legacyKey]) {
+      migrateLocalProgressKey(session.user!.email, studentKey);
+    }
+  }
   const all = readAllBuckets();
   const bucket = all[studentKey];
   if (!bucket) {
@@ -141,10 +155,17 @@ export function readLocalStudentProgress(studentKey = getActiveStudentKey()): St
 
 export async function fetchAndSyncProgress(studentKey = getActiveStudentKey()): Promise<StudentProgressData> {
   const local = readLocalStudentProgress(studentKey);
+  const session = readAuthSession();
+  if (!session.user || !session.token) {
+    return local;
+  }
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 2000);
   try {
-    const response = await fetch(`/api/progress?studentKey=${encodeURIComponent(studentKey)}`, {
+    const response = await fetch(`/api/progress`, {
+      headers: {
+        Authorization: `Bearer ${session.token}`,
+      },
       signal: controller.signal,
       cache: 'no-store',
     });
@@ -186,10 +207,15 @@ export async function fetchAndSyncProgress(studentKey = getActiveStudentKey()): 
 }
 
 async function postProgressSync(endpoint: string, payload: unknown): Promise<void> {
+  const session = readAuthSession();
+  if (!session.user || !session.token) return;
   try {
     await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.token}`,
+      },
       body: JSON.stringify(payload),
     });
   } catch {

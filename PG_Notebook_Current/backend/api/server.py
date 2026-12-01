@@ -30,6 +30,18 @@ class CatalogHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _authenticated_user(self, body_token: str = ''):
+        auth_header = self.headers.get('Authorization', '')
+        token = auth_header.removeprefix('Bearer ').strip() if auth_header.startswith('Bearer ') else str(body_token or '').strip()
+        return auth_service.get_session_user(token) if token else None
+
+    def _resolved_student_key(self, user: dict) -> str:
+        student_key = f"user:{user['id']}"
+        legacy_key = f"user:{str(user.get('email', '')).lower()}"
+        if legacy_key and legacy_key != student_key:
+            progress_service.migrate_student_key(legacy_key, student_key)
+        return student_key
+
     def do_GET(self):
         parsed = urlparse(self.path)
         params = parse_qs(parsed.query)
@@ -41,13 +53,18 @@ class CatalogHandler(BaseHTTPRequestHandler):
             module = params.get('module', [''])[0]
             return self.respond(200, practice_service.bank_stats(kind, subject, module))
         if path == '/api/progress':
-            student_key = params.get('studentKey', ['guest'])[0]
-            return self.respond(200, progress_service.get_progress(student_key))
+            user = self._authenticated_user()
+            if not user:
+                return self.respond(401, {'error': 'Authentication required'})
+            return self.respond(200, progress_service.get_progress(self._resolved_student_key(user)))
+        if path == '/api/user-state':
+            user = self._authenticated_user()
+            if not user:
+                return self.respond(401, {'error': 'Authentication required'})
+            return self.respond(200, progress_service.get_user_state(self._resolved_student_key(user)))
         if path == '/api/health': return self.respond(200, {'status':'ok','stage':'phase-1-development'})
         if path == '/api/auth/me':
-            auth_header = self.headers.get('Authorization', '')
-            token = auth_header.removeprefix('Bearer ').strip() if auth_header.startswith('Bearer ') else ''
-            user = auth_service.get_session_user(token)
+            user = self._authenticated_user()
             return self.respond(200, {'user': user}) if user else self.respond(401, {'error': 'Not authenticated'})
         if path == '/api/catalog': return self.respond(200, svc.full_catalog())
         if path == '/api/sections': return self.respond(200, {'items':svc.list_sections()})
@@ -70,6 +87,7 @@ class CatalogHandler(BaseHTTPRequestHandler):
             '/api/progress/study',
             '/api/progress/quiz',
             '/api/progress/clear',
+            '/api/user-state',
         }
         if parsed_path not in allowed_post_paths:
             return self.respond(405, {'error': 'method not allowed'})
@@ -81,7 +99,7 @@ class CatalogHandler(BaseHTTPRequestHandler):
             return self.respond(415, {'error': 'Use application/json'})
         try:
             size = int(self.headers.get('Content-Length', '0'))
-            if not 0 < size <= 65_536:
+            if not 0 < size <= 262_144:
                 return self.respond(413, {'error': 'Request is empty or too large'})
             data = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError):
@@ -97,29 +115,41 @@ class CatalogHandler(BaseHTTPRequestHandler):
                 token = auth_header.removeprefix('Bearer ').strip() if auth_header.startswith('Bearer ') else str(data.get('token', ''))
                 if parsed_path == '/api/auth/update':
                     result = auth_service.update_account(token, data)
+                    student_key = f"user:{result['user']['id']}"
                     if result.get('emailChanged'):
-                        old_key = f"user:{str(result.get('previousEmail', '')).lower()}"
-                        new_key = f"user:{str(result['user']['email']).lower()}"
-                        progress_service.migrate_student_key(old_key, new_key)
+                        progress_service.migrate_student_key(f"user:{str(result.get('previousEmail', '')).lower()}", student_key)
                     return self.respond(200, {'user': result['user']})
                 return self.respond(200, auth_service.logout(token))
             except auth_service.AuthError as error:
                 return self.respond(error.status, {'error': str(error)})
 
-        if parsed_path in {'/api/progress/study', '/api/progress/quiz', '/api/progress/clear'}:
+        if parsed_path in {'/api/progress/study', '/api/progress/quiz', '/api/progress/clear', '/api/user-state'}:
+            user = self._authenticated_user(data.get('token', '') if isinstance(data, dict) else '')
+            if not user:
+                return self.respond(401, {'error': 'Authentication required'})
+            student_key = self._resolved_student_key(user)
             try:
+                if parsed_path == '/api/user-state':
+                    return self.respond(200, progress_service.save_user_state(student_key, data))
+                payload = dict(data) if isinstance(data, dict) else {}
+                payload['studentKey'] = student_key
                 if parsed_path == '/api/progress/study':
-                    return self.respond(200, progress_service.record_study(data))
+                    return self.respond(200, progress_service.record_study(payload))
                 if parsed_path == '/api/progress/quiz':
-                    return self.respond(200, progress_service.upsert_quiz(data))
-                return self.respond(200, progress_service.clear_progress(data.get('studentKey', 'guest')))
+                    return self.respond(200, progress_service.upsert_quiz(payload))
+                return self.respond(200, progress_service.clear_progress(student_key))
             except ValueError as err:
                 return self.respond(400, {'error': str(err)})
 
         if parsed_path == '/api/catalog/verify-unit':
+            user = self._authenticated_user(data.get('token', '') if isinstance(data, dict) else '')
+            if not user:
+                return self.respond(401, {'error': 'Sign in as Medical Reviewer / Faculty to verify topics.'})
+            if user.get('role') != 'faculty':
+                return self.respond(403, {'error': 'Only Medical Reviewer / Faculty accounts can verify topics.'})
             unit_id = data.get('unitId', '')
-            reviewer_name = data.get('reviewerName', '')
-            reviewer_title = data.get('reviewerTitle', '')
+            reviewer_name = data.get('reviewerName') or user.get('name', '')
+            reviewer_title = data.get('reviewerTitle') or user.get('title', '')
             notes = data.get('notes', '')
             if not unit_id:
                 return self.respond(400, {'error': 'unitId is required'})

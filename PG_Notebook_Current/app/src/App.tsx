@@ -12,11 +12,21 @@ import { PracticePage } from './pages/PracticePage';
 import { LearningPage } from './pages/LearningPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { LoginPage } from './features/auth/LoginPage';
-import { readAuthSession, signOutAuth, type AuthSession } from './features/auth/authStorage';
+import { AUTH_SESSION_KEY, readAuthSession, signOutAuth, type AuthSession } from './features/auth/authStorage';
+import { getActiveStudentKey } from './features/progress/progressStorage';
 import { unitsById } from './lib/catalog';
 import { useCatalog } from './hooks/useCatalog';
 import { navigate, readRoute } from './lib/routes';
-import { BOOKMARK_KEY, RECENT_KEY, THEME_KEY, readStoredIds, readTheme, saveStoredIds } from './lib/storage';
+import {
+  THEME_KEY,
+  bookmarkKeyForUser,
+  recentKeyForUser,
+  fetchUserState,
+  saveUserStateRemote,
+  readStoredIds,
+  readTheme,
+  saveStoredIds,
+} from './lib/storage';
 const validUnitIds = new Set(unitsById.keys());
 function currentHash(): string {
   const hash = window.location.hash;
@@ -26,14 +36,19 @@ export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [historyStack, setHistoryStack] = useState<string[]>(() => [currentHash()]);
   const { catalog, source, loading, error, retry } = useCatalog();
-  const [bookmarks, setBookmarks] = useState(() => readStoredIds(BOOKMARK_KEY, validUnitIds));
-  const [recent, setRecent] = useState(() => readStoredIds(RECENT_KEY, validUnitIds, 12));
   const [dark, setDark] = useState(readTheme);
   const [menuPinnedOpen, setMenuPinnedOpen] = useState(false);
   const [menuHoverOpen, setMenuHoverOpen] = useState(false);
   const [authSession, setAuthSession] = useState<AuthSession>(readAuthSession);
   const [guestAuthPrompt, setGuestAuthPrompt] = useState<string | null>(null);
   const isGuest = !authSession.user;
+  const activeUserKey = authSession.user ? getActiveStudentKey(authSession) : null;
+  const [bookmarks, setBookmarks] = useState<string[]>(() =>
+    activeUserKey ? readStoredIds(bookmarkKeyForUser(activeUserKey), validUnitIds) : []
+  );
+  const [recent, setRecent] = useState<string[]>(() =>
+    activeUserKey ? readStoredIds(recentKeyForUser(activeUserKey), validUnitIds, 12) : []
+  );
   const visibleBookmarks = isGuest ? [] : bookmarks;
   const visibleRecent = isGuest ? [] : recent;
   useEffect(() => {
@@ -53,26 +68,83 @@ export default function App() {
     window.addEventListener('hashchange', onRoute);
     return () => window.removeEventListener('hashchange', onRoute);
   }, []);
-  useEffect(() => saveStoredIds(BOOKMARK_KEY, bookmarks), [bookmarks]);
-  useEffect(() => saveStoredIds(RECENT_KEY, recent), [recent]);
+
+  // Keep auth session synchronized across multiple open tabs on the same browser.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === AUTH_SESSION_KEY) {
+        setAuthSession(readAuthSession());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  // Isolate and sync bookmarks/recent state whenever the signed-in user changes.
+  useEffect(() => {
+    if (!activeUserKey) {
+      setBookmarks([]);
+      setRecent([]);
+      return;
+    }
+    let active = true;
+    const localBookmarks = readStoredIds(bookmarkKeyForUser(activeUserKey), validUnitIds);
+    const localRecent = readStoredIds(recentKeyForUser(activeUserKey), validUnitIds, 12);
+    setBookmarks(localBookmarks);
+    setRecent(localRecent);
+
+    fetchUserState().then(remote => {
+      if (!active || !remote) return;
+      const mergedBookmarks = [...new Set([
+        ...localBookmarks,
+        ...remote.bookmarks.filter(id => validUnitIds.has(id)),
+      ])];
+      const mergedRecent = [...new Set([
+        ...localRecent,
+        ...remote.recent.filter(id => validUnitIds.has(id)),
+      ])].slice(0, 12);
+      saveStoredIds(bookmarkKeyForUser(activeUserKey), mergedBookmarks);
+      saveStoredIds(recentKeyForUser(activeUserKey), mergedRecent);
+      setBookmarks(mergedBookmarks);
+      setRecent(mergedRecent);
+      if (
+        mergedBookmarks.length !== remote.bookmarks.length ||
+        mergedRecent.length !== remote.recent.length
+      ) {
+        void saveUserStateRemote({ bookmarks: mergedBookmarks, recent: mergedRecent });
+      }
+    });
+    return () => { active = false; };
+  }, [activeUserKey]);
+
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
   }, [dark]);
   // Track topic changes from direct links as well as Previous/Next buttons (signed-in accounts only).
   useEffect(() => {
-    if (isGuest || !route.unitId || !validUnitIds.has(route.unitId)) return;
-    setRecent(previous => [route.unitId!, ...previous.filter(id => id !== route.unitId)].slice(0, 12));
-  }, [route.unitId, isGuest]);
+    if (isGuest || !activeUserKey || !route.unitId || !validUnitIds.has(route.unitId)) return;
+    setRecent(previous => {
+      const next = [route.unitId!, ...previous.filter(id => id !== route.unitId)].slice(0, 12);
+      saveStoredIds(recentKeyForUser(activeUserKey), next);
+      void saveUserStateRemote({ recent: next });
+      return next;
+    });
+  }, [route.unitId, isGuest, activeUserKey]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [route.page, route.page === 'learning' ? route.unitId : null]);
   function toggleBookmark(id: string) {
-    if (isGuest) {
+    if (isGuest || !activeUserKey) {
       setGuestAuthPrompt('save and bookmark lessons');
       return;
     }
-    setBookmarks(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
+    setBookmarks(previous => {
+      const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id];
+      saveStoredIds(bookmarkKeyForUser(activeUserKey), next);
+      void saveUserStateRemote({ bookmarks: next });
+      return next;
+    });
   }
   function openUnit(id: string) {
     navigate(`/study/${encodeURIComponent(id)}`);
@@ -140,15 +212,15 @@ export default function App() {
         onHoverChange={setMenuHoverOpen}
         onCollapse={collapseMenu}
       />
-      {route.page === 'library' && <ContentLibraryPage onBack={goBack} catalog={catalog} authSession={authSession} />}
-      {route.page === 'dashboard' && <DashboardPage savedCount={visibleBookmarks.length} recentCount={visibleRecent.length} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
-      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${route.page}:${route.unitId ?? 'general'}`} kind={route.page} unitId={route.unitId} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
-      {route.page === 'learning' && <LearningPage key={route.unitId ?? 'none'} unitId={route.unitId} onBack={goBack} authSession={authSession} catalog={catalog} onCatalogRefresh={retry} onOpenLogin={handleOpenLogin} onRequireAuth={setGuestAuthPrompt} />}
-      {route.page === 'anatomy' && <AnatomyPage catalog={catalog} source={source} loading={loading} error={error} retry={retry} unitId={route.unitId} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} />}
-      {route.page === 'progress' && <ProgressPage onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
-      {route.page === 'saved' && <SavedPage bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
-      {route.page === 'recent' && <RecentPage recent={visibleRecent} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} />}
-      {route.page === 'settings' && <SettingsPage dark={dark} toggleTheme={() => setDark(value => !value)} onBack={goBack} authSession={authSession} onOpenLogin={handleOpenLogin} onSignOut={handleSignOut} onSessionUpdated={setAuthSession} />}
+      {route.page === 'library' && <ContentLibraryPage key={activeUserKey ?? 'guest'} onBack={goBack} catalog={catalog} authSession={authSession} />}
+      {route.page === 'dashboard' && <DashboardPage key={activeUserKey ?? 'guest'} savedCount={visibleBookmarks.length} recentCount={visibleRecent.length} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${activeUserKey ?? 'guest'}:${route.page}:${route.unitId ?? 'general'}`} kind={route.page} unitId={route.unitId} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'learning' && <LearningPage key={`${activeUserKey ?? 'guest'}:${route.unitId ?? 'none'}`} unitId={route.unitId} onBack={goBack} authSession={authSession} catalog={catalog} onCatalogRefresh={retry} onOpenLogin={handleOpenLogin} onRequireAuth={setGuestAuthPrompt} />}
+      {route.page === 'anatomy' && <AnatomyPage key={activeUserKey ?? 'guest'} catalog={catalog} source={source} loading={loading} error={error} retry={retry} unitId={route.unitId} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} />}
+      {route.page === 'progress' && <ProgressPage key={activeUserKey ?? 'guest'} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'saved' && <SavedPage key={activeUserKey ?? 'guest'} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'recent' && <RecentPage key={activeUserKey ?? 'guest'} recent={visibleRecent} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} />}
+      {route.page === 'settings' && <SettingsPage key={activeUserKey ?? 'guest'} dark={dark} toggleTheme={() => setDark(value => !value)} onBack={goBack} authSession={authSession} onOpenLogin={handleOpenLogin} onSignOut={handleSignOut} onSessionUpdated={setAuthSession} />}
     </div>
     <GuestAuthModal
       open={Boolean(guestAuthPrompt)}

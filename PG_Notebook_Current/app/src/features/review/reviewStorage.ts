@@ -1,4 +1,9 @@
+import { getActiveStudentKey } from '../progress/progressStorage';
+
 export const REVIEW_KEY = 'pg-notebook:anonymous-review:v1';
+function userReviewKey(): string {
+  return `${REVIEW_KEY}:${getActiveStudentKey()}`;
+}
 export const decisions = ['ok', 'changes', 'specialist'] as const;
 export const issueOptions = ['Incorrect fact', 'Missing detail', 'Unclear explanation', 'Reference issue', 'Diagram issue', 'Recall answer issue'] as const;
 export type Decision = typeof decisions[number];
@@ -7,7 +12,7 @@ export type Feedback = ReviewContext & { decision: Decision | ''; issues: string
 export function contextKey(c: ReviewContext) { return [c.unitId,c.sessionId,c.mode,c.version,c.contentSha256].join(':'); }
 export function readFeedback(): Feedback[] {
  try {
-  const data: unknown = JSON.parse(localStorage.getItem(REVIEW_KEY) ?? '[]');
+  const data: unknown = JSON.parse(localStorage.getItem(userReviewKey()) ?? '[]');
   if (!Array.isArray(data)) return [];
   return data.filter((v): v is Feedback => Boolean(v && typeof v === 'object' &&
    ['unitId','title','sessionId','sessionTitle','mode','version','contentSha256','suggestion','updatedAt'].every(k=>typeof v[k]==='string') &&
@@ -17,11 +22,11 @@ export function readFeedback(): Feedback[] {
 export function saveFeedback(record: Feedback): boolean {
  try {
   const all=readFeedback().filter(r=>contextKey(r)!==contextKey(record));
-  all.push(record);localStorage.setItem(REVIEW_KEY,JSON.stringify(all.slice(-1000)));return true;
+  all.push(record);localStorage.setItem(userReviewKey(),JSON.stringify(all.slice(-1000)));return true;
  } catch { return false; }
 }
 export function removeFeedback(context: ReviewContext): boolean {
- try {localStorage.setItem(REVIEW_KEY,JSON.stringify(readFeedback().filter(r=>contextKey(r)!==contextKey(context))));return true;}catch{return false;}
+ try {localStorage.setItem(userReviewKey(),JSON.stringify(readFeedback().filter(r=>contextKey(r)!==contextKey(context))));return true;}catch{return false;}
 }
 export function downloadFeedback(records: Feedback[]) {
  const payload={format:'pg-notebook-anonymous-feedback-v1',notice:'Anonymous session feedback; not publication approval.',reviews:records};

@@ -23,17 +23,24 @@ export function isQuestion(value: unknown): value is Question {
   return ['clinical', 'theoretical'].includes(v.type) && typeof v.question === 'string' && typeof v.explanation === 'string'
     && Array.isArray(v.options) && v.options.length === 4 && v.options.every(o => typeof o === 'string') && Number.isInteger(v.answerIndex) && v.answerIndex >= 0 && v.answerIndex < 4;
 }
+import { getActiveStudentKey } from '../progress/progressStorage';
+
 const WISHLIST = 'pg-notebook:flashcard-wishlist:v1';
-export function readWishlist(): Flashcard[] {
+export function wishlistKeyForUser(userKey = getActiveStudentKey()): string {
+  return `${WISHLIST}:${userKey}`;
+}
+export function readWishlist(userKey = getActiveStudentKey()): Flashcard[] {
+  if (!userKey || userKey === 'guest') return [];
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(WISHLIST) ?? '[]');
+    const value: unknown = JSON.parse(localStorage.getItem(wishlistKeyForUser(userKey)) ?? '[]');
     if (!Array.isArray(value)) return [];
     const seen = new Set<string>();
     return value.filter(isFlashcard).filter(card => !seen.has(card.id) && !!seen.add(card.id));
   } catch { return []; }
 }
-export function saveWishlist(cards: Flashcard[]): boolean {
-  try { localStorage.setItem(WISHLIST, JSON.stringify(cards)); return true; } catch { return false; }
+export function saveWishlist(cards: Flashcard[], userKey = getActiveStudentKey()): boolean {
+  if (!userKey || userKey === 'guest') return false;
+  try { localStorage.setItem(wishlistKeyForUser(userKey), JSON.stringify(cards)); return true; } catch { return false; }
 }
 export async function apiJson(path: string, options?: RequestInit) {
   let response: Response;

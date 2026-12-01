@@ -8,7 +8,7 @@ import unittest
 from urllib.request import Request, urlopen
 
 from backend.api.server import CatalogHandler
-from backend.services import progress_service
+from backend.services import auth_service, progress_service
 
 
 class ProgressServiceTests(unittest.TestCase):
@@ -84,7 +84,9 @@ class HttpProgressTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmpdir = tempfile.TemporaryDirectory()
         cls.orig_db = progress_service.DB_PATH
+        cls.orig_auth_db = auth_service.DB_PATH
         progress_service.DB_PATH = Path(cls.tmpdir.name) / 'http_progress.sqlite3'
+        auth_service.DB_PATH = Path(cls.tmpdir.name) / 'http_auth.sqlite3'
         cls.server = ThreadingHTTPServer(('127.0.0.1', 0), CatalogHandler)
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
@@ -96,48 +98,106 @@ class HttpProgressTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=3)
         progress_service.DB_PATH = cls.orig_db
+        auth_service.DB_PATH = cls.orig_auth_db
         cls.tmpdir.cleanup()
 
-    def test_progress_endpoints(self):
-        req_study = Request(
-            self.origin + '/api/progress/study',
-            data=json.dumps({
-                'studentKey': 'http-stu',
-                'subject': 'Anatomy',
-                'unitId': 'ANAT-S02-C01-U01',
-                'unitTitle': 'Clavicle & scapula osteology',
-                'sessionId': 's1',
-                'sessionTitle': 'Clavicle osteology',
-                'completed': True,
-            }).encode('utf-8'),
-            headers={'Content-Type': 'application/json'},
-            method='POST',
-        )
-        with urlopen(req_study, timeout=5) as resp:
-            self.assertEqual(resp.status, 200)
+    def request_json(self, path, method='GET', payload=None, headers=None):
+        from urllib.error import HTTPError
+        req_headers = dict(headers or {})
+        data = None
+        if payload is not None:
+            data = json.dumps(payload).encode('utf-8')
+            req_headers.setdefault('Content-Type', 'application/json')
+        req = Request(self.origin + path, data=data, headers=req_headers, method=method)
+        try:
+            with urlopen(req, timeout=5) as resp:
+                return resp.status, json.load(resp)
+        except HTTPError as err:
+            return err.code, json.load(err)
 
-        req_quiz = Request(
-            self.origin + '/api/progress/quiz',
-            data=json.dumps({
-                'id': 'q-http-1',
-                'studentKey': 'http-stu',
-                'subject': 'Pathology',
-                'subtopic': 'Cell Injury',
-                'totalQuestions': 5,
-                'answeredQuestions': 5,
-                'correctAnswers': 4,
-            }).encode('utf-8'),
-            headers={'Content-Type': 'application/json'},
-            method='POST',
-        )
-        with urlopen(req_quiz, timeout=5) as resp:
-            self.assertEqual(resp.status, 200)
+    def test_progress_and_user_state_isolation(self):
+        # Unauthenticated requests rejected
+        status, _ = self.request_json('/api/progress')
+        self.assertEqual(status, 401)
+        status, _ = self.request_json('/api/user-state')
+        self.assertEqual(status, 401)
+        status, _ = self.request_json('/api/catalog/verify-unit', 'POST', {'unitId': 'ANAT-S01-C01-U01'})
+        self.assertEqual(status, 401)
 
-        with urlopen(self.origin + '/api/progress?studentKey=http-stu', timeout=5) as resp:
-            data = json.load(resp)
-            self.assertEqual(len(data['study']), 1)
-            self.assertEqual(len(data['quizzes']), 1)
-            self.assertEqual(data['quizzes'][0]['percentage'], 80.0)
+        # Register Student A and Student B
+        _, stu_a = self.request_json('/api/auth/register', 'POST', {
+            'email': 'stua@iso.edu',
+            'password': 'passwordA',
+            'name': 'Student A',
+            'role': 'student',
+        })
+        _, stu_b = self.request_json('/api/auth/register', 'POST', {
+            'email': 'stub@iso.edu',
+            'password': 'passwordB',
+            'name': 'Student B',
+            'role': 'student',
+        })
+        headers_a = {'Authorization': f"Bearer {stu_a['token']}"}
+        headers_b = {'Authorization': f"Bearer {stu_b['token']}"}
+
+        # Student cannot verify curriculum topics (403 Forbidden)
+        status, _ = self.request_json('/api/catalog/verify-unit', 'POST', {'unitId': 'ANAT-S01-C01-U01'}, headers=headers_a)
+        self.assertEqual(status, 403)
+
+        # Student A records study, quiz & personal state (even trying spoofed studentKey)
+        status, _ = self.request_json('/api/progress/study', 'POST', {
+            'studentKey': f"user:{stu_b['user']['id']}",
+            'subject': 'Anatomy',
+            'unitId': 'ANAT-S02-C01-U01',
+            'unitTitle': 'Clavicle & scapula osteology',
+            'sessionId': 's1',
+            'sessionTitle': 'Clavicle osteology',
+            'completed': True,
+        }, headers=headers_a)
+        self.assertEqual(status, 200)
+
+        status, _ = self.request_json('/api/progress/quiz', 'POST', {
+            'id': 'q-http-1',
+            'subject': 'Pathology',
+            'subtopic': 'Cell Injury',
+            'totalQuestions': 5,
+            'answeredQuestions': 5,
+            'correctAnswers': 4,
+        }, headers=headers_a)
+        self.assertEqual(status, 200)
+
+        status, _ = self.request_json('/api/user-state', 'POST', {
+            'bookmarks': ['ANAT-S02-C01-U01'],
+            'recent': ['ANAT-S02-C01-U01'],
+            'wishlist': [{'id': 'fc-1', 'front': 'Q', 'back': 'A'}],
+        }, headers=headers_a)
+        self.assertEqual(status, 200)
+
+        # Student A sees own data under user:<id>
+        status, data_a = self.request_json('/api/progress', headers=headers_a)
+        self.assertEqual(status, 200)
+        self.assertEqual(data_a['studentKey'], f"user:{stu_a['user']['id']}")
+        self.assertEqual(len(data_a['study']), 1)
+        self.assertEqual(len(data_a['quizzes']), 1)
+        self.assertEqual(data_a['quizzes'][0]['percentage'], 80.0)
+
+        status, state_a = self.request_json('/api/user-state', headers=headers_a)
+        self.assertEqual(status, 200)
+        self.assertEqual(state_a['bookmarks'], ['ANAT-S02-C01-U01'])
+        self.assertEqual(len(state_a['wishlist']), 1)
+
+        # Student B MUST see zero data even if spoofing studentKey=user:<stu_a_id>
+        status, data_b = self.request_json(f"/api/progress?studentKey=user:{stu_a['user']['id']}", headers=headers_b)
+        self.assertEqual(status, 200)
+        self.assertEqual(data_b['studentKey'], f"user:{stu_b['user']['id']}")
+        self.assertEqual(len(data_b['study']), 0)
+        self.assertEqual(len(data_b['quizzes']), 0)
+
+        status, state_b = self.request_json('/api/user-state', headers=headers_b)
+        self.assertEqual(status, 200)
+        self.assertEqual(state_b['bookmarks'], [])
+        self.assertEqual(state_b['recent'], [])
+        self.assertEqual(state_b['wishlist'], [])
 
 
 if __name__ == '__main__':

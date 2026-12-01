@@ -8,7 +8,8 @@ import { getLessonPrototype } from '../features/learning/prototypeLessons';
 import { NEET_PG_SUBJECTS, ANATOMY_GROUPS, HIGH_YIELD_SUBJECT_MODULES } from '../features/practice/medicalCurriculum';
 import { BackButton } from '../components/BackButton';
 import { GuestLockCard } from '../components/GuestLockNotice';
-import { upsertQuizAttempt } from '../features/progress/progressStorage';
+import { getActiveStudentKey, upsertQuizAttempt } from '../features/progress/progressStorage';
+import { fetchUserState, saveUserStateRemote } from '../lib/storage';
 
 type BankStats = { total: number; clinical: number; theoretical: number };
 
@@ -48,7 +49,8 @@ export function PracticePage({
   const [mix, setMix] = useState<Mix>(() => automaticMix(10));
   const [questions, setQuestions] = useState<Question[]>([]);
   const [cards, setCards] = useState<Flashcard[]>([]);
-  const [wishlist, setWishlist] = useState(readWishlist);
+  const activeUserKey = getActiveStudentKey();
+  const [wishlist, setWishlist] = useState(() => (isGuest ? [] : readWishlist(activeUserKey)));
   const [view, setView] = useState<'generate' | 'wishlist'>('generate');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -183,11 +185,41 @@ export function PracticePage({
     }
   }
 
+  useEffect(() => {
+    if (isGuest) {
+      setWishlist([]);
+      return;
+    }
+    let active = true;
+    const localList = readWishlist(activeUserKey);
+    setWishlist(localList);
+    fetchUserState().then(remote => {
+      if (!active || !remote) return;
+      const seen = new Set<string>();
+      const merged = [...localList, ...(remote.wishlist || [])].filter(
+        c => isFlashcard(c) && !seen.has(c.id) && Boolean(seen.add(c.id))
+      );
+      if (merged.length > 0) {
+        saveWishlist(merged, activeUserKey);
+        setWishlist(merged);
+        if (merged.length > (remote.wishlist?.length ?? 0)) {
+          void saveUserStateRemote({ wishlist: merged });
+        }
+      }
+    });
+    return () => { active = false; };
+  }, [isGuest, activeUserKey]);
+
   function toggleWishlist(card: Flashcard) {
-    const previous = readWishlist();
+    if (isGuest) return;
+    const previous = readWishlist(activeUserKey);
     const removing = previous.some(saved => saved.id === card.id);
     const next = removing ? previous.filter(saved => saved.id !== card.id) : [card, ...previous];
-    if (saveWishlist(next)) { setWishlist(next); setSaveMessage(removing ? 'Removed from wishlist.' : 'Saved for future reference in this browser.'); }
+    if (saveWishlist(next, activeUserKey)) {
+      setWishlist(next);
+      setSaveMessage(removing ? 'Removed from wishlist.' : 'Saved to your personal wishlist.');
+      void saveUserStateRemote({ wishlist: next });
+    }
     else setSaveMessage('Could not save: browser storage is unavailable or full. Your wishlist was not changed.');
   }
 
@@ -219,7 +251,7 @@ export function PracticePage({
     <h1>{mcqs ? 'MCQs' : 'Flashcards'}</h1>
     <p className="lead">{mcqs ? 'Build a focused question set for your next study session.' : 'Turn a topic into active recall, then keep useful cards in your wishlist.'}</p>
     <div className="notice">AI-generated practice may contain errors and has not been medically reviewed. Check explanations against trusted textbooks. Questions are saved to the topic bank and served jumbled to minimize repetitive generation costs.</div>
-    {!mcqs && <nav className="practice-actions" aria-label="Flashcard views"><button aria-pressed={view === 'generate'} onClick={() => setView('generate')}>Practice flashcards</button><button aria-pressed={view === 'wishlist'} onClick={() => { setWishlist(readWishlist()); setView('wishlist'); }}>My wishlist ({wishlist.length})</button></nav>}
+    {!mcqs && <nav className="practice-actions" aria-label="Flashcard views"><button aria-pressed={view === 'generate'} onClick={() => setView('generate')}>Practice flashcards</button><button aria-pressed={view === 'wishlist'} onClick={() => { setWishlist(readWishlist(activeUserKey)); setView('wishlist'); }}>My wishlist ({wishlist.length})</button></nav>}
     {view === 'generate' && <>
       <p className="practice-meta" role="status">{status}</p>
 

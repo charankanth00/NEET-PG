@@ -1,6 +1,7 @@
 """Per-student subject/subtopic study progress and MCQ quiz score history in SQLite."""
 from contextlib import closing
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import sqlite3
 
@@ -56,6 +57,15 @@ def initialize(path: Path | None = None) -> None:
         )
         ''')
         db.execute('CREATE INDEX IF NOT EXISTS idx_quiz_student ON quiz_attempts(student_key, updated_at)')
+        db.execute('''
+        CREATE TABLE IF NOT EXISTS user_state (
+            student_key TEXT PRIMARY KEY,
+            bookmarks_json TEXT NOT NULL DEFAULT '[]',
+            recent_json TEXT NOT NULL DEFAULT '[]',
+            wishlist_json TEXT NOT NULL DEFAULT '[]',
+            updated_at TEXT NOT NULL
+        )
+        ''')
 
 
 def _study_to_dict(row: sqlite3.Row) -> dict:
@@ -228,4 +238,101 @@ def migrate_student_key(old_key: str, new_key: str, path: Path | None = None) ->
         db.execute('UPDATE OR IGNORE study_progress SET student_key = ? WHERE student_key = ?', (dst, src))
         db.execute('DELETE FROM study_progress WHERE student_key = ?', (src,))
         db.execute('UPDATE quiz_attempts SET student_key = ? WHERE student_key = ?', (dst, src))
+        src_state = db.execute('SELECT * FROM user_state WHERE student_key = ?', (src,)).fetchone()
+        if src_state:
+            dst_state = db.execute('SELECT * FROM user_state WHERE student_key = ?', (dst,)).fetchone()
+            if not dst_state:
+                db.execute(
+                    'UPDATE user_state SET student_key = ? WHERE student_key = ?',
+                    (dst, src),
+                )
+            else:
+                db.execute('DELETE FROM user_state WHERE student_key = ?', (src,))
     return {'ok': True, 'migrated': True}
+
+
+def _parse_json_list(raw: str | None) -> list:
+    if not raw:
+        return []
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, list) else []
+    except Exception:
+        return []
+
+
+def get_user_state(student_key: str, path: Path | None = None) -> dict:
+    key = (student_key or '').strip()[:160]
+    if not key:
+        raise ValueError('studentKey is required')
+    initialize(path)
+    with closing(connect(path)) as db:
+        row = db.execute('SELECT * FROM user_state WHERE student_key = ?', (key,)).fetchone()
+    if not row:
+        return {
+            'studentKey': key,
+            'bookmarks': [],
+            'recent': [],
+            'wishlist': [],
+            'updatedAt': '',
+        }
+    return {
+        'studentKey': key,
+        'bookmarks': [str(x) for x in _parse_json_list(row['bookmarks_json']) if isinstance(x, str)],
+        'recent': [str(x) for x in _parse_json_list(row['recent_json']) if isinstance(x, str)],
+        'wishlist': [x for x in _parse_json_list(row['wishlist_json']) if isinstance(x, dict)],
+        'updatedAt': row['updated_at'],
+    }
+
+
+def save_user_state(student_key: str, data: dict, path: Path | None = None) -> dict:
+    key = (student_key or '').strip()[:160]
+    if not key:
+        raise ValueError('studentKey is required')
+    if not isinstance(data, dict):
+        raise ValueError('Invalid JSON payload')
+
+    current = get_user_state(key, path=path)
+    bookmarks = data.get('bookmarks', current['bookmarks'])
+    recent = data.get('recent', current['recent'])
+    wishlist = data.get('wishlist', current['wishlist'])
+
+    if not isinstance(bookmarks, list):
+        bookmarks = current['bookmarks']
+    if not isinstance(recent, list):
+        recent = current['recent']
+    if not isinstance(wishlist, list):
+        wishlist = current['wishlist']
+
+    clean_bookmarks = list(dict.fromkeys(str(x) for x in bookmarks if isinstance(x, str)))[:500]
+    clean_recent = list(dict.fromkeys(str(x) for x in recent if isinstance(x, str)))[:24]
+    seen_cards = set()
+    clean_wishlist = []
+    for item in wishlist:
+        if isinstance(item, dict) and isinstance(item.get('id'), str) and item['id'] not in seen_cards:
+            seen_cards.add(item['id'])
+            clean_wishlist.append(item)
+
+    now = datetime.now(timezone.utc).isoformat()
+    initialize(path)
+    with closing(connect(path)) as db, db:
+        db.execute(
+            '''
+            INSERT INTO user_state (student_key, bookmarks_json, recent_json, wishlist_json, updated_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(student_key) DO UPDATE SET
+                bookmarks_json = excluded.bookmarks_json,
+                recent_json = excluded.recent_json,
+                wishlist_json = excluded.wishlist_json,
+                updated_at = excluded.updated_at
+            ''',
+            (
+                key,
+                json.dumps(clean_bookmarks, ensure_ascii=False),
+                json.dumps(clean_recent, ensure_ascii=False),
+                json.dumps(clean_wishlist, ensure_ascii=False),
+                now,
+            ),
+        )
+
+    return get_user_state(key, path=path)
