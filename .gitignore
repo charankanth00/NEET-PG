@@ -44,3 +44,7 @@ PG_Notebook_Project 3/
 # OS Metadata
 .DS_Store
 **/.DS_Store
+
+# Local auth & progress databases
+**/auth.sqlite3
+**/progress.sqlite3

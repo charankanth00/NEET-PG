@@ -94,3 +94,173 @@
 
 /* Anonymous, browser-local quick review. */
 .quick-review{margin:16px 0}.review-form{margin-top:14px;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface);max-width:1000px}.review-form h2{margin-top:0}.review-help{color:var(--muted);font-size:14px;line-height:1.6}.review-form fieldset{min-width:0;margin:20px 0;border:0;padding:0}.review-form legend{font-weight:700;margin-bottom:10px}.review-options,.review-flags{display:flex;flex-wrap:wrap;gap:10px}.review-option,.review-flags label{display:flex;align-items:center;gap:9px;min-height:48px;padding:12px;border:1px solid var(--border);border-radius:9px;cursor:pointer}.review-option.chosen{border-color:var(--accent);background:var(--accent-soft);font-weight:700}.review-form input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}.review-suggestion{display:flex;flex-direction:column;gap:10px;font-weight:600}.review-suggestion textarea{width:100%;resize:vertical;min-height:100px;max-height:500px;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--ink);background:var(--page);font:inherit;font-weight:400}.review-suggestion textarea:focus-visible{outline:3px solid #34bdc0;outline-offset:2px}.review-form button{min-height:44px}@media(max-width:600px){.review-form{padding:16px}.review-options{flex-direction:column}.review-flags{display:grid;grid-template-columns:1fr}.review-options label{width:100%}}
+
+/* Embedded 3D Upper Limb Spotter Lab inside Visual Spotters tab */
+.embedded-spotter-lab{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.embedded-spotter-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+.embedded-spotter-grid{display:grid;grid-template-columns:minmax(360px,1fr) 390px;min-height:580px}
+.embedded-spotter-stage{display:flex;flex-direction:column;background:#0d1318;min-width:0;min-height:560px;position:relative;overflow:hidden}
+.embedded-spotter-stage-bar{padding:10px 14px;background:rgba(13,23,30,0.92);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5}
+.embedded-spotter-stage .embedded-spotter-stage-bar:last-child{border-bottom:0;border-top:1px solid rgba(255,255,255,0.08)}
+.embedded-spotter-viewport{flex:1;position:relative;overflow:hidden;min-height:460px}
+.embedded-spotter-detail{background:var(--surface);border-left:1px solid var(--border);padding:20px;display:flex;flex-direction:column;overflow-y:auto}
+.spotter-pin-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.spotter-pin-pill{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface-soft);color:var(--ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease}
+.spotter-pin-pill.seen{border-color:#10b981}
+.spotter-pin-pill.selected{background:var(--accent);border-color:var(--accent);color:#ffffff;box-shadow:0 2px 8px rgba(12,114,120,0.25)}
+@media(max-width:1180px){.embedded-spotter-grid{grid-template-columns:minmax(300px,1fr) 340px}}
+@media(max-width:860px){.embedded-spotter-grid{grid-template-columns:1fr}.embedded-spotter-viewport{min-height:460px}.embedded-spotter-detail{border-left:0;border-top:1px solid var(--border)}}
+
+/* Global Back Navigation & Footer Back-to-Top */
+.header-back-button{margin-right:4px;font-weight:700;border-color:#42c8c9;color:#e6f7fa}
+.header-back-button:hover{background:#1b3b4e}
+.page-back-bar{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.back-nav-button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:13px;font-weight:650;min-height:36px;transition:background .15s,border-color .15s,color .15s}
+.back-nav-button:hover,.back-nav-button:focus-visible{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.app-shell footer.site-footer{padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;text-align:left}
+.back-to-top-button{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:8px;border:1px solid #42c8c9;background:#1b3b4e;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+.back-to-top-button:hover,.back-to-top-button:focus-visible{background:#275269;transform:translateY(-1px)}
+@media(max-width:600px){.app-shell footer.site-footer{justify-content:center;text-align:center;padding:14px 16px}}
+
+/* Header User / Sign-In Controls */
+.header-user-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-user-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;background:#1b3b4e;color:#e6f7fa;border:1px solid #426d82;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-user-pill.faculty{background:#064e3b;border-color:#10b981;color:#d1fae5}
+.header-signin-button{border-color:#42c8c9;color:#ffffff;background:#0c7278;font-weight:700}
+.header-signin-button:hover{background:#0a5c61}
+
+/* Login & Welcome Page with Animated Medical Background */
+@keyframes loginBgGlideLeft{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-400px,-10px,0)}100%{transform:translate3d(-800px,0,0)}}
+@keyframes loginBgGlideRight{0%{transform:translate3d(-800px,0,0)}50%{transform:translate3d(-400px,10px,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes loginCardFloat{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.login-viewport{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:linear-gradient(135deg,#e2f4f5 0%,#f5fafc 50%,#d7efec 100%)}
+:root[data-theme=dark] .login-viewport{background:linear-gradient(135deg,#08131d 0%,#0f2232 50%,#0b2a2f 100%)}
+.login-bg-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.login-bg-band{position:absolute;left:0;width:calc(100vw + 1600px);height:192px;background-image:url('/medical-assets/login_background.webp');background-repeat:repeat-x;background-size:800px 215px;background-position:0 0;opacity:0.45;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 16%,black 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 16%,black 84%,transparent 100%);will-change:transform}
+:root[data-theme=dark] .login-bg-band{opacity:0.22;mix-blend-mode:lighten;filter:invert(1) hue-rotate(180deg) brightness(0.95) contrast(1.1)}
+.login-bg-band-top{top:4%;animation:loginBgGlideLeft 32s linear infinite}
+.login-bg-band-bottom{bottom:4%;animation:loginBgGlideRight 38s linear infinite}
+.login-theme-toggle{position:absolute;top:18px;right:20px;z-index:5;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+
+.login-card{position:relative;z-index:2;width:100%;max-width:540px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;padding:30px 32px;box-shadow:0 18px 50px rgba(16,40,61,0.14);animation:loginCardFloat .4s ease-out}
+:root[data-theme=dark] .login-card{background:rgba(20,38,52,0.9);border-color:#375263;box-shadow:0 18px 50px rgba(0,0,0,0.45)}
+.login-brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.login-brand strong{display:block;font-size:18px;color:var(--ink)}
+.login-subtitle{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.login-free-pill{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+:root[data-theme=dark] .login-free-pill{background:#064e3b;color:#a7f3d0;border-color:#10b981}
+.login-heading{font-size:24px;margin:4px 0 6px;letter-spacing:-0.4px;color:var(--ink)}
+.login-lead{margin:0 0 18px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+.login-role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.login-role-tab{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);text-align:left;transition:all .15s ease}
+.login-role-tab .role-emoji{font-size:20px;line-height:1;flex-shrink:0}
+.login-role-tab strong{display:block;font-size:13px}
+.login-role-tab small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.login-role-tab.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 2px 8px rgba(12,114,120,0.12)}
+.login-role-tab.active strong{color:var(--accent)}
+
+.login-faculty-banner{font-size:12px;line-height:1.45;padding:9px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;margin-bottom:14px}
+:root[data-theme=dark] .login-faculty-banner{background:#064e3b;border-color:#10b981;color:#d1fae5}
+
+.login-mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:10px;background:var(--surface-soft);margin-bottom:16px}
+.login-mode-toggle button{padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
+.login-mode-toggle button.selected{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+
+.login-form{display:flex;flex-direction:column;gap:12px}
+.login-field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.login-field input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--page);color:var(--ink);font-size:14px;min-height:42px}
+.login-field-row{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.login-error{padding:10px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:12.5px;font-weight:600}
+:root[data-theme=dark] .login-error{background:#451a1a;border-color:#dc2626;color:#fecaca}
+.login-submit-btn{margin-top:4px;padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--surface);font-size:14px;font-weight:750;min-height:46px;transition:opacity .15s}
+.login-submit-btn:disabled{opacity:.6;cursor:wait}
+
+.login-divider{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted);font-size:12px}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.login-guest-btn{width:100%;padding:11px 16px;border-radius:10px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-size:14px;font-weight:750;min-height:44px;transition:background .15s}
+.login-guest-btn:hover{background:var(--accent-soft)}
+.login-storage-note{margin:14px 0 0;font-size:11px;color:var(--muted);text-align:center;line-height:1.45}
+
+@media(max-width:560px){.login-card{padding:22px 18px}.login-role-tabs,.login-field-row{grid-template-columns:1fr}.header-subtitle{display:none}}
+@media(prefers-reduced-motion:reduce){.login-bg-band-top,.login-bg-band-bottom,.login-card{animation:none!important}}
+
+/* Hovering Floating Left Menu Bar + Full-Screen Study Layout */
+.workspace,.workspace:not(:has(.detail-panel)){grid-template-columns:minmax(0,1fr)}
+.workspace:has(.detail-panel){grid-template-columns:minmax(0,1fr) 286px}
+.main-content{padding:34px clamp(24px,4vw,56px) 34px clamp(68px,6vw,88px);min-width:0;width:100%}
+.learning-page,.practice-page{max-width:1520px;margin:0 auto}
+@media(max-width:1120px){.workspace:has(.detail-panel){grid-template-columns:minmax(0,1fr)}.workspace:not(:has(.detail-panel)){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){.main-content{padding:64px 16px 24px}}
+
+@keyframes floatingDrawerIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.floating-nav-shell{position:fixed;top:86px;left:14px;z-index:45}
+.floating-menu-trigger{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-size:17px;font-weight:800;display:grid;place-items:center;box-shadow:0 6px 18px rgba(16,40,61,0.14);transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.floating-menu-trigger:hover,.floating-menu-trigger:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:scale(1.05)}
+:root[data-theme=dark] .floating-menu-trigger{background:rgba(23,42,57,0.92);color:#e7f1f5;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.floating-nav-backdrop{position:fixed;inset:0;background:rgba(16,40,61,0.22);backdrop-filter:blur(1px);z-index:44}
+.floating-sidebar{position:relative;z-index:46;display:block!important;width:254px;max-height:calc(100vh - 106px);overflow-y:auto;padding:16px 12px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(16,40,61,0.2);animation:floatingDrawerIn .18s ease-out}
+:root[data-theme=dark] .floating-sidebar{background:rgba(23,42,57,0.96);box-shadow:0 18px 44px rgba(0,0,0,0.5)}
+.floating-sidebar nav{display:block!important}
+.sidebar-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 6px 10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.sidebar-top-row .sidebar-heading{padding:0}
+.sidebar-top-row .small{margin:0}
+.sidebar-collapse-btn{border:1px solid var(--border);background:var(--surface-soft);color:var(--accent);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:750;white-space:nowrap;flex-shrink:0}
+.sidebar-collapse-btn:hover,.sidebar-collapse-btn:focus-visible{background:var(--accent);color:#ffffff;border-color:var(--accent)}
+
+/* Student Progress Page */
+.progress-controls-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:18px 0 22px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.progress-subject-list{display:flex;flex-direction:column;gap:14px}
+.progress-subject-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.progress-subject-header{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 20px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.progress-subject-header:hover{background:var(--surface-soft)}
+.progress-subject-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress-badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:var(--surface-soft);color:var(--ink);border:1px solid var(--border)}
+.progress-badge.accent{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.progress-delta-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:800;background:#d1fae5;color:#065f46}
+.progress-delta-pill[data-positive=false]{background:#fee2e2;color:#991b1b}
+:root[data-theme=dark] .progress-delta-pill{background:#064e3b;color:#a7f3d0}
+:root[data-theme=dark] .progress-delta-pill[data-positive=false]{background:#7f1d1d;color:#fecaca}
+.progress-chevron{font-size:12px;color:var(--muted);margin-left:4px}
+.progress-subtopic-table-wrap{overflow-x:auto;border-top:1px solid var(--border)}
+.progress-subtopic-table{width:100%;border-collapse:collapse;min-width:640px;font-size:13.5px}
+.progress-subtopic-table th,.progress-subtopic-table td{padding:13px 18px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.progress-subtopic-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface-soft)}
+.progress-subtopic-table tr:last-child td{border-bottom:0}
+.status-chip{display:inline-block;padding:4px 10px;border-radius:16px;font-size:11.5px;font-weight:700}
+.status-chip.completed{background:#d1fae5;color:#065f46}
+.status-chip.studied{background:#e0f2fe;color:#075985}
+.status-chip.quiz-only{background:var(--surface-soft);color:var(--muted)}
+.status-chip.low{background:#fef3c7;color:#92400e}
+:root[data-theme=dark] .status-chip.completed{background:#064e3b;color:#a7f3d0}
+:root[data-theme=dark] .status-chip.studied{background:#0c4a6e;color:#bae6fd}
+:root[data-theme=dark] .status-chip.low{background:#78350f;color:#fde68a}
+.progress-chart-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+
+/* Settings Account Management */
+.settings-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.settings-card-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.settings-role-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:750;border:1px solid var(--border)}
+.settings-role-badge.student{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.settings-role-badge.faculty{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.settings-role-badge.guest{background:var(--surface-soft);color:var(--muted)}
+:root[data-theme=dark] .settings-role-badge.faculty{background:#78350f;color:#fde68a;border-color:#b45309}
+.settings-login-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:0 0 18px}
+.settings-login-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.settings-login-item dt{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.settings-login-item dd{margin:0;font-size:14px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.settings-actions-row{display:flex;flex-wrap:wrap;gap:10px}
+.settings-card button.primary-action{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
+.settings-card button.primary-action:hover:not(:disabled){filter:brightness(1.06)}
+.settings-forms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-bottom:20px}
+.settings-forms-grid .settings-card{margin-bottom:0}
+.settings-form{display:flex;flex-direction:column;gap:14px}
+.settings-feedback{padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.45}
+.settings-feedback.success{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.settings-feedback.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.unit-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;width:100%}
+.unit-verified-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:750;background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;white-space:nowrap}
+:root[data-theme=dark] .unit-verified-badge{background:#064e3b;color:#a7f3d0;border-color:#059669}
+:root[data-theme=dark] .settings-feedback.success{background:#064e3b;color:#a7f3d0;border-color:#059669}
+:root[data-theme=dark] .settings-feedback.error{background:#7f1d1d;color:#fecaca;border-color:#b91c1c}

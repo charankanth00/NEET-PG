@@ -1,7 +1,9 @@
-export type Page = 'library' | 'dashboard' | 'anatomy' | 'learning' | 'saved' | 'recent' | 'settings' | 'mcqs' | 'flashcards';
+export type Page = 'library' | 'dashboard' | 'anatomy' | 'learning' | 'saved' | 'recent' | 'settings' | 'mcqs' | 'flashcards' | 'login' | 'progress';
 export type Route = { page: Page; unitId: string | null };
 export function readRoute(): Route {
   const hash = window.location.hash.slice(1);
+  if (hash === '/login') return { page: 'login', unitId: null };
+  if (hash === '/progress') return { page: 'progress', unitId: null };
   if (hash.startsWith('/study/')) {
     try { return { page: 'learning', unitId: decodeURIComponent(hash.slice('/study/'.length)) }; }
     catch { return { page: 'learning', unitId: null }; }

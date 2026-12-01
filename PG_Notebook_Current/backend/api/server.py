@@ -11,6 +11,8 @@ from urllib.parse import urlparse, parse_qs
 DEV_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173"}
 from ..services import catalog_service as svc
 from ..services import practice_service
+from ..services import auth_service
+from ..services import progress_service
 
 GENERATION_LOCK = threading.BoundedSemaphore(2)
 
@@ -38,7 +40,15 @@ class CatalogHandler(BaseHTTPRequestHandler):
             subject = params.get('subject', [''])[0]
             module = params.get('module', [''])[0]
             return self.respond(200, practice_service.bank_stats(kind, subject, module))
+        if path == '/api/progress':
+            student_key = params.get('studentKey', ['guest'])[0]
+            return self.respond(200, progress_service.get_progress(student_key))
         if path == '/api/health': return self.respond(200, {'status':'ok','stage':'phase-1-development'})
+        if path == '/api/auth/me':
+            auth_header = self.headers.get('Authorization', '')
+            token = auth_header.removeprefix('Bearer ').strip() if auth_header.startswith('Bearer ') else ''
+            user = auth_service.get_session_user(token)
+            return self.respond(200, {'user': user}) if user else self.respond(401, {'error': 'Not authenticated'})
         if path == '/api/catalog': return self.respond(200, svc.full_catalog())
         if path == '/api/sections': return self.respond(200, {'items':svc.list_sections()})
         if path == '/api/chapters': return self.respond(200, {'items':svc.list_chapters(params.get('section',[None])[0])})
@@ -50,7 +60,18 @@ class CatalogHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed_path = urlparse(self.path).path
-        if parsed_path not in {'/api/practice/generate', '/api/catalog/verify-unit'}:
+        allowed_post_paths = {
+            '/api/practice/generate',
+            '/api/catalog/verify-unit',
+            '/api/auth/register',
+            '/api/auth/login',
+            '/api/auth/logout',
+            '/api/auth/update',
+            '/api/progress/study',
+            '/api/progress/quiz',
+            '/api/progress/clear',
+        }
+        if parsed_path not in allowed_post_paths:
             return self.respond(405, {'error': 'method not allowed'})
         # Local development only; reject cross-site form posts before spending API quota.
         origin = self.headers.get('Origin')
@@ -65,6 +86,35 @@ class CatalogHandler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError):
             return self.respond(400, {'error': 'Invalid JSON request'})
+
+        if parsed_path in {'/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/update'}:
+            try:
+                if parsed_path == '/api/auth/register':
+                    return self.respond(200, auth_service.register(data))
+                if parsed_path == '/api/auth/login':
+                    return self.respond(200, auth_service.login(data))
+                auth_header = self.headers.get('Authorization', '')
+                token = auth_header.removeprefix('Bearer ').strip() if auth_header.startswith('Bearer ') else str(data.get('token', ''))
+                if parsed_path == '/api/auth/update':
+                    result = auth_service.update_account(token, data)
+                    if result.get('emailChanged'):
+                        old_key = f"user:{str(result.get('previousEmail', '')).lower()}"
+                        new_key = f"user:{str(result['user']['email']).lower()}"
+                        progress_service.migrate_student_key(old_key, new_key)
+                    return self.respond(200, {'user': result['user']})
+                return self.respond(200, auth_service.logout(token))
+            except auth_service.AuthError as error:
+                return self.respond(error.status, {'error': str(error)})
+
+        if parsed_path in {'/api/progress/study', '/api/progress/quiz', '/api/progress/clear'}:
+            try:
+                if parsed_path == '/api/progress/study':
+                    return self.respond(200, progress_service.record_study(data))
+                if parsed_path == '/api/progress/quiz':
+                    return self.respond(200, progress_service.upsert_quiz(data))
+                return self.respond(200, progress_service.clear_progress(data.get('studentKey', 'guest')))
+            except ValueError as err:
+                return self.respond(400, {'error': str(err)})
 
         if parsed_path == '/api/catalog/verify-unit':
             unit_id = data.get('unitId', '')

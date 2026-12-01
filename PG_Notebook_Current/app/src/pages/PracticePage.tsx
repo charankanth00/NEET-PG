@@ -6,6 +6,8 @@ import { navigate } from '../lib/routes';
 import { foundationById } from '../features/content/contentLibrary';
 import { getLessonPrototype } from '../features/learning/prototypeLessons';
 import { NEET_PG_SUBJECTS, ANATOMY_GROUPS, HIGH_YIELD_SUBJECT_MODULES } from '../features/practice/medicalCurriculum';
+import { BackButton } from '../components/BackButton';
+import { upsertQuizAttempt } from '../features/progress/progressStorage';
 
 type BankStats = { total: number; clinical: number; theoretical: number };
 
@@ -18,7 +20,7 @@ function isModuleInCurriculum(subj: string, mod: string): boolean {
   return list ? list.some(item => item.toLowerCase() === mod.trim().toLowerCase()) : false;
 }
 
-export function PracticePage({ kind, unitId }: { kind: Kind; unitId: string | null }) {
+export function PracticePage({ kind, unitId, onBack }: { kind: Kind; unitId: string | null; onBack?: () => void }) {
   const mcqs = kind === 'mcqs';
   const unit = unitId ? unitsById.get(unitId) : undefined;
   const lesson = unitId ? getLessonPrototype(unitId) : undefined;
@@ -40,6 +42,7 @@ export function PracticePage({ kind, unitId }: { kind: Kind; unitId: string | nu
   const [saveMessage, setSaveMessage] = useState('');
   const [status, setStatus] = useState('Checking Gemini connection…');
   const [score, setScore] = useState({ correct: 0, answered: 0 });
+  const [attemptMeta, setAttemptMeta] = useState<{ id: string; startedAt: string } | null>(null);
   const [bankStats, setBankStats] = useState<BankStats | null>(null);
   const [generateNew, setGenerateNew] = useState(false);
   const [practiceSource, setPracticeSource] = useState<'bank' | 'gemini' | 'hybrid' | null>(null);
@@ -148,7 +151,14 @@ export function PracticePage({ kind, unitId }: { kind: Kind; unitId: string | nu
           setGenerateNew(false);
         }
       }
-      if (mcqs) { setQuestions(result.items); setScore({ correct: 0, answered: 0 }); }
+      if (mcqs) {
+        setQuestions(result.items);
+        setScore({ correct: 0, answered: 0 });
+        setAttemptMeta({
+          id: `quiz-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          startedAt: new Date().toISOString(),
+        });
+      }
       else setCards(result.items);
     } catch (e) {
       setError(e instanceof Error && e.name === 'AbortError' ? 'Generation stopped or timed out. Try fewer items.' : e instanceof Error ? e.message : 'Generation failed.');
@@ -169,7 +179,7 @@ export function PracticePage({ kind, unitId }: { kind: Kind; unitId: string | nu
   const total = Object.values(mix).reduce((a, b) => a + b, 0);
 
   return <main className="main-content practice-page" id="main">
-    {unit && <button className="text-button" onClick={() => navigate(`/${hasLesson ? 'study' : 'anatomy'}/${encodeURIComponent(unit.id)}`)}>{hasLesson ? 'Back to lesson' : 'Back to topic'}</button>}
+    {unit ? <button className="text-button" onClick={() => navigate(`/${hasLesson ? 'study' : 'anatomy'}/${encodeURIComponent(unit.id)}`)}>{hasLesson ? 'Back to lesson' : 'Back to topic'}</button> : (onBack && <BackButton onBack={onBack} />)}
     <div className="eyebrow">PERSONAL PRACTICE · TOPIC QUESTION BANK & AI</div>
     <h1>{mcqs ? 'MCQs' : 'Flashcards'}</h1>
     <p className="lead">{mcqs ? 'Build a focused question set for your next study session.' : 'Turn a topic into active recall, then keep useful cards in your wishlist.'}</p>
@@ -398,8 +408,48 @@ export function PracticePage({ kind, unitId }: { kind: Kind; unitId: string | nu
           </button>
         </div>
       </div>
-      <p role="status">{score.correct} correct / {score.answered} answered · {questions.length - score.answered} remaining</p>
-      {questions.map((q, index) => <QuestionView key={q.id} question={q} index={index} onAnswer={correct => setScore(s => ({ correct: s.correct + Number(correct), answered: s.answered + 1 }))} />)}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '10px' }}>
+        <p role="status" style={{ margin: 0 }}>
+          {score.correct} correct / {score.answered} answered · {questions.length - score.answered} remaining
+          {score.answered > 0 && ` (${Math.round((score.correct / score.answered) * 100)}%)`}
+        </p>
+        {score.answered > 0 && (
+          <span style={{ fontSize: '12px', color: '#047857', fontWeight: 600 }}>
+            ✓ Saved to Progress ·{' '}
+            <button type="button" className="text-button" onClick={() => navigate('/progress')} style={{ padding: 0, textDecoration: 'underline' }}>
+              View Progress →
+            </button>
+          </span>
+        )}
+      </div>
+      {questions.map((q, index) => (
+        <QuestionView
+          key={q.id}
+          question={q}
+          index={index}
+          onAnswer={correct => {
+            setScore(prev => {
+              const nextCorrect = prev.correct + Number(correct);
+              const nextAnswered = prev.answered + 1;
+              if (attemptMeta) {
+                upsertQuizAttempt({
+                  id: attemptMeta.id,
+                  subject: questions[0]?.subject || subject,
+                  subtopic: questions[0]?.module || module || 'General',
+                  unitId: unit?.id || '',
+                  difficulty,
+                  totalQuestions: questions.length,
+                  answeredQuestions: nextAnswered,
+                  correctAnswers: nextCorrect,
+                  source: practiceSource ?? 'bank',
+                  startedAt: attemptMeta.startedAt,
+                });
+              }
+              return { correct: nextCorrect, answered: nextAnswered };
+            });
+          }}
+        />
+      ))}
     </section>}
     {!mcqs && <section aria-label={view === 'wishlist' ? 'Saved flashcards' : 'Generated flashcards'}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>

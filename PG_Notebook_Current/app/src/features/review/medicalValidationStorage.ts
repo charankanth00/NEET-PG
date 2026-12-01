@@ -1,5 +1,13 @@
 export const MEDICAL_VALIDATION_KEY = 'pg-notebook:medical-validation:v2';
 export const REVIEWER_PROFILE_KEY = 'pg-notebook:medical-reviewer-profile:v1';
+export const VERIFIED_UNITS_KEY = 'pg-notebook:verified-units:v1';
+
+export interface VerifiedUnitRecord {
+  unitId: string;
+  reviewerName: string;
+  reviewerTitle: string;
+  verifiedAt: string;
+}
 
 export type ValidationStatus = 'perfect' | 'needs_changes';
 
@@ -159,4 +167,65 @@ export function generateSummaryReportText(unitId: string, unitTitle: string): st
   });
 
   return out;
+}
+
+export function readVerifiedUnits(): Record<string, VerifiedUnitRecord> {
+  try {
+    const raw = localStorage.getItem(VERIFIED_UNITS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, VerifiedUnitRecord>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveVerifiedUnitRecord(unitId: string, reviewerName: string, reviewerTitle: string): void {
+  try {
+    const all = readVerifiedUnits();
+    all[unitId] = {
+      unitId,
+      reviewerName: reviewerName.trim() || 'Medical Faculty',
+      reviewerTitle: reviewerTitle.trim(),
+      verifiedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(VERIFIED_UNITS_KEY, JSON.stringify(all));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function removeVerifiedUnitRecord(unitId: string): void {
+  try {
+    const all = readVerifiedUnits();
+    delete all[unitId];
+    localStorage.setItem(VERIFIED_UNITS_KEY, JSON.stringify(all));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function getUnitVerification(
+  unitId: string,
+  catalogStatus?: string,
+  totalSessions?: number
+): { verified: boolean; reviewerName: string; reviewerTitle: string } {
+  const savedUnit = readVerifiedUnits()[unitId];
+  const validations = readAllValidations(unitId);
+  const firstPerfect = validations.find((v) => v.isPerfect);
+
+  const allSessionsPerfect =
+    typeof totalSessions === 'number' &&
+    totalSessions > 0 &&
+    validations.length >= totalSessions &&
+    validations.every((v) => v.isPerfect);
+
+  if (catalogStatus === 'medically-verified' || Boolean(savedUnit) || allSessionsPerfect) {
+    return {
+      verified: true,
+      reviewerName: savedUnit?.reviewerName || firstPerfect?.reviewerName || 'Medical Faculty',
+      reviewerTitle: savedUnit?.reviewerTitle || firstPerfect?.reviewerTitle || '',
+    };
+  }
+  return { verified: false, reviewerName: '', reviewerTitle: '' };
 }

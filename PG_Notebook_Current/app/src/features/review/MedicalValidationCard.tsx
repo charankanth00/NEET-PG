@@ -7,6 +7,7 @@ import {
   type MedicalValidation,
   type ValidationStatus,
 } from './medicalValidationStorage';
+import { readAuthSession } from '../auth/authStorage';
 
 interface Props {
   unitId: string;
@@ -35,6 +36,11 @@ export const MedicalValidationCard: React.FC<Props> = ({
   const [reviewerTitle, setReviewerTitle] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const activeFaculty = (() => {
+    const auth = readAuthSession();
+    return auth.user?.role === 'faculty' ? auth.user : null;
+  })();
+
   // Refresh when subtopic changes
   useEffect(() => {
     const val = readValidation(unitId, sessionId);
@@ -49,8 +55,8 @@ export const MedicalValidationCard: React.FC<Props> = ({
       const profile = readReviewerProfile();
       setStatus('perfect');
       setSuggestion('');
-      setReviewerName(profile.name);
-      setReviewerTitle(profile.title || 'MD / MS (Anatomy / Surgery)');
+      setReviewerName(activeFaculty?.name || profile.name);
+      setReviewerTitle(activeFaculty?.title || profile.title || 'MD / MS (Anatomy / Surgery)');
       setIsEditing(false);
     }
   }, [unitId, sessionId]);
@@ -425,6 +431,11 @@ export const MedicalValidationCard: React.FC<Props> = ({
         </div>
 
         {/* Reviewer Details (Optional) */}
+        {activeFaculty && (
+          <div style={{ fontSize: '12px', color: '#047857', background: '#ecfdf5', padding: '6px 10px', borderRadius: '6px', border: '1px solid #a7f3d0', fontWeight: 600 }}>
+            ✓ Auto-filled from signed-in Faculty account ({activeFaculty.name})
+          </div>
+        )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--muted)', marginBottom: '4px' }}>

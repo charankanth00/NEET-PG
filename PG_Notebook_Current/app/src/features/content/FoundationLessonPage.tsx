@@ -1,45 +1,93 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { QuickReview } from '../review/QuickReview';
 import { navigate } from '../../lib/routes';
 import { unitsById, locationFor } from '../../lib/catalog';
 import { readLearningPosition, saveLearningPosition, type LearningMode } from '../learning/learningPosition';
 import type { FoundationLesson } from './contentLibrary';
 import { OrientationFigure } from './OrientationFigure';
-import { AxillaSpotterFigure } from './AxillaSpotterFigure';
-import { SpotterStationCard } from './SpotterStationCard';
+import { UpperLimbSpotterLab } from './UpperLimbSpotterLab';
+import { upperLimbSpotters } from '../learning/upperLimbSpotterData';
 import { BedsideScenarioCard } from './BedsideScenarioCard';
 import { ClinicalPearlsCard } from './ClinicalPearlsCard';
 import { MedicalValidationCard } from '../review/MedicalValidationCard';
-import { readValidation, exportValidationsJson } from '../review/medicalValidationStorage';
-import { verifyUnitPermanently } from '../../services/catalogApi';
+import {
+  readValidation,
+  exportValidationsJson,
+  getUnitVerification,
+  saveVerifiedUnitRecord,
+} from '../review/medicalValidationStorage';
+import { verifyUnitPermanently, type PublicCatalog } from '../../services/catalogApi';
+import { readLocalStudentProgress, recordSubtopicStudy } from '../progress/progressStorage';
+import type { AuthSession } from '../auth/authStorage';
 
-export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
+type Props = {
+  lesson: FoundationLesson;
+  onBack?: () => void;
+  authSession?: AuthSession;
+  catalog?: PublicCatalog;
+  onCatalogRefresh?: () => void;
+};
+
+export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onCatalogRefresh }: Props) {
+  const isFaculty = authSession?.user?.role === 'faculty';
   const [position, setPosition] = useState(() => readLearningPosition(lesson.unitId, lesson.sessions.map((s) => s.id)));
   const [message, setMessage] = useState('Reading position is saved in this browser; it does not record mastery.');
-  const [selectedPinId, setSelectedPinId] = useState<string | null>(lesson.spotterSet?.pins[0]?.id ?? null);
   const [validationTick, setValidationTick] = useState(0);
   const current = lesson.sessions.find((s) => s.id === position.sessionId) ?? lesson.sessions[0];
   const mode = position.mode;
   const { chapter, section } = locationFor(unitsById.get(lesson.unitId)!);
   const validatedSessions = validationTick >= 0 ? lesson.sessions.map((s) => readValidation(lesson.unitId, s.id)).filter((v): v is NonNullable<typeof v> => v !== null) : [];
   const validatedCount = validatedSessions.length;
-  const isUnitInPlanVerified = unitsById.get(lesson.unitId)?.status === 'medically-verified';
-  const [permanentSaved, setPermanentSaved] = useState(isUnitInPlanVerified);
+  const liveCatalogStatus = catalog?.units.find((u) => u.id === lesson.unitId)?.status ?? unitsById.get(lesson.unitId)?.status;
+  const verification = getUnitVerification(lesson.unitId, liveCatalogStatus, lesson.sessions.length);
+  const [permanentSaved, setPermanentSaved] = useState(liveCatalogStatus === 'medically-verified');
   const [savingPermanent, setSavingPermanent] = useState(false);
 
-  const isFullyApproved = permanentSaved || isUnitInPlanVerified || (lesson.sessions.length > 0 && validatedSessions.length >= lesson.sessions.length && validatedSessions.every(v => v.isPerfect));
-  const leadReviewer = validatedSessions[0]?.reviewerName || 'Medical Faculty';
-  const leadTitle = validatedSessions[0]?.reviewerTitle || '';
+  const isFullyApproved = permanentSaved || verification.verified;
+  const leadReviewer = verification.reviewerName || authSession?.user?.name || validatedSessions[0]?.reviewerName || 'Medical Faculty';
+  const leadTitle = verification.reviewerTitle || authSession?.user?.title || validatedSessions[0]?.reviewerTitle || '';
+  const [subtopicCompleted, setSubtopicCompleted] = useState(() => {
+    const progress = readLocalStudentProgress();
+    return progress.study.some(s => s.unitId === lesson.unitId && s.sessionId === current.id && s.completed);
+  });
 
-  async function handleMakePermanent() {
+  useEffect(() => {
+    const saved = recordSubtopicStudy({
+      subject: 'Anatomy',
+      sectionTitle: section?.title || '',
+      unitId: lesson.unitId,
+      unitTitle: lesson.title,
+      sessionId: current.id,
+      sessionTitle: current.heading,
+    });
+    setSubtopicCompleted(saved.completed);
+  }, [lesson.unitId, current.id]);
+
+  function handleToggleCompleted() {
+    const updated = recordSubtopicStudy({
+      subject: 'Anatomy',
+      sectionTitle: section?.title || '',
+      unitId: lesson.unitId,
+      unitTitle: lesson.title,
+      sessionId: current.id,
+      sessionTitle: current.heading,
+      completed: !subtopicCompleted,
+    });
+    setSubtopicCompleted(updated.completed);
+  }
+
+  async function handleMakePermanent(customReviewer?: string, customTitle?: string) {
     setSavingPermanent(true);
+    const reviewer = customReviewer || leadReviewer;
+    const title = customTitle ?? leadTitle;
+    saveVerifiedUnitRecord(lesson.unitId, reviewer, title);
+    setValidationTick((t) => t + 1);
     try {
-      await verifyUnitPermanently(lesson.unitId, leadReviewer, leadTitle, `Doctor approved all ${lesson.sessions.length} sessions as perfect.`);
+      await verifyUnitPermanently(lesson.unitId, reviewer, title, `Doctor verified topic ${lesson.title}.`);
       setPermanentSaved(true);
-      alert(`✅ Success: Unit ${lesson.unitId} (${lesson.title}) is now permanently recorded as Medically Verified in the database and curriculum files!`);
+      onCatalogRefresh?.();
     } catch (e) {
       console.error(e);
-      alert('Note: Server API could not be reached, but dynamic verified status remains active in this browser.');
     } finally {
       setSavingPermanent(false);
     }
@@ -51,22 +99,19 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
     setMessage(saveLearningPosition(lesson.unitId, next) ? 'Reading position saved in this browser.' : 'Storage is unavailable. This reading position will not survive reload.');
   }
 
-  function handleSelectPin(pinId: string) {
-    setSelectedPinId(pinId);
-    const stationElement = document.getElementById(`station-for-${pinId}`);
-    if (stationElement) {
-      stationElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-
   return (
     <main className="main-content foundation-page" id="main">
-      <div className="no-print">
+      <div className="page-back-bar no-print" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+        {onBack && (
+          <button type="button" className="back-nav-button" onClick={onBack}>
+            ← Back
+          </button>
+        )}
         <button className="text-button" onClick={() => navigate('/library')}>
           Back to Anatomy Library
         </button>
       </div>
-      <div className="eyebrow">{section?.title.toUpperCase()} · CLINICAL EDITORIAL DRAFT</div>
+      <div className="eyebrow">{section?.title.toUpperCase()} · {isFaculty ? 'MEDICAL REVIEW WORKSPACE' : 'CLINICAL STUDY MODULE'}</div>
       <h1>{lesson.title}</h1>
       <p className="breadcrumb">
         {section?.title} / {chapter?.title}
@@ -74,25 +119,36 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
       {isFullyApproved ? (
         <div className="notice" style={{ background: '#ecfdf5', borderLeftColor: '#10b981', color: '#065f46', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <strong>✅ Medically Verified & Approved:</strong> All {lesson.sessions.length} subtopics have been reviewed, verified, and signed off by qualified medical professional ({leadReviewer}{leadTitle ? `, ${leadTitle}` : ''}). Approved for NEET-PG curriculum.
+            <strong>✅ Medically Verified:</strong> Reviewed and approved by {leadReviewer}{leadTitle ? ` (${leadTitle})` : ''}.
           </div>
-          {!permanentSaved && (
+          {isFaculty && !permanentSaved && (
             <button
               type="button"
               className="primary-action"
-              onClick={handleMakePermanent}
+              onClick={() => handleMakePermanent()}
               disabled={savingPermanent}
               style={{ background: '#059669', borderColor: '#059669', fontSize: '12px', padding: '6px 12px', borderRadius: '6px' }}
             >
-              {savingPermanent ? 'Saving...' : '💾 Make Permanent in Database'}
+              {savingPermanent ? 'Saving...' : '💾 Save Verified Status'}
             </button>
           )}
         </div>
-      ) : (
-        <div className="notice">
-          <strong>Review in progress:</strong> Version {lesson.version} · {validatedCount}/{lesson.sessions.length} subtopics checked by medical faculty. Enhanced with bedside clinical scenarios, practical OSPE spotters, and high-yield exam traps.
+      ) : isFaculty ? (
+        <div className="notice" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <strong>Faculty Review Mode:</strong> {validatedCount}/{lesson.sessions.length} subtopics checked. Mark subtopics below or verify the whole topic for students.
+          </div>
+          <button
+            type="button"
+            className="primary-action"
+            onClick={() => handleMakePermanent(authSession?.user?.name || leadReviewer, authSession?.user?.title || leadTitle)}
+            disabled={savingPermanent}
+            style={{ background: '#059669', borderColor: '#059669', fontSize: '12px', padding: '7px 12px', borderRadius: '6px' }}
+          >
+            {savingPermanent ? 'Marking...' : '✅ Mark Topic Verified'}
+          </button>
         </div>
-      )}
+      ) : null}
       <div className="practice-actions no-print content-actions">
         <button className="learning-control" onClick={() => window.print()}>
           Print / Save PDF
@@ -103,15 +159,19 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
         <button className="learning-control" onClick={() => navigate(`/flashcards/${lesson.unitId}`)}>
           Practice flashcards
         </button>
-        <button className="learning-control" onClick={() => exportValidationsJson(lesson.unitId, lesson.title)} title="Export Doctor's Sign-Off Report">
-          🩺 Export Medical Sign-Off ({validatedCount}/{lesson.sessions.length})
-        </button>
+        {isFaculty && (
+          <button className="learning-control" onClick={() => exportValidationsJson(lesson.unitId, lesson.title)} title="Export Doctor's Sign-Off Report">
+            🩺 Export Medical Sign-Off ({validatedCount}/{lesson.sessions.length})
+          </button>
+        )}
         <button className="learning-control" onClick={() => update(lesson.sessions[0].id, 'study')}>
           Restart this lesson
         </button>
       </div>
 
-      <QuickReview unitId={lesson.unitId} title={lesson.title} sessionId={current.id} sessionTitle={current.heading} mode={mode} />
+      {isFaculty && (
+        <QuickReview unitId={lesson.unitId} title={lesson.title} sessionId={current.id} sessionTitle={current.heading} mode={mode} />
+      )}
       <p className="no-print" role="status">
         {message}
       </p>
@@ -123,7 +183,7 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
           </button>
           {lesson.spotterSet && (
             <button aria-pressed={mode === 'spotters'} className={mode === 'spotters' ? 'selected' : ''} onClick={() => update(current.id, 'spotters')}>
-              🎯 Visual Spotters (OSPE) ({lesson.spotterSet.stations.length})
+              🎯 Visual Spotters (OSPE) ({upperLimbSpotters.length})
             </button>
           )}
           {lesson.bedsideScenarios && (
@@ -139,36 +199,38 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
         {mode === 'study' && (
           <div className="foundation-layout">
             <nav className="session-sidebar" aria-label="Lesson sessions">
-              <div style={{ padding: '4px 6px 12px', borderBottom: '1px solid var(--border)', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink)' }}>🩺 Medical Review</span>
-                  <span style={{ fontSize: '11px', fontWeight: 750, color: validatedCount === lesson.sessions.length ? '#059669' : 'var(--muted)' }}>
-                    {validatedCount}/{lesson.sessions.length} Verified
-                  </span>
+              {isFaculty && (
+                <div style={{ padding: '4px 6px 12px', borderBottom: '1px solid var(--border)', marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink)' }}>🩺 Medical Review</span>
+                    <span style={{ fontSize: '11px', fontWeight: 750, color: validatedCount === lesson.sessions.length ? '#059669' : 'var(--muted)' }}>
+                      {validatedCount}/{lesson.sessions.length} Verified
+                    </span>
+                  </div>
+                  <div style={{ height: '4px', width: '100%', background: 'var(--surface-soft)', borderRadius: '2px', overflow: 'hidden', margin: '6px 0 8px' }}>
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${(validatedCount / Math.max(1, lesson.sessions.length)) * 100}%`,
+                        background: '#10b981',
+                        transition: 'width 0.3s ease',
+                      }}
+                    />
+                  </div>
+                  {validatedCount > 0 && (
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => exportValidationsJson(lesson.unitId, lesson.title)}
+                      style={{ fontSize: '11px', padding: 0, textDecoration: 'underline', color: 'var(--accent)', cursor: 'pointer' }}
+                    >
+                      📥 Download Report (.json)
+                    </button>
+                  )}
                 </div>
-                <div style={{ height: '4px', width: '100%', background: 'var(--surface-soft)', borderRadius: '2px', overflow: 'hidden', margin: '6px 0 8px' }}>
-                  <div
-                    style={{
-                      height: '100%',
-                      width: `${(validatedCount / Math.max(1, lesson.sessions.length)) * 100}%`,
-                      background: '#10b981',
-                      transition: 'width 0.3s ease',
-                    }}
-                  />
-                </div>
-                {validatedCount > 0 && (
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => exportValidationsJson(lesson.unitId, lesson.title)}
-                    style={{ fontSize: '11px', padding: 0, textDecoration: 'underline', color: 'var(--accent)', cursor: 'pointer' }}
-                  >
-                    📥 Download Report (.json)
-                  </button>
-                )}
-              </div>
+              )}
               {lesson.sessions.map((s, i) => {
-                const val = readValidation(lesson.unitId, s.id);
+                const val = isFaculty ? readValidation(lesson.unitId, s.id) : null;
                 return (
                   <button
                     key={s.id}
@@ -178,12 +240,12 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                       <span>Session {i + 1}</span>
-                      {val?.isPerfect && (
+                      {isFaculty && val?.isPerfect && (
                         <span style={{ fontSize: '10px', color: '#047857', background: '#d1fae5', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
                           ✓ Perfect
                         </span>
                       )}
-                      {val && !val.isPerfect && (
+                      {isFaculty && val && !val.isPerfect && (
                         <span style={{ fontSize: '10px', color: '#b45309', background: '#fef3c7', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
                           ✎ Notes
                         </span>
@@ -195,7 +257,24 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
               })}
             </nav>
             <section className="learning-pane">
-              <h2>{current.heading}</h2>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                <h2 style={{ margin: '6px 0' }}>{current.heading}</h2>
+                <button
+                  type="button"
+                  className={subtopicCompleted ? 'primary-action learning-control' : 'learning-control'}
+                  onClick={handleToggleCompleted}
+                  style={{
+                    fontSize: '12px',
+                    padding: '6px 12px',
+                    background: subtopicCompleted ? '#059669' : undefined,
+                    borderColor: subtopicCompleted ? '#059669' : undefined,
+                    color: subtopicCompleted ? '#ffffff' : undefined,
+                    fontWeight: 700,
+                  }}
+                >
+                  {subtopicCompleted ? '✓ Subtopic Completed' : '○ Mark Subtopic Completed'}
+                </button>
+              </div>
               <p>
                 <strong>Objective:</strong> {current.objective}
               </p>
@@ -205,53 +284,30 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
               {lesson.unitId === 'ANAT-S01-C01-U01' && <OrientationFigure />}
               {lesson.clinicalPearls && <ClinicalPearlsCard pearls={lesson.clinicalPearls} />}
 
-              {/* Medical Expert Validation Box situated near the subtopic */}
-              <MedicalValidationCard
-                key={`${lesson.unitId}-${current.id}`}
-                unitId={lesson.unitId}
-                unitTitle={lesson.title}
-                sessionId={current.id}
-                sessionHeading={current.heading}
-                onValidationChange={() => setValidationTick((t) => t + 1)}
-              />
+              {/* Medical Expert Validation Box — strictly visible only to Medical Reviewer / Faculty accounts */}
+              {isFaculty && (
+                <MedicalValidationCard
+                  key={`${lesson.unitId}-${current.id}`}
+                  unitId={lesson.unitId}
+                  unitTitle={lesson.title}
+                  sessionId={current.id}
+                  sessionHeading={current.heading}
+                  onValidationChange={() => {
+                    setValidationTick((t) => t + 1);
+                    const nowAllValid = lesson.sessions.every((s) => readValidation(lesson.unitId, s.id)?.isPerfect);
+                    if (nowAllValid) {
+                      void handleMakePermanent(authSession?.user?.name || leadReviewer, authSession?.user?.title || leadTitle);
+                    }
+                  }}
+                />
+              )}
             </section>
           </div>
         )}
 
         {mode === 'spotters' && lesson.spotterSet && (
-          <section className="learning-pane" aria-label="Practical exam spotter stations">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-              <div>
-                <h2>{lesson.spotterSet.diagramTitle}</h2>
-                <p className="muted" style={{ margin: '4px 0 14px' }}>
-                  {lesson.spotterSet.diagramDescription}
-                </p>
-              </div>
-            </div>
-
-            {lesson.spotterSet.diagramType === 'svg-axilla' && (
-              <AxillaSpotterFigure
-                pins={lesson.spotterSet.pins}
-                selectedPinId={selectedPinId}
-                onSelectPin={handleSelectPin}
-              />
-            )}
-
-            <div style={{ marginTop: '24px' }}>
-              <h3 style={{ fontSize: '18px', color: 'var(--ink)' }}>Spotter Stations (Active Recall)</h3>
-              <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 16px' }}>
-                Attempt identification and viva questions before clicking 'Reveal Identification & Viva Points'.
-              </p>
-              {lesson.spotterSet.stations.map((st) => (
-                <div key={st.stationNumber} id={`station-for-${st.pinId}`}>
-                  <SpotterStationCard
-                    station={st}
-                    isSelected={selectedPinId === st.pinId}
-                    onSelect={() => handleSelectPin(st.pinId)}
-                  />
-                </div>
-              ))}
-            </div>
+          <section className="learning-pane" style={{ padding: 0, overflow: 'hidden' }} aria-label="Practical exam spotter stations">
+            <UpperLimbSpotterLab />
           </section>
         )}
 
@@ -303,25 +359,22 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
         {lesson.spotterSet && (
           <section>
             <h2>Practical Spotter Stations (OSPE)</h2>
-            {lesson.spotterSet.stations.map((st) => (
-              <div key={st.stationNumber} style={{ marginBottom: '16px' }}>
+            {upperLimbSpotters.map((st, idx) => (
+              <div key={st.id} style={{ marginBottom: '16px' }}>
                 <h3>
-                  Station {st.stationNumber} (Pin {st.stationNumber})
+                  Spotter {st.id} ({idx + 1}/{upperLimbSpotters.length}): {st.name}
                 </h3>
                 <p>
-                  <strong>Prompt:</strong> {st.prompt}
+                  <strong>Region:</strong> {st.region} ({st.kind})
                 </p>
                 <p>
-                  <strong>Identification:</strong> {st.identification}
+                  <strong>Question:</strong> {st.question}
                 </p>
                 <p>
-                  <strong>Viva Q:</strong> {st.clinicalQuestion}
+                  <strong>Identification & Answer:</strong> {st.answer}
                 </p>
                 <p>
-                  <strong>Viva A:</strong> {st.clinicalAnswer}
-                </p>
-                <p>
-                  <strong>Exam Pearl:</strong> {st.examPearl}
+                  <strong>Exam Tip:</strong> {st.tip}
                 </p>
               </div>
             ))}
@@ -391,15 +444,15 @@ export function FoundationLessonPage({ lesson }: { lesson: FoundationLesson }) {
             <li key={g}>{g}</li>
           ))}
         </ul>
-        {isFullyApproved || permanentSaved ? (
+        {isFullyApproved ? (
           <p style={{ color: '#047857', fontWeight: 700, background: '#d1fae5', padding: '8px 12px', borderRadius: '6px', border: '1px solid #10b981' }}>
-            ✅ Medically reviewed and approved by {leadReviewer} {leadTitle ? `(${leadTitle})` : ''}.
+            ✅ Medically verified by {leadReviewer} {leadTitle ? `(${leadTitle})` : ''}.
           </p>
-        ) : (
+        ) : isFaculty ? (
           <p style={{ color: 'var(--muted)' }}>
             Medical review currently in progress ({validatedCount}/{lesson.sessions.length} sessions verified).
           </p>
-        )}
+        ) : null}
       </section>
     </main>
   );

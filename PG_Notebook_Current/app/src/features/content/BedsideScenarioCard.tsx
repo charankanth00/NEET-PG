@@ -7,7 +7,7 @@ interface BedsideScenarioCardProps {
 }
 
 export function BedsideScenarioCard({ scenario, index }: BedsideScenarioCardProps) {
-  const [showMechanism, setShowMechanism] = useState(true);
+  const [showMechanism, setShowMechanism] = useState(false);
 
   return (
     <article
@@ -21,7 +21,7 @@ export function BedsideScenarioCard({ scenario, index }: BedsideScenarioCardProp
         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
         <span
           style={{
             background: '#0284c7',
@@ -35,7 +35,9 @@ export function BedsideScenarioCard({ scenario, index }: BedsideScenarioCardProp
         >
           🩺 CLINICAL CASE {index + 1}
         </span>
-        <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--ink)' }}>{scenario.title}</h3>
+        <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--ink)' }}>
+          {showMechanism ? scenario.title : `Bedside Case ${index + 1} — Formulate Your Diagnosis`}
+        </h3>
       </div>
 
       {/* Case Vignette */}
@@ -81,21 +83,35 @@ export function BedsideScenarioCard({ scenario, index }: BedsideScenarioCardProp
       <div>
         <button
           type="button"
-          className="learning-control"
+          className={showMechanism ? 'learning-control' : 'primary-action'}
+          aria-expanded={showMechanism}
           style={{
             fontSize: '13px',
-            padding: '8px 14px',
+            padding: '9px 16px',
             borderRadius: '8px',
-            marginBottom: '10px',
-            fontWeight: 600,
+            marginBottom: showMechanism ? '12px' : 0,
+            fontWeight: 700,
           }}
           onClick={() => setShowMechanism(!showMechanism)}
         >
-          {showMechanism ? '▲ Hide Anatomical Mechanism' : '▼ Deep Clinical Anatomical Explanation'}
+          {showMechanism ? '▲ Hide Diagnosis & Explanation' : '▼ Reveal Diagnosis & Anatomical Mechanism'}
         </button>
 
         {showMechanism && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '6px' }}>
+            <div
+              style={{
+                background: '#ecfdf5',
+                border: '1px solid #10b981',
+                borderRadius: '8px',
+                padding: '12px 14px',
+                color: '#065f46',
+                fontSize: '13.5px',
+                fontWeight: 700,
+              }}
+            >
+              ✅ Diagnosis: {scenario.title}
+            </div>
             <div
               style={{
                 background: 'var(--accent-soft)',
