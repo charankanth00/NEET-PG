@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BackButton } from '../components/BackButton';
+import { GuestLockCard } from '../components/GuestLockNotice';
 import { readAuthSession } from '../features/auth/authStorage';
 import {
   buildSubjectBreakdown,
@@ -15,6 +16,8 @@ import { navigate } from '../lib/routes';
 
 type Props = {
   onBack?: () => void;
+  isGuest?: boolean;
+  onOpenLogin?: () => void;
 };
 
 function ScoreTrendChart({ quizzes }: { quizzes: QuizAttemptRecord[] }) {
@@ -105,16 +108,20 @@ function ScoreTrendChart({ quizzes }: { quizzes: QuizAttemptRecord[] }) {
   );
 }
 
-export function ProgressPage({ onBack }: Props) {
-  const studentKey = getActiveStudentKey();
+export function ProgressPage({ onBack, isGuest: isGuestProp, onOpenLogin }: Props) {
   const auth = readAuthSession();
-  const [progress, setProgress] = useState<StudentProgressData>(() => readLocalStudentProgress(studentKey));
+  const isGuest = isGuestProp ?? !auth.user;
+  const studentKey = getActiveStudentKey();
+  const [progress, setProgress] = useState<StudentProgressData>(() =>
+    isGuest ? { studentKey: 'guest', study: [], quizzes: [] } : readLocalStudentProgress(studentKey)
+  );
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'subjects' | 'quizzes'>('subjects');
   const [expandedSubjects, setExpandedSubjects] = useState<Record<string, boolean>>({});
   const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
+    if (isGuest) return;
     let active = true;
     fetchAndSyncProgress(studentKey).then((synced) => {
       if (active) setProgress(synced);
@@ -122,7 +129,7 @@ export function ProgressPage({ onBack }: Props) {
     return () => {
       active = false;
     };
-  }, [studentKey]);
+  }, [studentKey, isGuest]);
 
   const breakdown: SubjectBreakdown[] = useMemo(() => buildSubjectBreakdown(progress), [progress]);
 
@@ -169,6 +176,22 @@ export function ProgressPage({ onBack }: Props) {
   }
 
   const hasAnyData = breakdown.length > 0;
+
+  if (isGuest) {
+    return (
+      <main className="main-content learning-page" id="main">
+        {onBack && <BackButton onBack={onBack} />}
+        <div className="eyebrow">SIGN IN REQUIRED</div>
+        <h1>Your Progress &amp; Quiz Marks</h1>
+        <GuestLockCard
+          title="Progress Tracking Requires Sign In"
+          description="Subject-wise study records, completed subtopics, and saved MCQ quiz mark trends are restricted in Guest Mode. Sign in or create a free Student account to track your progress."
+          onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+          onBack={onBack}
+        />
+      </main>
+    );
+  }
 
   return (
     <main className="main-content learning-page" id="main">

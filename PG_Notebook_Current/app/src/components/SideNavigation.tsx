@@ -5,6 +5,7 @@ import { navigate } from '../lib/routes';
 type Props = {
   page: Page;
   savedCount: number;
+  isGuest?: boolean;
   pinnedOpen: boolean;
   hoverOpen: boolean;
   onOpenPinned: () => void;
@@ -27,6 +28,7 @@ const entries: { id: Page; label: string; icon: string }[] = [
 export function SideNavigation({
   page,
   savedCount,
+  isGuest = false,
   pinnedOpen,
   hoverOpen,
   onOpenPinned,
@@ -146,7 +148,11 @@ export function SideNavigation({
                   <span>
                     {entry.icon} &nbsp;{entry.label}
                   </span>
-                  {entry.id === 'saved' && <span className="nav-count">{savedCount}</span>}
+                  {isGuest && (entry.id === 'mcqs' || entry.id === 'flashcards' || entry.id === 'progress' || entry.id === 'saved') ? (
+                    <span className="nav-lock-badge" aria-label="Sign in required">🔒</span>
+                  ) : (
+                    entry.id === 'saved' && <span className="nav-count">{savedCount}</span>
+                  )}
                 </button>
               ))}
             </nav>

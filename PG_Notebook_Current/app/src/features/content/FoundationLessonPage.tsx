@@ -19,6 +19,7 @@ import {
 import { verifyUnitPermanently, type PublicCatalog } from '../../services/catalogApi';
 import { readLocalStudentProgress, recordSubtopicStudy } from '../progress/progressStorage';
 import type { AuthSession } from '../auth/authStorage';
+import { GuestLockCard } from '../../components/GuestLockNotice';
 
 type Props = {
   lesson: FoundationLesson;
@@ -26,9 +27,13 @@ type Props = {
   authSession?: AuthSession;
   catalog?: PublicCatalog;
   onCatalogRefresh?: () => void;
+  onOpenLogin?: () => void;
+  onRequireAuth?: (feature: string) => void;
 };
 
-export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onCatalogRefresh }: Props) {
+export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onCatalogRefresh, onOpenLogin, onRequireAuth }: Props) {
+  const isAuthenticated = Boolean(authSession?.user);
+  const isGuest = !isAuthenticated;
   const isFaculty = authSession?.user?.role === 'faculty';
   const [position, setPosition] = useState(() => readLearningPosition(lesson.unitId, lesson.sessions.map((s) => s.id)));
   const [message, setMessage] = useState('Reading position is saved in this browser; it does not record mastery.');
@@ -52,6 +57,7 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
   });
 
   useEffect(() => {
+    if (isGuest) return;
     const saved = recordSubtopicStudy({
       subject: 'Anatomy',
       sectionTitle: section?.title || '',
@@ -61,9 +67,13 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
       sessionTitle: current.heading,
     });
     setSubtopicCompleted(saved.completed);
-  }, [lesson.unitId, current.id]);
+  }, [lesson.unitId, current.id, isGuest]);
 
   function handleToggleCompleted() {
+    if (isGuest) {
+      onRequireAuth?.('save study progress');
+      return;
+    }
     const updated = recordSubtopicStudy({
       subject: 'Anatomy',
       sectionTitle: section?.title || '',
@@ -153,11 +163,29 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
         <button className="learning-control" onClick={() => window.print()}>
           Print / Save PDF
         </button>
-        <button className="learning-control" onClick={() => navigate(`/mcqs/${lesson.unitId}`)}>
-          Practice MCQs
+        <button
+          className="learning-control"
+          onClick={() =>
+            isGuest
+              ? onRequireAuth
+                ? onRequireAuth('practice MCQs')
+                : navigate('/login')
+              : navigate(`/mcqs/${lesson.unitId}`)
+          }
+        >
+          {isGuest ? '🔒 Practice MCQs' : 'Practice MCQs'}
         </button>
-        <button className="learning-control" onClick={() => navigate(`/flashcards/${lesson.unitId}`)}>
-          Practice flashcards
+        <button
+          className="learning-control"
+          onClick={() =>
+            isGuest
+              ? onRequireAuth
+                ? onRequireAuth('practice flashcards')
+                : navigate('/login')
+              : navigate(`/flashcards/${lesson.unitId}`)
+          }
+        >
+          {isGuest ? '🔒 Practice flashcards' : 'Practice flashcards'}
         </button>
         {isFaculty && (
           <button className="learning-control" onClick={() => exportValidationsJson(lesson.unitId, lesson.title)} title="Export Doctor's Sign-Off Report">
@@ -183,12 +211,12 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
           </button>
           {lesson.spotterSet && (
             <button aria-pressed={mode === 'spotters'} className={mode === 'spotters' ? 'selected' : ''} onClick={() => update(current.id, 'spotters')}>
-              🎯 Visual Spotters (OSPE) ({upperLimbSpotters.length})
+              {isGuest ? '🔒 ' : '🎯 '}Visual Spotters (OSPE) ({upperLimbSpotters.length})
             </button>
           )}
           {lesson.bedsideScenarios && (
             <button aria-pressed={mode === 'scenarios'} className={mode === 'scenarios' ? 'selected' : ''} onClick={() => update(current.id, 'scenarios')}>
-              🩺 Bedside Scenarios ({lesson.bedsideScenarios.length})
+              {isGuest ? '🔒 ' : '🩺 '}Bedside Scenarios ({lesson.bedsideScenarios.length})
             </button>
           )}
           <button aria-pressed={mode === 'revision'} className={mode === 'revision' ? 'selected' : ''} onClick={() => update(current.id, 'revision')}>
@@ -259,21 +287,23 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
             <section className="learning-pane">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <h2 style={{ margin: '6px 0' }}>{current.heading}</h2>
-                <button
-                  type="button"
-                  className={subtopicCompleted ? 'primary-action learning-control' : 'learning-control'}
-                  onClick={handleToggleCompleted}
-                  style={{
-                    fontSize: '12px',
-                    padding: '6px 12px',
-                    background: subtopicCompleted ? '#059669' : undefined,
-                    borderColor: subtopicCompleted ? '#059669' : undefined,
-                    color: subtopicCompleted ? '#ffffff' : undefined,
-                    fontWeight: 700,
-                  }}
-                >
-                  {subtopicCompleted ? '✓ Subtopic Completed' : '○ Mark Subtopic Completed'}
-                </button>
+                {isAuthenticated && (
+                  <button
+                    type="button"
+                    className={subtopicCompleted ? 'primary-action learning-control' : 'learning-control'}
+                    onClick={handleToggleCompleted}
+                    style={{
+                      fontSize: '12px',
+                      padding: '6px 12px',
+                      background: subtopicCompleted ? '#059669' : undefined,
+                      borderColor: subtopicCompleted ? '#059669' : undefined,
+                      color: subtopicCompleted ? '#ffffff' : undefined,
+                      fontWeight: 700,
+                    }}
+                  >
+                    {subtopicCompleted ? '✓ Subtopic Completed' : '○ Mark Subtopic Completed'}
+                  </button>
+                )}
               </div>
               <p>
                 <strong>Objective:</strong> {current.objective}
@@ -306,21 +336,41 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
         )}
 
         {mode === 'spotters' && lesson.spotterSet && (
-          <section className="learning-pane" style={{ padding: 0, overflow: 'hidden' }} aria-label="Practical exam spotter stations">
-            <UpperLimbSpotterLab />
-          </section>
+          isGuest ? (
+            <section className="learning-pane" aria-label="Visual Spotters locked">
+              <GuestLockCard
+                title="Visual Spotters (OSPE) Require Sign In"
+                description="Interactive OSPE image spotters, pinned anatomical landmarks, and timed spotter questions are restricted in Guest Mode. Sign in or create a free Student account to access Visual Spotters."
+                onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+              />
+            </section>
+          ) : (
+            <section className="learning-pane" style={{ padding: 0, overflow: 'hidden' }} aria-label="Practical exam spotter stations">
+              <UpperLimbSpotterLab />
+            </section>
+          )
         )}
 
         {mode === 'scenarios' && lesson.bedsideScenarios && (
-          <section className="learning-pane" aria-label="Bedside clinical cases">
-            <h2>Bedside Clinical Scenarios & Examination Signs</h2>
-            <p className="muted" style={{ margin: '4px 0 16px' }}>
-              Case-based problem solving linking living anatomy, surgical exposures, and physical examination findings.
-            </p>
-            {lesson.bedsideScenarios.map((sc, idx) => (
-              <BedsideScenarioCard key={sc.id} scenario={sc} index={idx} />
-            ))}
-          </section>
+          isGuest ? (
+            <section className="learning-pane" aria-label="Bedside clinical scenarios locked">
+              <GuestLockCard
+                title="Bedside Scenarios Require Sign In"
+                description="Clinical vignettes, examination sign challenges, and differential mechanism reveals are restricted in Guest Mode. Sign in or create a free Student account to access Bedside Scenarios."
+                onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+              />
+            </section>
+          ) : (
+            <section className="learning-pane" aria-label="Bedside clinical cases">
+              <h2>Bedside Clinical Scenarios & Examination Signs</h2>
+              <p className="muted" style={{ margin: '4px 0 16px' }}>
+                Case-based problem solving linking living anatomy, surgical exposures, and physical examination findings.
+              </p>
+              {lesson.bedsideScenarios.map((sc, idx) => (
+                <BedsideScenarioCard key={sc.id} scenario={sc} index={idx} />
+              ))}
+            </section>
+          )
         )}
 
         {mode === 'revision' && (
@@ -356,7 +406,7 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
           </section>
         ))}
 
-        {lesson.spotterSet && (
+        {isAuthenticated && lesson.spotterSet && (
           <section>
             <h2>Practical Spotter Stations (OSPE)</h2>
             {upperLimbSpotters.map((st, idx) => (
@@ -381,7 +431,7 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
           </section>
         )}
 
-        {lesson.bedsideScenarios && (
+        {isAuthenticated && lesson.bedsideScenarios && (
           <section>
             <h2>Bedside Clinical Scenarios</h2>
             {lesson.bedsideScenarios.map((sc, i) => (

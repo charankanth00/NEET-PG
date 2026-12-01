@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SideNavigation } from './components/SideNavigation';
+import { GuestAuthModal } from './components/GuestLockNotice';
 import { ContentLibraryPage } from './pages/ContentLibraryPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AnatomyPage } from './pages/AnatomyPage';
@@ -31,6 +32,10 @@ export default function App() {
   const [menuPinnedOpen, setMenuPinnedOpen] = useState(false);
   const [menuHoverOpen, setMenuHoverOpen] = useState(false);
   const [authSession, setAuthSession] = useState<AuthSession>(readAuthSession);
+  const [guestAuthPrompt, setGuestAuthPrompt] = useState<string | null>(null);
+  const isGuest = !authSession.user;
+  const visibleBookmarks = isGuest ? [] : bookmarks;
+  const visibleRecent = isGuest ? [] : recent;
   useEffect(() => {
     const onRoute = () => {
       const nextHash = currentHash();
@@ -54,15 +59,19 @@ export default function App() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
   }, [dark]);
-  // Track topic changes from direct links as well as Previous/Next buttons.
+  // Track topic changes from direct links as well as Previous/Next buttons (signed-in accounts only).
   useEffect(() => {
-    if (!route.unitId || !validUnitIds.has(route.unitId)) return;
+    if (isGuest || !route.unitId || !validUnitIds.has(route.unitId)) return;
     setRecent(previous => [route.unitId!, ...previous.filter(id => id !== route.unitId)].slice(0, 12));
-  }, [route.unitId]);
+  }, [route.unitId, isGuest]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [route.page, route.page === 'learning' ? route.unitId : null]);
   function toggleBookmark(id: string) {
+    if (isGuest) {
+      setGuestAuthPrompt('save and bookmark lessons');
+      return;
+    }
     setBookmarks(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
   }
   function openUnit(id: string) {
@@ -123,7 +132,8 @@ export default function App() {
     <div className="workspace">
       <SideNavigation
         page={route.page}
-        savedCount={bookmarks.length}
+        savedCount={visibleBookmarks.length}
+        isGuest={isGuest}
         pinnedOpen={menuPinnedOpen}
         hoverOpen={menuHoverOpen}
         onOpenPinned={() => setMenuPinnedOpen(true)}
@@ -131,14 +141,24 @@ export default function App() {
         onCollapse={collapseMenu}
       />
       {route.page === 'library' && <ContentLibraryPage onBack={goBack} catalog={catalog} authSession={authSession} />}
-      {route.page === 'dashboard' && <DashboardPage savedCount={bookmarks.length} recentCount={recent.length} />}
-      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${route.page}:${route.unitId ?? 'general'}`} kind={route.page} unitId={route.unitId} onBack={goBack} />}
-      {route.page === 'learning' && <LearningPage key={route.unitId ?? 'none'} unitId={route.unitId} onBack={goBack} authSession={authSession} catalog={catalog} onCatalogRefresh={retry} />}
-      {route.page === 'anatomy' && <AnatomyPage catalog={catalog} source={source} loading={loading} error={error} retry={retry} unitId={route.unitId} bookmarks={bookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} />}
-      {route.page === 'progress' && <ProgressPage onBack={goBack} />}
-      {route.page === 'saved' && <SavedPage bookmarks={bookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} />}
-      {route.page === 'recent' && <RecentPage recent={recent} bookmarks={bookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} />}
+      {route.page === 'dashboard' && <DashboardPage savedCount={visibleBookmarks.length} recentCount={visibleRecent.length} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${route.page}:${route.unitId ?? 'general'}`} kind={route.page} unitId={route.unitId} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'learning' && <LearningPage key={route.unitId ?? 'none'} unitId={route.unitId} onBack={goBack} authSession={authSession} catalog={catalog} onCatalogRefresh={retry} onOpenLogin={handleOpenLogin} onRequireAuth={setGuestAuthPrompt} />}
+      {route.page === 'anatomy' && <AnatomyPage catalog={catalog} source={source} loading={loading} error={error} retry={retry} unitId={route.unitId} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} />}
+      {route.page === 'progress' && <ProgressPage onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'saved' && <SavedPage bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'recent' && <RecentPage recent={visibleRecent} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} catalog={catalog} />}
       {route.page === 'settings' && <SettingsPage dark={dark} toggleTheme={() => setDark(value => !value)} onBack={goBack} authSession={authSession} onOpenLogin={handleOpenLogin} onSignOut={handleSignOut} onSessionUpdated={setAuthSession} />}
-    </div><footer className="site-footer"><span>PG Notebook · Phase 3 Anatomy drafts · Medical lessons are not yet published.</span><button type="button" className="back-to-top-button no-print" onClick={scrollToTop} aria-label="Back to top of page">↑ Back to top</button></footer>
+    </div>
+    <GuestAuthModal
+      open={Boolean(guestAuthPrompt)}
+      featureName={guestAuthPrompt ?? ''}
+      onSignIn={() => {
+        setGuestAuthPrompt(null);
+        handleOpenLogin();
+      }}
+      onClose={() => setGuestAuthPrompt(null)}
+    />
+    <footer className="site-footer"><span>PG Notebook · Phase 3 Anatomy drafts · Medical lessons are not yet published.</span><button type="button" className="back-to-top-button no-print" onClick={scrollToTop} aria-label="Back to top of page">↑ Back to top</button></footer>
   </div>;
 }

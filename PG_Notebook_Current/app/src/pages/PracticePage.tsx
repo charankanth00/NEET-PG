@@ -7,6 +7,7 @@ import { foundationById } from '../features/content/contentLibrary';
 import { getLessonPrototype } from '../features/learning/prototypeLessons';
 import { NEET_PG_SUBJECTS, ANATOMY_GROUPS, HIGH_YIELD_SUBJECT_MODULES } from '../features/practice/medicalCurriculum';
 import { BackButton } from '../components/BackButton';
+import { GuestLockCard } from '../components/GuestLockNotice';
 import { upsertQuizAttempt } from '../features/progress/progressStorage';
 
 type BankStats = { total: number; clinical: number; theoretical: number };
@@ -20,7 +21,19 @@ function isModuleInCurriculum(subj: string, mod: string): boolean {
   return list ? list.some(item => item.toLowerCase() === mod.trim().toLowerCase()) : false;
 }
 
-export function PracticePage({ kind, unitId, onBack }: { kind: Kind; unitId: string | null; onBack?: () => void }) {
+export function PracticePage({
+  kind,
+  unitId,
+  onBack,
+  isGuest = false,
+  onOpenLogin,
+}: {
+  kind: Kind;
+  unitId: string | null;
+  onBack?: () => void;
+  isGuest?: boolean;
+  onOpenLogin?: () => void;
+}) {
   const mcqs = kind === 'mcqs';
   const unit = unitId ? unitsById.get(unitId) : undefined;
   const lesson = unitId ? getLessonPrototype(unitId) : undefined;
@@ -50,15 +63,17 @@ export function PracticePage({ kind, unitId, onBack }: { kind: Kind; unitId: str
   const controller = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    if (isGuest) return;
     const request = new AbortController();
     apiJson('/api/practice/status', { signal: request.signal })
       .then(result => setStatus(result.configured ? 'Gemini is configured. Ready to generate.' : 'Gemini needs a backend API key before new AI generation is available.'))
       .catch(e => { if (!request.signal.aborted) setStatus(e.message); });
     return () => { request.abort(); controller.current?.abort(); };
-  }, []);
+  }, [isGuest]);
 
   // Check saved topic question bank stats whenever topic changes
   useEffect(() => {
+    if (isGuest) return;
     let active = true;
     apiJson(`/api/practice/bank?kind=${kind}&subject=${encodeURIComponent(subject)}&module=${encodeURIComponent(module)}`)
       .then((stats: BankStats) => {
@@ -70,7 +85,7 @@ export function PracticePage({ kind, unitId, onBack }: { kind: Kind; unitId: str
       })
       .catch(() => { if (active) setBankStats(null); });
     return () => { active = false; };
-  }, [kind, subject, module]);
+  }, [kind, subject, module, isGuest]);
 
   function handleCountChange(n: number) {
     const val = Math.max(1, Math.min(30, n));
@@ -177,6 +192,26 @@ export function PracticePage({ kind, unitId, onBack }: { kind: Kind; unitId: str
   }
 
   const total = Object.values(mix).reduce((a, b) => a + b, 0);
+
+  if (isGuest) {
+    return (
+      <main className="main-content practice-page" id="main">
+        {onBack && <BackButton onBack={onBack} />}
+        <div className="eyebrow">SIGN IN REQUIRED</div>
+        <h1>{mcqs ? 'MCQs' : 'Flashcards'}</h1>
+        <GuestLockCard
+          title={mcqs ? 'MCQ Practice Requires Sign In' : 'Flashcards Require Sign In'}
+          description={
+            mcqs
+              ? 'Topic MCQ question banks, clinical vignettes, and score tracking are restricted in Guest Mode. Sign in or create a free Student account to practice MCQs.'
+              : 'Interactive active-recall flip flashcards and wishlists are restricted in Guest Mode. Sign in or create a free Student account to unlock flashcards.'
+          }
+          onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+          onBack={onBack}
+        />
+      </main>
+    );
+  }
 
   return <main className="main-content practice-page" id="main">
     {unit ? <button className="text-button" onClick={() => navigate(`/${hasLesson ? 'study' : 'anatomy'}/${encodeURIComponent(unit.id)}`)}>{hasLesson ? 'Back to lesson' : 'Back to topic'}</button> : (onBack && <BackButton onBack={onBack} />)}

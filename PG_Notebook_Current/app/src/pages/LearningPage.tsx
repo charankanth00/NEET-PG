@@ -13,6 +13,7 @@ import { recordSubtopicStudy } from '../features/progress/progressStorage';
 import { getUnitVerification, saveVerifiedUnitRecord } from '../features/review/medicalValidationStorage';
 import { verifyUnitPermanently, type PublicCatalog } from '../services/catalogApi';
 import type { AuthSession } from '../features/auth/authStorage';
+import { GuestLockCard } from '../components/GuestLockNotice';
 
 type LearningProps = {
   unitId: string | null;
@@ -20,9 +21,11 @@ type LearningProps = {
   authSession?: AuthSession;
   catalog?: PublicCatalog;
   onCatalogRefresh?: () => void;
+  onOpenLogin?: () => void;
+  onRequireAuth?: (feature: string) => void;
 };
 
-export function LearningPage({ unitId, onBack, authSession, catalog: liveCatalog, onCatalogRefresh }: LearningProps) {
+export function LearningPage({ unitId, onBack, authSession, catalog: liveCatalog, onCatalogRefresh, onOpenLogin, onRequireAuth }: LearningProps) {
   const lesson = unitId ? foundationById.get(unitId) : undefined;
   return lesson ? (
     <FoundationLessonPage
@@ -32,6 +35,8 @@ export function LearningPage({ unitId, onBack, authSession, catalog: liveCatalog
       authSession={authSession}
       catalog={liveCatalog}
       onCatalogRefresh={onCatalogRefresh}
+      onOpenLogin={onOpenLogin}
+      onRequireAuth={onRequireAuth}
     />
   ) : (
     <PilotLearningPage
@@ -41,13 +46,16 @@ export function LearningPage({ unitId, onBack, authSession, catalog: liveCatalog
       authSession={authSession}
       catalog={liveCatalog}
       onCatalogRefresh={onCatalogRefresh}
+      onOpenLogin={onOpenLogin}
+      onRequireAuth={onRequireAuth}
     />
   );
 }
 
-function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, onCatalogRefresh }: LearningProps) {
+function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, onCatalogRefresh, onOpenLogin, onRequireAuth }: LearningProps) {
   const unit = (unitId ? liveCatalog?.units.find(u => u.id === unitId) : undefined) ?? (unitId ? unitsById.get(unitId) : undefined);
   const prototype = unitId ? getLessonPrototype(unitId) : undefined;
+  const isGuest = !authSession?.user;
   const isFaculty = authSession?.user?.role === 'faculty';
   const [verifyTick, setVerifyTick] = useState(0);
   const [verifying, setVerifying] = useState(false);
@@ -60,7 +68,7 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
   const currentPrototypeSession = prototype?.sessions[Math.min(sessionIndex, prototype.sessions.length - 1)];
 
   useEffect(() => {
-    if (!unit) return;
+    if (isGuest || !unit) return;
     const { section } = locationFor(unit);
     recordSubtopicStudy({
       subject: 'Anatomy',
@@ -70,7 +78,7 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
       sessionId: currentPrototypeSession?.id || 'overview',
       sessionTitle: currentPrototypeSession?.heading || unit.title,
     });
-  }, [unit?.id, currentPrototypeSession?.id]);
+  }, [unit?.id, currentPrototypeSession?.id, isGuest]);
   function updatePosition(next: LearningPosition) {
     setPosition(next);
     const saved = unitId ? saveLearningPosition(unitId, next) : false;
@@ -139,8 +147,8 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
     <section className="lesson-practice" aria-label="Practice this topic">
       <div><h2>Practice {unit.title}</h2><p>Generate or practice topic-bank MCQs and flip flashcards tailored to this topic.</p></div>
       <div className="practice-actions">
-        <button className="primary-action learning-control" onClick={() => navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>Practice MCQs →</button>
-        <button className="secondary-action learning-control" onClick={() => navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>Practice Flashcards →</button>
+        <button className="primary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice MCQs') : navigate('/login')) : navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice MCQs' : 'Practice MCQs →'}</button>
+        <button className="secondary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice flashcards') : navigate('/login')) : navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice Flashcards' : 'Practice Flashcards →'}</button>
       </div>
     </section>
     <nav className="unit-sequence" aria-label="Next and previous topics" style={{ marginTop: 24 }}>
@@ -167,8 +175,8 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
     <section className="lesson-practice" aria-label="Practice this lesson">
       <div><h2>Practice this topic</h2><p>Open MCQs or flashcards for {prototype.label}. You can adjust the topic, difficulty and count before generating.</p></div>
       <div className="practice-actions">
-        <button className="learning-control" onClick={() => navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>Practice MCQs</button>
-        <button className="learning-control" onClick={() => navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>Practice flashcards</button>
+        <button className="learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice MCQs') : navigate('/login')) : navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice MCQs' : 'Practice MCQs'}</button>
+        <button className="learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice flashcards') : navigate('/login')) : navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice flashcards' : 'Practice flashcards'}</button>
       </div>
     </section>
     {isFaculty && <QuickReview unitId={unit.id} title={prototype.label} sessionId={session.id} sessionTitle={session.heading} mode={mode}/>}
@@ -180,13 +188,23 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
         <nav className="learning-tabs" aria-label="Learning modes">
           <button aria-pressed={mode==='study'} className={mode==='study'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'study' })}>Detailed Study</button>
           <button aria-pressed={mode==='revision'} className={mode==='revision'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'revision' })}>Quick Revision</button>
-          <button aria-pressed={mode==='lab'} className={mode==='lab'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'lab' })}>Medical Lab</button>
+          <button aria-pressed={mode==='lab'} className={mode==='lab'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'lab' })}>{isGuest ? '🔒 Medical Lab' : 'Medical Lab'}</button>
         </nav>
-        {mode !== 'lab' && <div className="workspace-view-controls"><button className="learning-control" aria-pressed={showLab} onClick={() => setShowLab(value => !value)}>{showLab ? 'Hide Medical Lab' : 'Show Medical Lab alongside notes'}</button></div>}
-        <div className={`integrated-panes ${mode !== 'lab' && showLab ? 'with-lab' : ''}`}>
+        {!isGuest && mode !== 'lab' && <div className="workspace-view-controls"><button className="learning-control" aria-pressed={showLab} onClick={() => setShowLab(value => !value)}>{showLab ? 'Hide Medical Lab' : 'Show Medical Lab alongside notes'}</button></div>}
+        <div className={`integrated-panes ${!isGuest && mode !== 'lab' && showLab ? 'with-lab' : ''}`}>
           {mode === 'study' && <StudyPane session={session} unitId={unit.id} unitTitle={prototype.label} />}
           {mode === 'revision' && <RevisionPane session={session} />}
-          {(mode === 'lab' || showLab) && <SynchronizedLab prototype={prototype} readingSession={session} manualSessionId={manualLabSessionId} setManualSessionId={setManualLabSessionId} />}
+          {mode === 'lab' && isGuest ? (
+            <section className="learning-pane">
+              <GuestLockCard
+                title="Interactive Medical Lab Requires Sign In"
+                description="Interactive schematics, histology spotters, and lab challenges are restricted in Guest Mode. Sign in or create a free Student account to unlock Medical Lab."
+                onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+              />
+            </section>
+          ) : (
+            !isGuest && (mode === 'lab' || showLab) && <SynchronizedLab prototype={prototype} readingSession={session} manualSessionId={manualLabSessionId} setManualSessionId={setManualLabSessionId} />
+          )}
         </div>
         <nav className="learning-step-controls" aria-label="Session navigation">
           <button disabled={sessionIndex===0} onClick={()=>selectSession(sessionIndex-1)}>Previous session</button>
