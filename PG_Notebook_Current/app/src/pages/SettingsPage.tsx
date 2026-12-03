@@ -296,14 +296,39 @@ export function SettingsPage({
         </div>
       )}
 
-      <section className="settings-card">
-        <h2 style={{ marginTop: 0, fontSize: '18px' }}>Appearance &amp; Privacy</h2>
-        <div className="notice" style={{ margin: '12px 0 16px' }}>
+      <section className="settings-card" aria-labelledby="appearance-heading">
+        <div className="settings-card-header" style={{ marginBottom: '12px' }}>
+          <div>
+            <h2 id="appearance-heading" style={{ margin: 0, fontSize: '18px' }}>Appearance, Theme &amp; Privacy</h2>
+            <p className="muted small" style={{ margin: '4px 0 0' }}>
+              Switch between Light Mode and Dark Mode across the workspace
+            </p>
+          </div>
+          <span className="settings-role-badge student">
+            {dark ? '☾ Dark Mode Active' : '☀ Light Mode Active'}
+          </span>
+        </div>
+        <div className="settings-actions-row" style={{ marginBottom: '16px' }}>
+          <button
+            type="button"
+            className={!dark ? 'primary-action learning-control' : 'secondary-action learning-control'}
+            onClick={() => { if (dark) toggleTheme(); }}
+            aria-pressed={!dark}
+          >
+            ☀ Light Mode
+          </button>
+          <button
+            type="button"
+            className={dark ? 'primary-action learning-control' : 'secondary-action learning-control'}
+            onClick={() => { if (!dark) toggleTheme(); }}
+            aria-pressed={dark}
+          >
+            ☾ Dark Mode
+          </button>
+        </div>
+        <div className="notice" style={{ margin: 0 }}>
           <strong>Privacy:</strong> When you generate practice, the subject, topic and generation settings are sent to Google Gemini.
         </div>
-        <button type="button" className="secondary-action learning-control" onClick={toggleTheme}>
-          Use {dark ? 'light' : 'dark'} theme
-        </button>
       </section>
     </main>
   );

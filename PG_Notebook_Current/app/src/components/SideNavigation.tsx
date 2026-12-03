@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import type { Page } from '../lib/routes';
 import { navigate } from '../lib/routes';
 
@@ -6,10 +6,8 @@ type Props = {
   page: Page;
   savedCount: number;
   isGuest?: boolean;
-  pinnedOpen: boolean;
-  hoverOpen: boolean;
-  onOpenPinned: () => void;
-  onHoverChange: (open: boolean) => void;
+  isOpen: boolean;
+  onOpen: () => void;
   onCollapse: () => void;
 };
 
@@ -29,86 +27,42 @@ export function SideNavigation({
   page,
   savedCount,
   isGuest = false,
-  pinnedOpen,
-  hoverOpen,
-  onOpenPinned,
-  onHoverChange,
+  isOpen,
+  onOpen,
   onCollapse,
 }: Props) {
-  const isOpen = pinnedOpen || hoverOpen;
-  const leaveTimer = useRef<number | null>(null);
-  const suppressHoverUntil = useRef<number>(0);
-
-  function clearTimer() {
-    if (leaveTimer.current !== null) {
-      window.clearTimeout(leaveTimer.current);
-      leaveTimer.current = null;
-    }
-  }
-
-  function handleMouseEnter() {
-    clearTimer();
-    if (Date.now() < suppressHoverUntil.current) return;
-    if (!pinnedOpen) {
-      onHoverChange(true);
-    }
-  }
-
-  function handleMouseLeave() {
-    clearTimer();
-    if (!pinnedOpen && hoverOpen) {
-      leaveTimer.current = window.setTimeout(() => {
-        onHoverChange(false);
-      }, 180);
-    }
-  }
-
-  function handleCollapseClick() {
-    clearTimer();
-    // Brief cooldown so collapsing while cursor is over the button doesn't immediately re-open on hover.
-    suppressHoverUntil.current = Date.now() + 450;
-    onCollapse();
-  }
-
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleCollapseClick();
+      if (e.key === 'Escape') onCollapse();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      clearTimer();
     };
-  }, [isOpen]);
+  }, [isOpen, onCollapse]);
 
   return (
-    <div
-      className="floating-nav-shell no-print"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
+    <div className="floating-nav-shell no-print">
       {!isOpen ? (
         <button
           type="button"
           className="floating-menu-trigger"
-          onClick={onOpenPinned}
+          onClick={onOpen}
           aria-label="Open navigation menu"
           aria-expanded={false}
           aria-controls="site-navigation"
-          title="Hover or click to open menu"
+          title="Click to open menu"
         >
           <span aria-hidden="true">☰</span>
         </button>
       ) : (
         <>
-          {pinnedOpen && (
-            <div
-              className="floating-nav-backdrop"
-              onClick={handleCollapseClick}
-              aria-hidden="true"
-            />
-          )}
+          <div
+            className="floating-nav-backdrop"
+            onClick={onCollapse}
+            aria-hidden="true"
+          />
           <aside
             className="sidebar floating-sidebar"
             id="site-navigation"
@@ -122,11 +76,11 @@ export function SideNavigation({
               <button
                 type="button"
                 className="sidebar-collapse-btn"
-                onClick={handleCollapseClick}
+                onClick={onCollapse}
                 aria-label="Collapse menu bar"
                 title="Collapse menu for full-screen study"
               >
-                « Collapse
+                Collapse »
               </button>
             </div>
             <nav aria-label="Main pages">
@@ -135,14 +89,16 @@ export function SideNavigation({
                   key={entry.id}
                   type="button"
                   className={`nav-button ${
-                    page === entry.id || (page === 'learning' && entry.id === 'anatomy')
+                    page === entry.id ||
+                    (page === 'year' && entry.id === 'dashboard') ||
+                    (page === 'learning' && entry.id === 'anatomy')
                       ? 'selected'
                       : ''
                   }`}
                   aria-current={page === entry.id ? 'page' : undefined}
                   onClick={() => {
                     navigate(entry.id === 'dashboard' ? '/' : `/${entry.id}`);
-                    handleCollapseClick();
+                    onCollapse();
                   }}
                 >
                   <span>

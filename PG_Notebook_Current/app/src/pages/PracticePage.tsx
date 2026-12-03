@@ -25,12 +25,14 @@ function isModuleInCurriculum(subj: string, mod: string): boolean {
 export function PracticePage({
   kind,
   unitId,
+  initialSubject,
   onBack,
   isGuest = false,
   onOpenLogin,
 }: {
   kind: Kind;
   unitId: string | null;
+  initialSubject?: string | null;
   onBack?: () => void;
   isGuest?: boolean;
   onOpenLogin?: () => void;
@@ -39,11 +41,13 @@ export function PracticePage({
   const unit = unitId ? unitsById.get(unitId) : undefined;
   const lesson = unitId ? getLessonPrototype(unitId) : undefined;
   const hasLesson = Boolean(lesson || (unitId && foundationById.has(unitId)));
+  const startingSubject = initialSubject?.trim() || 'Anatomy';
+  const isListedSubject = (NEET_PG_SUBJECTS as readonly string[]).includes(startingSubject);
   const initialModule = lesson?.label ?? unit?.title ?? '';
-  const [subject, setSubject] = useState('Anatomy');
+  const [subject, setSubject] = useState(startingSubject);
   const [module, setModule] = useState(initialModule);
-  const [customSubject, setCustomSubject] = useState(false);
-  const [customModule, setCustomModule] = useState(() => !isModuleInCurriculum('Anatomy', initialModule));
+  const [customSubject, setCustomSubject] = useState(!isListedSubject);
+  const [customModule, setCustomModule] = useState(() => !isModuleInCurriculum(startingSubject, initialModule));
   const [difficulty, setDifficulty] = useState('moderate');
   const [count, setCount] = useState(10);
   const [mix, setMix] = useState<Mix>(() => automaticMix(10));

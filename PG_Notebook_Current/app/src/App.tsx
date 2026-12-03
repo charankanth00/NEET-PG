@@ -3,7 +3,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { SideNavigation } from './components/SideNavigation';
 import { GuestAuthModal } from './components/GuestLockNotice';
 import { ContentLibraryPage } from './pages/ContentLibraryPage';
-import { DashboardPage } from './pages/DashboardPage';
+import { DashboardPage, YearWorkspacePage } from './pages/DashboardPage';
 import { AnatomyPage } from './pages/AnatomyPage';
 import { SavedPage } from './pages/SavedPage';
 import { RecentPage } from './pages/RecentPage';
@@ -37,9 +37,9 @@ export default function App() {
   const [historyStack, setHistoryStack] = useState<string[]>(() => [currentHash()]);
   const { catalog, source, loading, error, retry } = useCatalog();
   const [dark, setDark] = useState(readTheme);
-  const [menuPinnedOpen, setMenuPinnedOpen] = useState(false);
-  const [menuHoverOpen, setMenuHoverOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [authSession, setAuthSession] = useState<AuthSession>(readAuthSession);
+  const [allowGuestLogin, setAllowGuestLogin] = useState(false);
   const [guestAuthPrompt, setGuestAuthPrompt] = useState<string | null>(null);
   const isGuest = !authSession.user;
   const activeUserKey = authSession.user ? getActiveStudentKey(authSession) : null;
@@ -54,20 +54,36 @@ export default function App() {
   useEffect(() => {
     const onRoute = () => {
       const nextHash = currentHash();
-      setRoute(readRoute());
-      setHistoryStack(previous => {
-        if (previous.length >= 2 && previous[previous.length - 2] === nextHash) {
-          return previous.slice(0, -1);
-        }
-        if (previous[previous.length - 1] === nextHash) {
-          return previous;
-        }
-        return [...previous.slice(-29), nextHash];
-      });
+      const nextRoute = readRoute();
+      const currentSession = readAuthSession();
+      if (
+        nextRoute.page === 'login' &&
+        (currentSession.user || (currentSession.isGuest && !allowGuestLogin))
+      ) {
+        window.history.replaceState(null, '', '#/');
+        setRoute({ page: 'dashboard', unitId: null });
+        setHistoryStack(['#/']);
+        return;
+      }
+      if (nextRoute.page !== 'login' && allowGuestLogin) {
+        setAllowGuestLogin(false);
+      }
+      setRoute(nextRoute);
+      if (nextHash !== '#/login') {
+        setHistoryStack(previous => {
+          if (previous.length >= 2 && previous[previous.length - 2] === nextHash) {
+            return previous.slice(0, -1);
+          }
+          if (previous[previous.length - 1] === nextHash) {
+            return previous;
+          }
+          return [...previous.slice(-29), nextHash];
+        });
+      }
     };
     window.addEventListener('hashchange', onRoute);
     return () => window.removeEventListener('hashchange', onRoute);
-  }, []);
+  }, [allowGuestLogin]);
 
   // Keep auth session synchronized across multiple open tabs on the same browser.
   useEffect(() => {
@@ -149,11 +165,11 @@ export default function App() {
   function openUnit(id: string) {
     navigate(`/study/${encodeURIComponent(id)}`);
   }
-  const canGoBack = historyStack.length > 1 || route.page !== 'dashboard';
   function goBack() {
-    if (historyStack.length > 1) {
+    if (route.page === 'dashboard') return;
+    if (historyStack.length > 1 && historyStack[historyStack.length - 2] !== '#/login') {
       window.history.back();
-    } else if (route.page !== 'dashboard') {
+    } else {
       navigate('/');
     }
   }
@@ -161,21 +177,32 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function handleAuthenticated(nextSession: AuthSession) {
+    setAllowGuestLogin(false);
     setAuthSession(nextSession);
     if (route.page === 'login') {
-      navigate('/');
+      window.history.replaceState(null, '', '#/');
+      setRoute({ page: 'dashboard', unitId: null });
+      setHistoryStack(['#/']);
     }
   }
   async function handleSignOut() {
+    setAllowGuestLogin(false);
     const next = await signOutAuth();
     setAuthSession(next);
-    navigate('/login');
+    window.history.replaceState(null, '', '#/login');
+    setRoute({ page: 'login', unitId: null });
+    setHistoryStack(['#/login']);
   }
   function handleOpenLogin() {
+    setAllowGuestLogin(true);
     navigate('/login');
   }
 
-  if (route.page === 'login' || (route.page === 'dashboard' && !authSession.hasEntered)) {
+  const showLoginScreen =
+    !authSession.hasEntered ||
+    (route.page === 'login' && !authSession.user && allowGuestLogin);
+
+  if (showLoginScreen) {
     return (
       <LoginPage
         onAuthenticated={handleAuthenticated}
@@ -186,35 +213,28 @@ export default function App() {
   }
 
   function collapseMenu() {
-    setMenuPinnedOpen(false);
-    setMenuHoverOpen(false);
+    setMenuOpen(false);
   }
 
   return <div className="app-shell">
     <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); const main = document.getElementById('main'); main?.setAttribute('tabindex', '-1'); main?.focus(); main?.scrollIntoView(); }}>Skip to main content</a>
     <SiteHeader
-      dark={dark}
-      toggleTheme={() => setDark(value => !value)}
-      canGoBack={canGoBack}
-      onBack={goBack}
       authSession={authSession}
       onOpenLogin={handleOpenLogin}
-      onSignOut={handleSignOut}
     />
     <div className="workspace">
       <SideNavigation
         page={route.page}
         savedCount={visibleBookmarks.length}
         isGuest={isGuest}
-        pinnedOpen={menuPinnedOpen}
-        hoverOpen={menuHoverOpen}
-        onOpenPinned={() => setMenuPinnedOpen(true)}
-        onHoverChange={setMenuHoverOpen}
+        isOpen={menuOpen}
+        onOpen={() => setMenuOpen(true)}
         onCollapse={collapseMenu}
       />
       {route.page === 'library' && <ContentLibraryPage key={activeUserKey ?? 'guest'} onBack={goBack} catalog={catalog} authSession={authSession} />}
       {route.page === 'dashboard' && <DashboardPage key={activeUserKey ?? 'guest'} savedCount={visibleBookmarks.length} recentCount={visibleRecent.length} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
-      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${activeUserKey ?? 'guest'}:${route.page}:${route.unitId ?? 'general'}`} kind={route.page} unitId={route.unitId} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
+      {route.page === 'year' && <YearWorkspacePage key={`${activeUserKey ?? 'guest'}:${route.yearId ?? '1'}`} yearId={route.yearId} savedCount={visibleBookmarks.length} recentCount={visibleRecent.length} isGuest={isGuest} onOpenLogin={handleOpenLogin} onRequireAuth={setGuestAuthPrompt} onBack={goBack} />}
+      {(route.page === 'mcqs' || route.page === 'flashcards') && <PracticePage key={`${activeUserKey ?? 'guest'}:${route.page}:${route.unitId ?? route.subject ?? 'general'}`} kind={route.page} unitId={route.unitId} initialSubject={route.subject} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}
       {route.page === 'learning' && <LearningPage key={`${activeUserKey ?? 'guest'}:${route.unitId ?? 'none'}`} unitId={route.unitId} onBack={goBack} authSession={authSession} catalog={catalog} onCatalogRefresh={retry} onOpenLogin={handleOpenLogin} onRequireAuth={setGuestAuthPrompt} />}
       {route.page === 'anatomy' && <AnatomyPage key={activeUserKey ?? 'guest'} catalog={catalog} source={source} loading={loading} error={error} retry={retry} unitId={route.unitId} bookmarks={visibleBookmarks} toggle={toggleBookmark} open={openUnit} onBack={goBack} />}
       {route.page === 'progress' && <ProgressPage key={activeUserKey ?? 'guest'} onBack={goBack} isGuest={isGuest} onOpenLogin={handleOpenLogin} />}

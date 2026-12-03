@@ -1,9 +1,27 @@
-export type Page = 'library' | 'dashboard' | 'anatomy' | 'learning' | 'saved' | 'recent' | 'settings' | 'mcqs' | 'flashcards' | 'login' | 'progress';
-export type Route = { page: Page; unitId: string | null };
+export type Page =
+  | 'library'
+  | 'dashboard'
+  | 'year'
+  | 'anatomy'
+  | 'learning'
+  | 'saved'
+  | 'recent'
+  | 'settings'
+  | 'mcqs'
+  | 'flashcards'
+  | 'login'
+  | 'progress';
+
+export type Route = { page: Page; unitId: string | null; yearId?: string | null; subject?: string | null };
+
 export function readRoute(): Route {
   const hash = window.location.hash.slice(1);
   if (hash === '/login') return { page: 'login', unitId: null };
   if (hash === '/progress') return { page: 'progress', unitId: null };
+  if (hash.startsWith('/year/')) {
+    const yearId = decodeURIComponent(hash.slice('/year/'.length));
+    return { page: 'year', unitId: null, yearId };
+  }
   if (hash.startsWith('/study/')) {
     try { return { page: 'learning', unitId: decodeURIComponent(hash.slice('/study/'.length)) }; }
     catch { return { page: 'learning', unitId: null }; }
@@ -13,6 +31,17 @@ export function readRoute(): Route {
     catch { return { page: 'anatomy', unitId: null }; }
   }
   for (const page of ['mcqs', 'flashcards'] as const) {
+    if (hash.startsWith(`/${page}/subject/`)) {
+      try {
+        return {
+          page,
+          unitId: null,
+          subject: decodeURIComponent(hash.slice(`/${page}/subject/`.length)),
+        };
+      } catch {
+        return { page, unitId: null };
+      }
+    }
     if (hash.startsWith(`/${page}/`)) {
       try { return { page, unitId: decodeURIComponent(hash.slice(page.length + 2)) }; }
       catch { return { page, unitId: null }; }
@@ -26,4 +55,5 @@ export function readRoute(): Route {
   if (hash === '/settings') return { page: 'settings', unitId: null };
   return { page: 'dashboard', unitId: null };
 }
+
 export function navigate(path: string) { window.location.hash = path; }
