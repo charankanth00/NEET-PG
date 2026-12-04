@@ -56,4 +56,15 @@ export function readRoute(): Route {
   return { page: 'dashboard', unitId: null };
 }
 
-export function navigate(path: string) { window.location.hash = path; }
+let pendingResetRoot = false;
+
+export function consumeResetRootFlag(): boolean {
+  const value = pendingResetRoot;
+  pendingResetRoot = false;
+  return value;
+}
+
+export function navigate(path: string, resetRoot = false) {
+  pendingResetRoot = resetRoot;
+  window.location.hash = path;
+}

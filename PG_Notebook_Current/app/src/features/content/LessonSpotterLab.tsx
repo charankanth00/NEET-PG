@@ -1,0 +1,421 @@
+import { useState } from 'react';
+import type { SpotterSet } from './contentLibrary';
+
+interface LessonSpotterLabProps {
+  unitId: string;
+  unitTitle: string;
+  spotterSet: SpotterSet;
+}
+
+export function LessonSpotterLab({ unitId, unitTitle, spotterSet }: LessonSpotterLabProps) {
+  const stations = spotterSet.stations;
+  const pins = spotterSet.pins;
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [seenIds, setSeenIds] = useState<Set<string>>(() =>
+    new Set(stations[0] ? [stations[0].pinId] : [])
+  );
+  const [revealed, setRevealed] = useState(false);
+
+  const currentStation = stations[selectedIndex] ?? stations[0];
+  const currentPin = pins.find((p) => p.id === currentStation?.pinId) ?? pins[selectedIndex];
+
+  function selectStation(index: number) {
+    setSelectedIndex(index);
+    setRevealed(false);
+    const st = stations[index];
+    if (st) {
+      setSeenIds((prev) => new Set([...prev, st.pinId]));
+    }
+  }
+
+  if (!currentStation) return null;
+
+  return (
+    <div className="embedded-spotter-lab">
+      <div className="embedded-spotter-header">
+        <div>
+          <span className="eyebrow">{unitId} · PRACTICAL OSPE SPOTTER LAB</span>
+          <h2 style={{ margin: '4px 0 2px', fontSize: '20px' }}>{spotterSet.diagramTitle || unitTitle}</h2>
+          <p className="muted" style={{ margin: 0, fontSize: '13px' }}>
+            {spotterSet.diagramDescription}
+          </p>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <span
+            style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: '20px',
+              background: 'var(--accent-soft)',
+              color: 'var(--accent)',
+            }}
+          >
+            {seenIds.size} / {stations.length} Stations Explored
+          </span>
+        </div>
+      </div>
+
+      <div className="embedded-spotter-grid">
+        <section className="embedded-spotter-stage" aria-label="Interactive specimen spotter stage">
+          <div className="embedded-spotter-stage-bar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#34d399', display: 'inline-block' }} />
+              <span style={{ color: '#e2e8f0', fontSize: '12px', fontWeight: 700 }}>
+                Select a pin ({pins.map((p) => p.label).join('–')}) for OSPE active recall
+              </span>
+            </div>
+            <span style={{ color: '#94a3b8', fontSize: '11.5px', fontWeight: 600 }}>
+              Blind Spotter Mode
+            </span>
+          </div>
+
+          <div
+            className="embedded-spotter-viewport"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '20px',
+            }}
+          >
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                maxWidth: '580px',
+                aspectRatio: '16 / 11',
+                borderRadius: '12px',
+                overflow: 'hidden',
+                border: '1px solid rgba(148, 163, 184, 0.25)',
+                background: 'radial-gradient(circle at 50% 42%, #132933 0%, #091319 100%)',
+              }}
+            >
+              {renderPlateArtwork(spotterSet.diagramType, unitId)}
+
+              {pins.map((pin, idx) => {
+                const isSelected = currentStation.pinId === pin.id;
+                const isVisited = seenIds.has(pin.id);
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    aria-label={`Select Spotter Pin ${pin.label}`}
+                    onClick={() => selectStation(idx)}
+                    style={{
+                      position: 'absolute',
+                      left: `${pin.x}%`,
+                      top: `${pin.y}%`,
+                      transform: isSelected ? 'translate(-50%, -50%) scale(1.16)' : 'translate(-50%, -50%)',
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      border: isSelected ? '2.5px solid #ffffff' : '2px solid #5eead4',
+                      background: isSelected ? '#0f766e' : isVisited ? '#115e59' : 'rgba(13, 23, 30, 0.88)',
+                      color: '#ffffff',
+                      fontWeight: 800,
+                      fontSize: '13px',
+                      cursor: 'pointer',
+                      boxShadow: isSelected ? '0 0 0 5px rgba(94, 234, 212, 0.35)' : '0 4px 10px rgba(0, 0, 0, 0.45)',
+                      zIndex: isSelected ? 4 : 2,
+                      transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                    }}
+                  >
+                    {pin.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="embedded-spotter-stage-bar">
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {pins.map((pin, idx) => {
+                const isSelected = currentStation.pinId === pin.id;
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    onClick={() => selectStation(idx)}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      border: isSelected ? '1px solid #5eead4' : '1px solid rgba(255,255,255,0.16)',
+                      background: isSelected ? '#0f766e' : 'rgba(255,255,255,0.06)',
+                      color: '#f8fafc',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Pin {pin.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span style={{ color: '#94a3b8', fontSize: '11.5px' }}>
+              Station {currentStation.stationNumber} of {stations.length}
+            </span>
+          </div>
+        </section>
+
+        <aside className="embedded-spotter-detail" aria-label="OSPE station question and answer">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <span
+              style={{
+                background: 'var(--accent)',
+                color: '#fff',
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '3px 9px',
+                borderRadius: '6px',
+              }}
+            >
+              PIN {currentPin?.label || currentStation.stationNumber} · OSPE STATION {currentStation.stationNumber}
+            </span>
+            <span className="muted" style={{ fontSize: '11.5px', fontWeight: 700 }}>
+              {revealed ? currentStation.identification : 'Active Recall (Unrevealed)'}
+            </span>
+          </div>
+
+          <div
+            style={{
+              padding: '14px',
+              borderRadius: '10px',
+              background: 'var(--surface-soft)',
+              border: '1px solid var(--border)',
+              marginBottom: '14px',
+            }}
+          >
+            <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent)', letterSpacing: '0.06em', marginBottom: '6px' }}>
+              PRACTICAL OSPE / SPOTTER PROMPT
+            </div>
+            <p style={{ margin: '0 0 12px', fontSize: '13.5px', lineHeight: 1.55, color: 'var(--ink)', fontWeight: 550 }}>
+              {currentStation.prompt}
+            </p>
+
+            <button
+              type="button"
+              className="primary-action"
+              onClick={() => setRevealed((prev) => !prev)}
+              style={{ fontSize: '12px', padding: '9px 12px', borderRadius: '6px', width: '100%', fontWeight: 700 }}
+            >
+              {revealed ? 'Hide Identification & Viva Points' : 'Reveal Identification & Viva Points'}
+            </button>
+
+            {revealed && (
+              <div
+                style={{
+                  marginTop: '10px',
+                  padding: '10px 12px',
+                  borderRadius: '6px',
+                  background: '#ecfdf5',
+                  border: '1px solid #10b981',
+                  color: '#065f46',
+                  fontSize: '13px',
+                  lineHeight: 1.55,
+                }}
+              >
+                <strong>Identified Structure:</strong>
+                <p style={{ margin: '4px 0 0', fontWeight: 700 }}>{currentStation.identification}</p>
+              </div>
+            )}
+          </div>
+
+          {!revealed ? (
+            <div
+              style={{
+                padding: '14px',
+                borderRadius: '8px',
+                border: '1px dashed var(--border)',
+                color: 'var(--muted)',
+                fontSize: '12.5px',
+                lineHeight: 1.55,
+                marginBottom: '14px',
+              }}
+            >
+              💡 <strong>OSPE Active Recall:</strong> Mentally identify Pin <strong>{currentPin?.label}</strong>, its tissue/neurovascular relations, and its clinical viva sign before clicking <em>Reveal Identification &amp; Viva Points</em>.
+            </div>
+          ) : (
+            <>
+              <div style={{ marginBottom: '12px' }}>
+                <h4 style={{ fontSize: '11px', fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.08em', margin: '0 0 6px' }}>
+                  KEY SPOTTER FEATURES
+                </h4>
+                <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', lineHeight: 1.55, color: 'var(--ink)' }}>
+                  {currentStation.keyFeatures.map((feat) => (
+                    <li key={feat} style={{ marginBottom: '4px' }}>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div
+                style={{
+                  padding: '11px 12px',
+                  borderRadius: '8px',
+                  background: 'var(--surface-soft)',
+                  border: '1px solid var(--border)',
+                  marginBottom: '12px',
+                  fontSize: '12.5px',
+                  lineHeight: 1.5,
+                }}
+              >
+                <strong style={{ display: 'block', fontSize: '11px', color: 'var(--accent)', marginBottom: '4px' }}>
+                  🎤 VIVA FOLLOW-UP QUESTION
+                </strong>
+                <p style={{ margin: '0 0 6px', fontWeight: 600 }}>{currentStation.clinicalQuestion}</p>
+                <p style={{ margin: 0, color: 'var(--muted)' }}>{currentStation.clinicalAnswer}</p>
+              </div>
+
+              <div
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: '8px',
+                  background: '#fffbeb',
+                  borderLeft: '4px solid #f59e0b',
+                  color: '#92400e',
+                  fontSize: '12px',
+                  lineHeight: 1.45,
+                  marginBottom: '14px',
+                }}
+              >
+                <strong style={{ display: 'block', fontSize: '10.5px', letterSpacing: '0.06em', marginBottom: '2px' }}>
+                  ⚠️ EXAM PEARL / TRAP
+                </strong>
+                {currentStation.examPearl}
+              </div>
+            </>
+          )}
+
+          <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+            <button
+              type="button"
+              className="learning-control"
+              disabled={selectedIndex === 0}
+              onClick={() => selectStation(selectedIndex - 1)}
+              style={{ flex: 1, fontSize: '12px' }}
+            >
+              ← Previous Pin
+            </button>
+            <button
+              type="button"
+              className="learning-control"
+              disabled={selectedIndex === stations.length - 1}
+              onClick={() => selectStation(selectedIndex + 1)}
+              style={{ flex: 1, fontSize: '12px' }}
+            >
+              Next Pin →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function renderPlateArtwork(diagramType: string, unitId: string) {
+  const ch = unitId.slice(0, 12);
+  if (diagramType === 'svg-planes' || ch === 'ANAT-S01-C01') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        <defs>
+          <pattern id="grid1" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(148,163,184,0.08)" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="600" height="412" fill="url(#grid1)" />
+        {/* Stylized coronal & sagittal anatomical silhouette plate */}
+        <ellipse cx="300" cy="70" rx="38" ry="44" fill="rgba(94,234,212,0.12)" stroke="#2dd4bf" strokeWidth="2" />
+        <path d="M225 130 Q300 112 375 130 L395 245 L350 250 L345 375 H255 L250 250 L205 245 Z" fill="rgba(94,234,212,0.09)" stroke="#2dd4bf" strokeWidth="2" />
+        <line x1="300" y1="20" x2="300" y2="392" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 5" />
+        <line x1="140" y1="168" x2="460" y2="168" stroke="#f59e0b" strokeWidth="2" strokeDasharray="6 5" />
+        <line x1="170" y1="238" x2="430" y2="238" stroke="#f43f5e" strokeWidth="2" strokeDasharray="4 4" />
+        <line x1="190" y1="295" x2="410" y2="295" stroke="#a78bfa" strokeWidth="2" strokeDasharray="4 4" />
+      </svg>
+    );
+  }
+
+  if (ch === 'ANAT-S01-C02') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        {/* Polarized epithelial & matrix histological plate */}
+        <rect x="60" y="290" width="480" height="36" rx="8" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" strokeWidth="2" />
+        <rect x="85" y="100" width="125" height="186" rx="14" fill="rgba(45,212,191,0.14)" stroke="#2dd4bf" strokeWidth="2.5" />
+        <rect x="235" y="100" width="130" height="186" rx="14" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="2.5" />
+        <rect x="390" y="100" width="125" height="186" rx="14" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" strokeWidth="2.5" />
+        <circle cx="147" cy="200" r="24" fill="rgba(45,212,191,0.28)" />
+        <circle cx="300" cy="200" r="24" fill="rgba(56,189,248,0.28)" />
+        <circle cx="452" cy="200" r="24" fill="rgba(167,139,250,0.28)" />
+        <path d="M95 100 Q112 72 130 100 Q147 72 165 100 Q182 72 200 100" fill="none" stroke="#5eead4" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+
+  if (ch === 'ANAT-S01-C03') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        {/* Long bone specimen coronal section */}
+        <path d="M225 46 C225 18,375 18,375 46 C375 76,348 92,348 122 L348 300 C348 330,375 344,375 372 C375 398,225 398,225 372 C225 344,252 330,252 300 L252 122 C252 92,225 76,225 46 Z" fill="rgba(226,232,240,0.1)" stroke="#e2e8f0" strokeWidth="3" />
+        <line x1="234" y1="96" x2="366" y2="96" stroke="#f59e0b" strokeWidth="6" />
+        <rect x="275" y="135" width="50" height="150" rx="16" fill="rgba(244,63,94,0.22)" stroke="#fb7185" strokeWidth="2" />
+        <path d="M165 215 L285 202 L285 110" fill="none" stroke="#f43f5e" strokeWidth="3" />
+        <path d="M285 202 L285 315" fill="none" stroke="#f43f5e" strokeWidth="2.5" strokeDasharray="5 4" />
+      </svg>
+    );
+  }
+
+  if (ch === 'ANAT-S01-C04') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        {/* Synovial / articular cross-section specimen */}
+        <path d="M180 42 H420 V142 C420 175,180 175,180 142 Z" fill="rgba(226,232,240,0.12)" stroke="#e2e8f0" strokeWidth="2.5" />
+        <path d="M180 370 H420 V268 C420 235,180 235,180 268 Z" fill="rgba(226,232,240,0.12)" stroke="#e2e8f0" strokeWidth="2.5" />
+        <path d="M182 142 C182 172,418 172,418 142" fill="none" stroke="#38bdf8" strokeWidth="7" />
+        <path d="M182 268 C182 238,418 238,418 268" fill="none" stroke="#38bdf8" strokeWidth="7" />
+        <path d="M155 118 V292 M445 118 V292" stroke="#f59e0b" strokeWidth="5" />
+        <ellipse cx="300" cy="205" rx="95" ry="26" fill="rgba(45,212,191,0.18)" stroke="#2dd4bf" strokeWidth="2" strokeDasharray="5 4" />
+      </svg>
+    );
+  }
+
+  if (ch === 'ANAT-S01-C05') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        {/* Muscle-fascia-skin cross-section */}
+        <circle cx="300" cy="206" r="154" fill="rgba(245,158,11,0.08)" stroke="#fbbf24" strokeWidth="3" />
+        <circle cx="300" cy="206" r="132" fill="rgba(45,212,191,0.1)" stroke="#2dd4bf" strokeWidth="4" />
+        <line x1="300" y1="74" x2="300" y2="338" stroke="#2dd4bf" strokeWidth="3.5" />
+        <line x1="168" y1="206" x2="432" y2="206" stroke="#2dd4bf" strokeWidth="3.5" />
+        <circle cx="290" cy="212" r="34" fill="rgba(226,232,240,0.22)" stroke="#e2e8f0" strokeWidth="2.5" />
+        <circle cx="222" cy="145" r="30" fill="rgba(244,63,94,0.22)" stroke="#fb7185" strokeWidth="2" />
+      </svg>
+    );
+  }
+
+  if (ch === 'ANAT-S01-C06') {
+    return (
+      <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+        {/* Neurovascular & autonomic pathway plate */}
+        <ellipse cx="185" cy="206" rx="75" ry="125" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="2.5" />
+        <path d="M260 135 C340 135,340 120,445 120" fill="none" stroke="#f43f5e" strokeWidth="4" />
+        <path d="M260 206 H445" fill="none" stroke="#facc15" strokeWidth="4" />
+        <path d="M260 278 C340 278,340 292,445 292" fill="none" stroke="#38bdf8" strokeWidth="4" />
+        <circle cx="335" cy="206" r="24" fill="rgba(250,204,21,0.22)" stroke="#facc15" strokeWidth="2.5" />
+        <rect x="435" y="88" width="110" height="236" rx="16" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" strokeWidth="2" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 600 412" style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true">
+      {/* Axial CT / Radiological vertebral plate */}
+      <ellipse cx="300" cy="206" rx="200" ry="145" fill="rgba(15,23,42,0.75)" stroke="#64748b" strokeWidth="3" />
+      <circle cx="215" cy="200" r="62" fill="rgba(148,163,184,0.24)" stroke="#cbd5e1" strokeWidth="2" />
+      <circle cx="385" cy="200" r="50" fill="rgba(100,116,139,0.24)" stroke="#94a3b8" strokeWidth="2" />
+      <circle cx="300" cy="296" r="28" fill="rgba(248,250,252,0.85)" stroke="#38bdf8" strokeWidth="3" />
+      <line x1="300" y1="62" x2="300" y2="350" stroke="rgba(45,212,191,0.35)" strokeWidth="2" strokeDasharray="5 5" />
+    </svg>
+  );
+}

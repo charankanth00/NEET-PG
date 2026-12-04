@@ -4,7 +4,9 @@ import { navigate } from '../../lib/routes';
 import { unitsById, locationFor } from '../../lib/catalog';
 import { readLearningPosition, saveLearningPosition, type LearningMode } from '../learning/learningPosition';
 import type { FoundationLesson } from './contentLibrary';
-import { OrientationFigure } from './OrientationFigure';
+import { GeneralAnatomyVisual } from './GeneralAnatomyVisual';
+import { StandardPositionInteractiveLab } from './StandardPositionInteractiveLab';
+import { LessonSpotterLab } from './LessonSpotterLab';
 import { UpperLimbSpotterLab } from './UpperLimbSpotterLab';
 import { upperLimbSpotters } from '../learning/upperLimbSpotterData';
 import { BedsideScenarioCard } from './BedsideScenarioCard';
@@ -20,6 +22,22 @@ import { verifyUnitPermanently, type PublicCatalog } from '../../services/catalo
 import { readLocalStudentProgress, recordSubtopicStudy } from '../progress/progressStorage';
 import type { AuthSession } from '../auth/authStorage';
 import { GuestLockCard } from '../../components/GuestLockNotice';
+import { AudioOverviewPanel } from '../audio/AudioOverviewPanel';
+import {
+  BedsideScenariosPlaceholderPanel,
+  SpottersPlaceholderPanel,
+} from './TopicFieldPlaceholders';
+
+function renderInlineBold(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    )
+  );
+}
 
 type Props = {
   lesson: FoundationLesson;
@@ -160,9 +178,6 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
         </div>
       ) : null}
       <div className="practice-actions no-print content-actions">
-        <button className="learning-control" onClick={() => window.print()}>
-          Print / Save PDF
-        </button>
         <button
           className="learning-control"
           onClick={() =>
@@ -209,18 +224,21 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
           <button aria-pressed={mode === 'study'} className={mode === 'study' ? 'selected' : ''} onClick={() => update(current.id, 'study')}>
             📖 Detailed Study
           </button>
-          {lesson.spotterSet && (
-            <button aria-pressed={mode === 'spotters'} className={mode === 'spotters' ? 'selected' : ''} onClick={() => update(current.id, 'spotters')}>
-              {isGuest ? '🔒 ' : '🎯 '}Visual Spotters (OSPE) ({upperLimbSpotters.length})
-            </button>
-          )}
-          {lesson.bedsideScenarios && (
-            <button aria-pressed={mode === 'scenarios'} className={mode === 'scenarios' ? 'selected' : ''} onClick={() => update(current.id, 'scenarios')}>
-              {isGuest ? '🔒 ' : '🩺 '}Bedside Scenarios ({lesson.bedsideScenarios.length})
-            </button>
-          )}
+          <button aria-pressed={mode === 'spotters'} className={mode === 'spotters' ? 'selected' : ''} onClick={() => update(current.id, 'spotters')}>
+            {isGuest ? '🔒 ' : '🎯 '}Visual Spotters (OSPE)
+            {lesson.spotterSet
+              ? ` (${lesson.unitId === 'ANAT-S02-C02-U01' ? upperLimbSpotters.length : lesson.spotterSet.stations.length})`
+              : ''}
+          </button>
+          <button aria-pressed={mode === 'scenarios'} className={mode === 'scenarios' ? 'selected' : ''} onClick={() => update(current.id, 'scenarios')}>
+            {isGuest ? '🔒 ' : '🩺 '}Bedside Scenarios
+            {lesson.bedsideScenarios?.length ? ` (${lesson.bedsideScenarios.length})` : ''}
+          </button>
           <button aria-pressed={mode === 'revision'} className={mode === 'revision' ? 'selected' : ''} onClick={() => update(current.id, 'revision')}>
             ⚡ Quick Revision
+          </button>
+          <button aria-pressed={mode === 'audio'} className={mode === 'audio' ? 'selected' : ''} onClick={() => update(current.id, 'audio')}>
+            {isGuest ? '🔒 ' : '🎧 '}Audio Overview
           </button>
         </nav>
 
@@ -305,14 +323,75 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
                   </button>
                 )}
               </div>
-              <p>
+              <p className="lesson-objective-box">
                 <strong>Objective:</strong> {current.objective}
               </p>
-              <p className="lesson-prose" style={{ lineHeight: 1.7, fontSize: '15px' }}>
-                {current.text}
+              <p className="lesson-prose" style={{ lineHeight: 1.72, fontSize: '15.5px' }}>
+                {renderInlineBold(current.text)}
               </p>
-              {lesson.unitId === 'ANAT-S01-C01-U01' && <OrientationFigure />}
-              {lesson.clinicalPearls && <ClinicalPearlsCard pearls={lesson.clinicalPearls} />}
+
+              {current.keyPoints && current.keyPoints.length > 0 && (
+                <div className="lesson-keypoints-card">
+                  <h3>Key Anatomical Concepts</h3>
+                  <ul className="learning-points">
+                    {current.keyPoints.map((pt) => (
+                      <li key={pt}>{renderInlineBold(pt)}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {current.table && (
+                <div className="lesson-table-wrap">
+                  {current.table.caption && <div className="lesson-table-caption">{current.table.caption}</div>}
+                  <table className="lesson-comparison-table">
+                    <thead>
+                      <tr>
+                        {current.table.headers.map((h) => (
+                          <th key={h} scope="col">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {current.table.rows.map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx}>{cIdx === 0 ? <strong>{cell}</strong> : cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {(current.clinicalCorrelation || current.highYieldTrap) && (
+                <div className="lesson-callouts-grid">
+                  {current.clinicalCorrelation && (
+                    <div className="lesson-callout clinical">
+                      <span className="callout-eyebrow">🩺 CLINICAL CORRELATION</span>
+                      <p>{renderInlineBold(current.clinicalCorrelation)}</p>
+                    </div>
+                  )}
+                  {current.highYieldTrap && (
+                    <div className="lesson-callout trap">
+                      <span className="callout-eyebrow">⚠️ NEET-PG EXAM TRAP</span>
+                      <p>{renderInlineBold(current.highYieldTrap)}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {current.id === 'ANAT-S01-C01-U01-s1' ? (
+                <StandardPositionInteractiveLab />
+              ) : (
+                lesson.unitId.startsWith('ANAT-S01-') && (
+                  <GeneralAnatomyVisual unitId={lesson.unitId} sessionId={current.id} />
+                )
+              )}
+              {lesson.clinicalPearls && lesson.clinicalPearls.length > 0 && (
+                <ClinicalPearlsCard pearls={lesson.clinicalPearls} />
+              )}
 
               {/* Medical Expert Validation Box — strictly visible only to Medical Reviewer / Faculty accounts */}
               {isFaculty && (
@@ -335,7 +414,7 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
           </div>
         )}
 
-        {mode === 'spotters' && lesson.spotterSet && (
+        {mode === 'spotters' && (
           isGuest ? (
             <section className="learning-pane" aria-label="Visual Spotters locked">
               <GuestLockCard
@@ -344,14 +423,22 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
                 onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
               />
             </section>
-          ) : (
+          ) : lesson.unitId === 'ANAT-S02-C02-U01' && lesson.spotterSet ? (
             <section className="learning-pane" style={{ padding: 0, overflow: 'hidden' }} aria-label="Practical exam spotter stations">
               <UpperLimbSpotterLab />
+            </section>
+          ) : lesson.spotterSet && lesson.spotterSet.stations.length > 0 ? (
+            <section className="learning-pane" style={{ padding: 0, overflow: 'hidden' }} aria-label="Practical exam spotter stations">
+              <LessonSpotterLab unitId={lesson.unitId} unitTitle={lesson.title} spotterSet={lesson.spotterSet} />
+            </section>
+          ) : (
+            <section className="learning-pane" aria-label="Practical exam spotter template">
+              <SpottersPlaceholderPanel unitId={lesson.unitId} unitTitle={lesson.title} />
             </section>
           )
         )}
 
-        {mode === 'scenarios' && lesson.bedsideScenarios && (
+        {mode === 'scenarios' && (
           isGuest ? (
             <section className="learning-pane" aria-label="Bedside clinical scenarios locked">
               <GuestLockCard
@@ -360,7 +447,7 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
                 onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
               />
             </section>
-          ) : (
+          ) : lesson.bedsideScenarios && lesson.bedsideScenarios.length > 0 ? (
             <section className="learning-pane" aria-label="Bedside clinical cases">
               <h2>Bedside Clinical Scenarios & Examination Signs</h2>
               <p className="muted" style={{ margin: '4px 0 16px' }}>
@@ -369,6 +456,10 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
               {lesson.bedsideScenarios.map((sc, idx) => (
                 <BedsideScenarioCard key={sc.id} scenario={sc} index={idx} />
               ))}
+            </section>
+          ) : (
+            <section className="learning-pane" aria-label="Bedside clinical scenarios template">
+              <BedsideScenariosPlaceholderPanel unitId={lesson.unitId} unitTitle={lesson.title} />
             </section>
           )
         )}
@@ -383,6 +474,23 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
             </ul>
             <p className="muted small">These points summarize key high-frequency exam concepts; they do not replace detailed dissection study.</p>
           </section>
+        )}
+
+        {mode === 'audio' && (
+          <AudioOverviewPanel
+            unitId={lesson.unitId}
+            title={lesson.title}
+            contextText={[
+              ...lesson.sessions.map((s) => `${s.heading} — Objective: ${s.objective}\n${s.text}`),
+              ...(lesson.clinicalPearls
+                ? lesson.clinicalPearls.map((p) => `Clinical Pearl (${p.title}): ${p.summary}`)
+                : []),
+              `Key Takeaways:\n${lesson.takeaways.join('\n')}`,
+            ].join('\n\n')}
+            isGuest={isGuest}
+            isFaculty={isFaculty}
+            onOpenLogin={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+          />
         )}
 
         <section className="learning-pane recall-section" style={{ minHeight: 'auto', padding: '24px 28px', marginTop: '20px' }}>
@@ -403,31 +511,56 @@ export function FoundationLessonPage({ lesson, onBack, authSession, catalog, onC
               <strong>Objective:</strong> {s.objective}
             </p>
             <p>{s.text}</p>
+            {s.keyPoints && s.keyPoints.length > 0 && (
+              <ul>
+                {s.keyPoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            )}
+            {s.clinicalCorrelation && (
+              <p><strong>Clinical correlation:</strong> {s.clinicalCorrelation}</p>
+            )}
+            {s.highYieldTrap && (
+              <p><strong>Exam trap:</strong> {s.highYieldTrap}</p>
+            )}
           </section>
         ))}
 
         {isAuthenticated && lesson.spotterSet && (
           <section>
             <h2>Practical Spotter Stations (OSPE)</h2>
-            {upperLimbSpotters.map((st, idx) => (
-              <div key={st.id} style={{ marginBottom: '16px' }}>
-                <h3>
-                  Spotter {st.id} ({idx + 1}/{upperLimbSpotters.length}): {st.name}
-                </h3>
-                <p>
-                  <strong>Region:</strong> {st.region} ({st.kind})
-                </p>
-                <p>
-                  <strong>Question:</strong> {st.question}
-                </p>
-                <p>
-                  <strong>Identification & Answer:</strong> {st.answer}
-                </p>
-                <p>
-                  <strong>Exam Tip:</strong> {st.tip}
-                </p>
-              </div>
-            ))}
+            {lesson.unitId === 'ANAT-S02-C02-U01'
+              ? upperLimbSpotters.map((st, idx) => (
+                  <div key={st.id} style={{ marginBottom: '16px' }}>
+                    <h3>
+                      Spotter {st.id} ({idx + 1}/{upperLimbSpotters.length}): {st.name}
+                    </h3>
+                    <p>
+                      <strong>Region:</strong> {st.region} ({st.kind})
+                    </p>
+                    <p>
+                      <strong>Question:</strong> {st.question}
+                    </p>
+                    <p>
+                      <strong>Identification & Answer:</strong> {st.answer}
+                    </p>
+                    <p>
+                      <strong>Exam Tip:</strong> {st.tip}
+                    </p>
+                  </div>
+                ))
+              : lesson.spotterSet.stations.map((st) => (
+                  <div key={st.stationNumber} style={{ marginBottom: '16px' }}>
+                    <h3>
+                      Station {st.stationNumber} (Pin {st.pinId}): {st.identification}
+                    </h3>
+                    <p><strong>Prompt:</strong> {st.prompt}</p>
+                    <p><strong>Key Features:</strong> {st.keyFeatures.join(' · ')}</p>
+                    <p><strong>Viva:</strong> {st.clinicalQuestion} — {st.clinicalAnswer}</p>
+                    <p><strong>Exam Pearl:</strong> {st.examPearl}</p>
+                  </div>
+                ))}
           </section>
         )}
 

@@ -49,6 +49,12 @@ export type ClinicalPearl = {
   pearl: string;
 };
 
+export type LessonTable = {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
+
 export type FoundationLesson = {
   unitId: string;
   title: string;
@@ -65,6 +71,10 @@ export type FoundationLesson = {
     heading: string;
     objective: string;
     text: string;
+    keyPoints?: string[];
+    table?: LessonTable;
+    clinicalCorrelation?: string;
+    highYieldTrap?: string;
   }>;
   takeaways: string[];
   recall: {

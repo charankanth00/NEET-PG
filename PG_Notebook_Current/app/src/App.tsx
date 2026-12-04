@@ -16,7 +16,7 @@ import { AUTH_SESSION_KEY, readAuthSession, signOutAuth, type AuthSession } from
 import { getActiveStudentKey } from './features/progress/progressStorage';
 import { unitsById } from './lib/catalog';
 import { useCatalog } from './hooks/useCatalog';
-import { navigate, readRoute } from './lib/routes';
+import { consumeResetRootFlag, navigate, readRoute } from './lib/routes';
 import {
   THEME_KEY,
   bookmarkKeyForUser,
@@ -70,15 +70,19 @@ export default function App() {
       }
       setRoute(nextRoute);
       if (nextHash !== '#/login') {
+        const shouldResetRoot = consumeResetRootFlag();
         setHistoryStack(previous => {
-          if (previous.length >= 2 && previous[previous.length - 2] === nextHash) {
-            return previous.slice(0, -1);
+          if (shouldResetRoot) {
+            return nextHash === '#/' ? ['#/'] : ['#/', nextHash];
           }
-          if (previous[previous.length - 1] === nextHash) {
-            return previous;
+          const existingIndex = previous.indexOf(nextHash);
+          if (existingIndex !== -1) {
+            return previous.slice(0, existingIndex + 1);
           }
           return [...previous.slice(-29), nextHash];
         });
+      } else {
+        consumeResetRootFlag();
       }
     };
     window.addEventListener('hashchange', onRoute);
@@ -167,11 +171,19 @@ export default function App() {
   }
   function goBack() {
     if (route.page === 'dashboard') return;
-    if (historyStack.length > 1 && historyStack[historyStack.length - 2] !== '#/login') {
-      window.history.back();
-    } else {
-      navigate('/');
+    let target = '#/';
+    let nextStack: string[] = ['#/'];
+    if (historyStack.length > 1) {
+      const candidateStack = historyStack.slice(0, -1);
+      const candidate = candidateStack[candidateStack.length - 1];
+      if (candidate && candidate !== '#/login') {
+        target = candidate;
+        nextStack = candidateStack;
+      }
     }
+    window.history.replaceState(null, '', target);
+    setHistoryStack(nextStack);
+    setRoute(readRoute());
   }
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -97,7 +97,7 @@ export function SideNavigation({
                   }`}
                   aria-current={page === entry.id ? 'page' : undefined}
                   onClick={() => {
-                    navigate(entry.id === 'dashboard' ? '/' : `/${entry.id}`);
+                    navigate(entry.id === 'dashboard' ? '/' : `/${entry.id}`, true);
                     onCollapse();
                   }}
                 >

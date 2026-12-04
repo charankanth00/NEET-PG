@@ -18,10 +18,8 @@ export function SiteHeader({
       <div className="brand">
         <span className="brand-icon" aria-hidden="true">✚</span>
         <span>PG Notebook</span>
-        <span className="preview-pill">Phase 3</span>
       </div>
       <div className="header-actions">
-        <span className="header-subtitle">Anatomy first · Free to study</span>
         {user ? (
           <button
             type="button"
