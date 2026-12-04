@@ -1,0 +1,12 @@
+{
+  "name": "neet-pg-notebook",
+  "private": true,
+  "version": "0.3.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm --prefix frontend run dev -- --port 5174 --strictPort",
+    "dev:backend": "python -m backend.api.server",
+    "build": "npm --prefix frontend run build",
+    "install:all": "npm --prefix frontend install"
+  }
+}
