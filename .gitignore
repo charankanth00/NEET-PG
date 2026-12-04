@@ -40,6 +40,13 @@ __pycache__/
 PG_Notebook_Project/
 PG_Notebook_Project 2/
 PG_Notebook_Project 3/
+PG_Notebook_Current/
+app/
+Project_Logs/qa/*.png
+reports/Project_Logs/qa/*.png
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
 
 # OS Metadata
 .DS_Store
