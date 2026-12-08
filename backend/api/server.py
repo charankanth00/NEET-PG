@@ -5,14 +5,15 @@ import json
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 
 # Only local Vite development pages may read this development API cross-origin.
-DEV_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173"}
+DEV_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"}
 from ..services import catalog_service as svc
 from ..services import practice_service
 from ..services import auth_service
 from ..services import progress_service
+from ..services import audio_overview_service
 
 GENERATION_LOCK = threading.BoundedSemaphore(2)
 
@@ -29,6 +30,46 @@ class CatalogHandler(BaseHTTPRequestHandler):
             self.send_header('Vary', 'Origin')
         self.end_headers()
         self.wfile.write(body)
+
+    def respond_audio_file(self, file_path):
+        data = file_path.read_bytes()
+        total = len(data)
+        range_header = self.headers.get('Range', '')
+        origin = self.headers.get('Origin', '')
+        if range_header.startswith('bytes='):
+            spec = range_header.removeprefix('bytes=').strip()
+            parts = spec.split('-', 1)
+            try:
+                start = int(parts[0]) if parts[0] else 0
+                end = int(parts[1]) if len(parts) > 1 and parts[1] else total - 1
+            except ValueError:
+                return self.respond(416, {'error': 'Invalid range'})
+            start = max(0, start)
+            end = min(total - 1, end)
+            if start > end or start >= total:
+                return self.respond(416, {'error': 'Range not satisfiable'})
+            chunk = data[start:end + 1]
+            self.send_response(206)
+            self.send_header('Content-Type', 'audio/wav')
+            self.send_header('Accept-Ranges', 'bytes')
+            self.send_header('Content-Range', f'bytes {start}-{end}/{total}')
+            self.send_header('Content-Length', str(len(chunk)))
+            self.send_header('Cache-Control', 'public, max-age=86400')
+            if origin in DEV_ORIGINS:
+                self.send_header('Access-Control-Allow-Origin', origin)
+            self.end_headers()
+            self.wfile.write(chunk)
+            return
+
+        self.send_response(200)
+        self.send_header('Content-Type', 'audio/wav')
+        self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('Content-Length', str(total))
+        self.send_header('Cache-Control', 'public, max-age=86400')
+        if origin in DEV_ORIGINS:
+            self.send_header('Access-Control-Allow-Origin', origin)
+        self.end_headers()
+        self.wfile.write(data)
 
     def _authenticated_user(self, body_token: str = ''):
         auth_header = self.headers.get('Authorization', '')
@@ -62,6 +103,20 @@ class CatalogHandler(BaseHTTPRequestHandler):
             if not user:
                 return self.respond(401, {'error': 'Authentication required'})
             return self.respond(200, progress_service.get_user_state(self._resolved_student_key(user)))
+        if path == '/api/audio':
+            user = self._authenticated_user()
+            if not user:
+                return self.respond(401, {'error': 'Authentication required'})
+            try:
+                return self.respond(200, audio_overview_service.get_audio(params.get('unitId', [''])[0]))
+            except audio_overview_service.AudioError as err:
+                return self.respond(err.status, {'error': str(err)})
+        if path.startswith('/api/audio/file/'):
+            unit_id = unquote(path.removeprefix('/api/audio/file/')).strip()
+            file_path = audio_overview_service.get_audio_file_path(unit_id)
+            if not file_path:
+                return self.respond(404, {'error': 'Audio file not found'})
+            return self.respond_audio_file(file_path)
         if path == '/api/health': return self.respond(200, {'status':'ok','stage':'phase-1-development'})
         if path == '/api/auth/me':
             user = self._authenticated_user()
@@ -88,6 +143,7 @@ class CatalogHandler(BaseHTTPRequestHandler):
             '/api/progress/quiz',
             '/api/progress/clear',
             '/api/user-state',
+            '/api/audio/generate',
         }
         if parsed_path not in allowed_post_paths:
             return self.respond(405, {'error': 'method not allowed'})
@@ -155,6 +211,23 @@ class CatalogHandler(BaseHTTPRequestHandler):
                 return self.respond(400, {'error': 'unitId is required'})
             res = svc.verify_unit_permanently(unit_id, reviewer_name, reviewer_title, notes)
             return self.respond(200, res)
+
+        if parsed_path == '/api/audio/generate':
+            user = self._authenticated_user(data.get('token', '') if isinstance(data, dict) else '')
+            if not user:
+                return self.respond(401, {'error': 'Sign in to generate or listen to Audio Overviews.'})
+            force_regen = bool(data.get('forceRegenerate', False)) if isinstance(data, dict) else False
+            if force_regen and user.get('role') != 'faculty':
+                return self.respond(403, {'error': 'Only Medical Reviewer / Faculty accounts can regenerate audio.'})
+            try:
+                res = audio_overview_service.generate_audio(
+                    data,
+                    generated_by=str(user.get('name') or user.get('email') or 'Learner'),
+                    force_regenerate=force_regen,
+                )
+                return self.respond(200, res)
+            except audio_overview_service.AudioError as err:
+                return self.respond(err.status, {'error': str(err)})
 
         if not GENERATION_LOCK.acquire(blocking=False):
             return self.respond(429, {'error': 'Generation is busy. Please try again shortly.'})

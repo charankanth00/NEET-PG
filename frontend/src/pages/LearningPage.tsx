@@ -14,6 +14,11 @@ import { getUnitVerification, saveVerifiedUnitRecord } from '../features/review/
 import { verifyUnitPermanently, type PublicCatalog } from '../services/catalogApi';
 import type { AuthSession } from '../features/auth/authStorage';
 import { GuestLockCard } from '../components/GuestLockNotice';
+import { AudioOverviewPanel } from '../features/audio/AudioOverviewPanel';
+import {
+  BedsideScenariosPlaceholderPanel,
+  SpottersPlaceholderPanel,
+} from '../features/content/TopicFieldPlaceholders';
 
 type LearningProps = {
   unitId: string | null;
@@ -134,29 +139,97 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
     </div>
   ) : null;
 
-  if (!prototype) return <main className="main-content learning-page" id="main">
-    <div className="page-back-bar no-print" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-      {onBack && <button type="button" className="back-nav-button" onClick={onBack}>← Back</button>}
-      <button className="text-button" onClick={()=>navigate('/anatomy')}>Back to Anatomy syllabus</button>
-    </div>
-    <div className="eyebrow">{section?.title.toUpperCase()} · TOPIC STUDY WORKSPACE</div>
-    <h1>{unit.title}</h1>
-    <p className="breadcrumb">{section?.title} / {chapter?.title} · <code>{unit.id}</code></p>
-    {verificationBanner}
-    <div className="notice">Full editorial notes for this topic are upcoming. You can practice high-yield NEET-PG MCQs and Flashcards for <strong>{unit.title}</strong> immediately below.</div>
-    <section className="lesson-practice" aria-label="Practice this topic">
-      <div><h2>Practice {unit.title}</h2><p>Generate or practice topic-bank MCQs and flip flashcards tailored to this topic.</p></div>
-      <div className="practice-actions">
-        <button className="primary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice MCQs') : navigate('/login')) : navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice MCQs' : 'Practice MCQs →'}</button>
-        <button className="secondary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice flashcards') : navigate('/login')) : navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice Flashcards' : 'Practice Flashcards →'}</button>
+  if (!prototype) {
+    const activeTab = mode === 'spotters' || mode === 'scenarios' || mode === 'audio' ? mode : 'study';
+    return <main className="main-content learning-page" id="main">
+      <div className="page-back-bar no-print" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+        {onBack && <button type="button" className="back-nav-button" onClick={onBack}>← Back</button>}
+        <button className="text-button" onClick={()=>navigate('/anatomy')}>Back to Anatomy syllabus</button>
       </div>
-    </section>
-    <nav className="unit-sequence" aria-label="Next and previous topics" style={{ marginTop: 24 }}>
-      <button disabled={siblingIndex <= 0} onClick={() => navigate(`/study/${encodeURIComponent(siblings[siblingIndex - 1]?.id ?? '')}`)}>← Previous Topic</button>
-      <span>{siblingIndex + 1} / {siblings.length} in {chapter?.title}</span>
-      <button disabled={siblingIndex >= siblings.length - 1} onClick={() => navigate(`/study/${encodeURIComponent(siblings[siblingIndex + 1]?.id ?? '')}`)}>Next Topic →</button>
-    </nav>
-  </main>;
+      <div className="eyebrow">{section?.title.toUpperCase()} · TOPIC STUDY WORKSPACE</div>
+      <h1>{unit.title}</h1>
+      <p className="breadcrumb">{section?.title} / {chapter?.title} · <code>{unit.id}</code></p>
+      {verificationBanner}
+      <nav className="learning-tabs" aria-label="Learning modes" style={{ marginBottom: 18 }}>
+        <button aria-pressed={activeTab === 'study'} className={activeTab === 'study' ? 'selected' : ''} onClick={() => updatePosition({ ...position, mode: 'study' })}>
+          📖 Detailed Study
+        </button>
+        <button aria-pressed={activeTab === 'spotters'} className={activeTab === 'spotters' ? 'selected' : ''} onClick={() => updatePosition({ ...position, mode: 'spotters' })}>
+          {isGuest ? '🔒 ' : '🎯 '}Visual Spotters (OSPE)
+        </button>
+        <button aria-pressed={activeTab === 'scenarios'} className={activeTab === 'scenarios' ? 'selected' : ''} onClick={() => updatePosition({ ...position, mode: 'scenarios' })}>
+          {isGuest ? '🔒 ' : '🩺 '}Bedside Scenarios
+        </button>
+        <button aria-pressed={activeTab === 'audio'} className={activeTab === 'audio' ? 'selected' : ''} onClick={() => updatePosition({ ...position, mode: 'audio' })}>
+          {isGuest ? '🔒 ' : '🎧 '}Audio Overview
+        </button>
+      </nav>
+
+      {activeTab === 'study' && (
+        <>
+          <div className="notice">Full editorial notes and interactive animations for this topic are upcoming. Structured <strong>Visual Spotters (OSPE)</strong> and <strong>Bedside Scenarios</strong> field templates are ready in the tabs above, and you can practice high-yield NEET-PG MCQs and Flashcards for <strong>{unit.title}</strong> immediately below.</div>
+          <section className="lesson-practice" aria-label="Practice this topic">
+            <div><h2>Practice {unit.title}</h2><p>Generate or practice topic-bank MCQs and flip flashcards tailored to this topic.</p></div>
+            <div className="practice-actions">
+              <button className="primary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice MCQs') : navigate('/login')) : navigate(`/mcqs/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice MCQs' : 'Practice MCQs →'}</button>
+              <button className="secondary-action learning-control" onClick={() => isGuest ? (onRequireAuth ? onRequireAuth('practice flashcards') : navigate('/login')) : navigate(`/flashcards/${encodeURIComponent(unit.id)}`)}>{isGuest ? '🔒 Practice Flashcards' : 'Practice Flashcards →'}</button>
+            </div>
+          </section>
+        </>
+      )}
+
+      {activeTab === 'spotters' && (
+        isGuest ? (
+          <section className="learning-pane" aria-label="Visual Spotters locked">
+            <GuestLockCard
+              title="Visual Spotters (OSPE) Require Sign In"
+              description="Interactive OSPE image spotters, pinned anatomical landmarks, and timed spotter questions are restricted in Guest Mode. Sign in or create a free Student account to access Visual Spotters."
+              onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+            />
+          </section>
+        ) : (
+          <section className="learning-pane" aria-label="Visual Spotters field template">
+            <SpottersPlaceholderPanel unitId={unit.id} unitTitle={unit.title} />
+          </section>
+        )
+      )}
+
+      {activeTab === 'scenarios' && (
+        isGuest ? (
+          <section className="learning-pane" aria-label="Bedside clinical scenarios locked">
+            <GuestLockCard
+              title="Bedside Scenarios Require Sign In"
+              description="Clinical vignettes, examination sign challenges, and differential mechanism reveals are restricted in Guest Mode. Sign in or create a free Student account to access Bedside Scenarios."
+              onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+            />
+          </section>
+        ) : (
+          <section className="learning-pane" aria-label="Bedside clinical scenarios field template">
+            <BedsideScenariosPlaceholderPanel unitId={unit.id} unitTitle={unit.title} />
+          </section>
+        )
+      )}
+
+      {activeTab === 'audio' && (
+        <div style={{ marginTop: 4 }}>
+          <AudioOverviewPanel
+            unitId={unit.id}
+            title={unit.title}
+            contextText={`Section: ${section?.title || ''}\nChapter: ${chapter?.title || ''}\nTopic: ${unit.title}`}
+            isGuest={isGuest}
+            isFaculty={isFaculty}
+            onOpenLogin={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+          />
+        </div>
+      )}
+
+      <nav className="unit-sequence" aria-label="Next and previous topics" style={{ marginTop: 24 }}>
+        <button disabled={siblingIndex <= 0} onClick={() => navigate(`/study/${encodeURIComponent(siblings[siblingIndex - 1]?.id ?? '')}`)}>← Previous Topic</button>
+        <span>{siblingIndex + 1} / {siblings.length} in {chapter?.title}</span>
+        <button disabled={siblingIndex >= siblings.length - 1} onClick={() => navigate(`/study/${encodeURIComponent(siblings[siblingIndex + 1]?.id ?? '')}`)}>Next Topic →</button>
+      </nav>
+    </main>;
+  }
   const session = prototype.sessions[Math.min(sessionIndex,prototype.sessions.length-1)];
   return <main className="main-content learning-page" id="main">
     <div className="page-back-bar no-print" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -187,14 +260,54 @@ function PilotLearningPage({ unitId, onBack, authSession, catalog: liveCatalog, 
       <div className="learning-main">
         <nav className="learning-tabs" aria-label="Learning modes">
           <button aria-pressed={mode==='study'} className={mode==='study'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'study' })}>Detailed Study</button>
+          <button aria-pressed={mode==='spotters'} className={mode==='spotters'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'spotters' })}>{isGuest ? '🔒 Visual Spotters (OSPE)' : '🎯 Visual Spotters (OSPE)'}</button>
+          <button aria-pressed={mode==='scenarios'} className={mode==='scenarios'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'scenarios' })}>{isGuest ? '🔒 Bedside Scenarios' : '🩺 Bedside Scenarios'}</button>
           <button aria-pressed={mode==='revision'} className={mode==='revision'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'revision' })}>Quick Revision</button>
           <button aria-pressed={mode==='lab'} className={mode==='lab'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'lab' })}>{isGuest ? '🔒 Medical Lab' : 'Medical Lab'}</button>
+          <button aria-pressed={mode==='audio'} className={mode==='audio'?'selected':''} onClick={()=>updatePosition({ ...position, mode: 'audio' })}>{isGuest ? '🔒 Audio Overview' : '🎧 Audio Overview'}</button>
         </nav>
-        {!isGuest && mode !== 'lab' && <div className="workspace-view-controls"><button className="learning-control" aria-pressed={showLab} onClick={() => setShowLab(value => !value)}>{showLab ? 'Hide Medical Lab' : 'Show Medical Lab alongside notes'}</button></div>}
-        <div className={`integrated-panes ${!isGuest && mode !== 'lab' && showLab ? 'with-lab' : ''}`}>
+        {!isGuest && mode !== 'lab' && mode !== 'audio' && mode !== 'spotters' && mode !== 'scenarios' && <div className="workspace-view-controls"><button className="learning-control" aria-pressed={showLab} onClick={() => setShowLab(value => !value)}>{showLab ? 'Hide Medical Lab' : 'Show Medical Lab alongside notes'}</button></div>}
+        <div className={`integrated-panes ${!isGuest && mode !== 'lab' && mode !== 'audio' && mode !== 'spotters' && mode !== 'scenarios' && showLab ? 'with-lab' : ''}`}>
           {mode === 'study' && <StudyPane session={session} unitId={unit.id} unitTitle={prototype.label} />}
           {mode === 'revision' && <RevisionPane session={session} />}
-          {mode === 'lab' && isGuest ? (
+          {mode === 'spotters' ? (
+            isGuest ? (
+              <section className="learning-pane">
+                <GuestLockCard
+                  title="Visual Spotters (OSPE) Require Sign In"
+                  description="Interactive OSPE image spotters, pinned anatomical landmarks, and timed spotter questions are restricted in Guest Mode. Sign in or create a free Student account to access Visual Spotters."
+                  onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+                />
+              </section>
+            ) : (
+              <section className="learning-pane">
+                <SpottersPlaceholderPanel unitId={unit.id} unitTitle={prototype.label} />
+              </section>
+            )
+          ) : mode === 'scenarios' ? (
+            isGuest ? (
+              <section className="learning-pane">
+                <GuestLockCard
+                  title="Bedside Scenarios Require Sign In"
+                  description="Clinical vignettes, examination sign challenges, and differential mechanism reveals are restricted in Guest Mode. Sign in or create a free Student account to access Bedside Scenarios."
+                  onSignIn={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+                />
+              </section>
+            ) : (
+              <section className="learning-pane">
+                <BedsideScenariosPlaceholderPanel unitId={unit.id} unitTitle={prototype.label} />
+              </section>
+            )
+          ) : mode === 'audio' ? (
+            <AudioOverviewPanel
+              unitId={unit.id}
+              title={prototype.label}
+              contextText={prototype.sessions.map((s) => `${s.heading}: ${s.focus}\n${s.detailedPlan.join('; ')}`).join('\n\n')}
+              isGuest={isGuest}
+              isFaculty={isFaculty}
+              onOpenLogin={() => (onOpenLogin ? onOpenLogin() : navigate('/login'))}
+            />
+          ) : mode === 'lab' && isGuest ? (
             <section className="learning-pane">
               <GuestLockCard
                 title="Interactive Medical Lab Requires Sign In"
